@@ -116,4 +116,43 @@ test('SEO and Vercel security configuration files exist', () => {
   assert.ok(Array.isArray(vercel.headers) && vercel.headers.length >= 2, 'vercel.json must define security & cache headers');
 });
 
+test('Auth bootstrap runs after Part 2 and legacy doLogin/doRegister mocks cannot overwrite Supabase', () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const part2Idx = appJs.indexOf('// === PART 2:');
+  const bootstrapIdx = appJs.indexOf('// === BOOTSTRAP');
+  assert.ok(part2Idx > 0 && bootstrapIdx > part2Idx, 'initApp() bootstrap must run after Part 2');
+  const part2 = appJs.slice(part2Idx);
+  assert.ok(!part2.includes('window.doLogin ='), 'Part 2 must not overwrite window.doLogin');
+  assert.ok(!part2.includes('window.doRegister ='), 'Part 2 must not overwrite window.doRegister');
+});
+
+test('All inline button handlers across all 14 HTML pages resolve to defined functions', () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const tbJs = fs.readFileSync(path.join(ROOT, 'assets/js/task-board.js'), 'utf8');
+  const collectFuncs = (src) => {
+    const s = new Set();
+    for (const m of src.matchAll(/(?:window\.(\w+)\s*=|(?:async\s+)?function\s+(\w+)\s*\()/g)) {
+      s.add(m[1] || m[2]);
+    }
+    return s;
+  };
+  const sharedFuncs = collectFuncs(appJs);
+  const tbFuncs = collectFuncs(tbJs);
+  const builtins = new Set(['if','for','while','switch','return','alert','confirm','location','window','document','event','this','console','parseInt','Number','encodeURIComponent','getElementById','closest','stopPropagation','preventDefault','click','focus','remove','add','toggle']);
+
+  for (const file of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const localFuncs = collectFuncs(html);
+    const avail = new Set([...sharedFuncs, ...localFuncs, ...(file === 'gorevler.html' ? tbFuncs : [])]);
+    for (const m of html.matchAll(/on(?:click|change|input|submit|keydown)=["']([^"']+)["']/g)) {
+      for (const fm of m[1].matchAll(/\b([a-zA-Z_$]\w*)\s*\(/g)) {
+        const fn = fm[1];
+        if (!builtins.has(fn)) {
+          assert.ok(avail.has(fn), `${file}: unresolved handler function "${fn}" in "${m[1].slice(0, 60)}"`);
+        }
+      }
+    }
+  }
+});
+
 console.log(`\n${passed} tests passed.`);

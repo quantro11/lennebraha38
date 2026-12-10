@@ -215,5 +215,6 @@
     <a href="takvim.php" onclick="closeMenu()">Takvim</a>
     <a href="iletisim.php" onclick="closeMenu()">İletişim</a>
     <a href="sss.php" onclick="closeMenu()">SSS</a>
+    <button type="button" class="btn btn-primary" style="margin-top:0.5rem;justify-content:center;" onclick="closeMenu(); openAuthModal('login')">Giriş Yap / Kayıt Ol</button>
 
   </div>

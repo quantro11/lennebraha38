@@ -103,19 +103,74 @@ function exitSite() {
   if (typeof showToast === 'function') showToast('👋 Çıkış yapıldı.');
 }
 
-async function supabaseLogin(email, password) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) { const e = document.getElementById('auth-error'); if (e) { e.textContent = error.message; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 3500); } return false; }
-  return true;
+function showAuthFeedback(message, isSuccess) {
+  const el = document.getElementById('auth-error');
+  if (el) {
+    el.textContent = message;
+    el.classList.toggle('success', !!isSuccess);
+    el.classList.add('show');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  if (typeof showToast === 'function') showToast((isSuccess ? '✅ ' : '⚠️ ') + message);
 }
 
-async function supabaseRegister(name, email, password) {
-  const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
-  if (error) { const e = document.getElementById('auth-error'); if (e) { e.textContent = error.message; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 3500); } return false; }
-  if (typeof showToast === 'function') showToast('✅ Kayıt tamamlandı!');
-  xpEkle('kayit', 40);
-  rozetVer('ilk-kayit');
-  return true;
+function translateAuthError(msg) {
+  const m = String(msg || '').toLowerCase();
+  if (m.includes('invalid login credentials')) return 'E-posta veya şifre hatalı.';
+  if (m.includes('email not confirmed')) return 'E-posta adresin henüz doğrulanmamış. Gelen kutunu kontrol et.';
+  if (m.includes('already registered') || m.includes('already exists')) return 'Bu e-posta adresi zaten kayıtlı. Giriş yapmayı dene.';
+  if (m.includes('password should be at least')) return 'Şifre en az 6 karakter olmalıdır.';
+  if (m.includes('rate limit') || m.includes('too many')) return 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.';
+  if (m.includes('invalid email') || m.includes('unable to validate email')) return 'Geçerli bir e-posta adresi girin.';
+  if (m.includes('fetch') || m.includes('network')) return 'Sunucuya bağlanılamadı. İnternet bağlantını kontrol et.';
+  return msg || 'İşlem sırasında bir hata oluştu.';
+}
+
+async function supabaseLogin(email, password) {
+  if (!supabase && !initSupabase()) {
+    showAuthFeedback('Sunucu bağlantısı başlatılamadı. Sayfayı yenileyip tekrar dene.', false);
+    return false;
+  }
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) { showAuthFeedback(translateAuthError(error.message), false); return false; }
+    if (data?.user) enterSiteWithUser(data.user, false);
+    return true;
+  } catch (err) {
+    console.error('[supabaseLogin]', err);
+    showAuthFeedback(translateAuthError(err?.message || 'Bağlantı hatası'), false);
+    return false;
+  }
+}
+
+async function supabaseRegister(name, email, password, username) {
+  if (!supabase && !initSupabase()) {
+    showAuthFeedback('Sunucu bağlantısı başlatılamadı. Sayfayı yenileyip tekrar dene.', false);
+    return false;
+  }
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: name, username: username || '' } }
+    });
+    if (error) { showAuthFeedback(translateAuthError(error.message), false); return false; }
+    if (data?.session && data?.user) {
+      enterSiteWithUser(data.user, false);
+      xpEkle('kayit', 40);
+      rozetVer('ilk-kayit');
+      showAuthFeedback('Kayıt tamamlandı! Hoş geldin.', true);
+    } else if (data?.user) {
+      showAuthFeedback('Hesabın oluşturuldu! Giriş yapmak için e-postana gelen doğrulama bağlantısına tıkla.', true);
+    } else {
+      showAuthFeedback('Kayıt isteği alındı. E-postanı kontrol et.', true);
+    }
+    return true;
+  } catch (err) {
+    console.error('[supabaseRegister]', err);
+    showAuthFeedback(translateAuthError(err?.message || 'Bağlantı hatası'), false);
+    return false;
+  }
 }
 
 async function supabaseGoogleLogin() {
@@ -438,24 +493,42 @@ async function loadKategoriler() {
 
 function overrideAuthFunctions() {
   window.doGoogleLogin = function() { supabaseGoogleLogin(); };
-  window.doLogout = async function() { if (!confirm('Çıkış yapmak istiyor musun?')) return; await supabaseLogout(); };
+  window.doLogout = async function() {
+    if (!confirm('Çıkış yapmak istiyor musun?')) return;
+    await supabaseLogout();
+  };
   window.doLogin = async function() {
     const email = document.getElementById('login-username')?.value?.trim();
     const pass = document.getElementById('login-password')?.value;
-    if (!email || !pass) { const e = document.getElementById('auth-error'); if (e) { e.textContent = 'Lütfen tüm alanları doldurun.'; e.classList.add('show'); } return; }
-    await supabaseLogin(email, pass);
+    if (!email || !pass) { showAuthFeedback('Lütfen e-posta ve şifrenizi girin.', false); return; }
+    const btn = document.querySelector('#auth-login-form .auth-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Giriş yapılıyor...'; }
+    try {
+      await supabaseLogin(email, pass);
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+    }
   };
   window.doRegister = async function() {
     const name = document.getElementById('reg-name')?.value?.trim();
+    const uname = document.getElementById('reg-username')?.value?.trim() || '';
     const email = document.getElementById('reg-email')?.value?.trim();
     const pass = document.getElementById('reg-password')?.value;
     const pass2 = document.getElementById('reg-password2')?.value;
-    if (!name || !email || !pass) { const e = document.getElementById('auth-error'); if (e) { e.textContent = 'Tüm alanları doldurun.'; e.classList.add('show'); } return; }
-    if (pass.length < 6) { const e = document.getElementById('auth-error'); if (e) { e.textContent = 'Şifre en az 6 karakter olmalı.'; e.classList.add('show'); } return; }
-    if (pass !== pass2) { const e = document.getElementById('auth-error'); if (e) { e.textContent = 'Şifreler eşleşmiyor.'; e.classList.add('show'); } return; }
-    await supabaseRegister(name, email, pass);
+    if (!name || !email || !pass) { showAuthFeedback('Lütfen tüm zorunlu alanları doldurun.', false); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuthFeedback('Geçerli bir e-posta adresi girin.', false); return; }
+    if (pass.length < 6) { showAuthFeedback('Şifre en az 6 karakter olmalı.', false); return; }
+    if (pass !== pass2) { showAuthFeedback('Şifreler eşleşmiyor.', false); return; }
+    const btn = document.querySelector('#auth-register-form .auth-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Hesap oluşturuluyor...'; }
+    try {
+      await supabaseRegister(name, email, pass, uname);
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+    }
   };
-  // Mock fonksiyonları devre dışı bırak
   ['closeGoogleMock','gacSelectAccount','googleShowEmailStep','googleNextStep','googleBackStep','toggleGacPw','confirmGoogleLogin'].forEach(fn => { window[fn] = function(){}; });
 }
 
@@ -1164,22 +1237,19 @@ window.takvimExportICS = function() {
 };
 
 async function initApp() {
-  if (!initSupabase()) return;
-  await initAuth();
+  // Always wire real Supabase button handlers FIRST so no button ever uses legacy mocks
   overrideAuthFunctions();
-  setupRealtime();
-  // Veritabani (Supabase) suremleri tum sayfalarda etkin — formlar her yerden calissin
   if (typeof overrideProfilFunctions === 'function') overrideProfilFunctions();
   if (typeof overrideContactForm === 'function') overrideContactForm();
   if (typeof overrideIlanFunctions === 'function') overrideIlanFunctions();
-  // Sayfaya ozel init fonksiyonu varsa cagir
-  if (typeof initPage === 'function') await initPage();
-  await initVizyon();
+
+  if (!initSupabase()) return;
+  try { await initAuth(); } catch (e) { console.warn('[initAuth]', e?.message || e); }
+  try { setupRealtime(); } catch (e) { console.warn('[setupRealtime]', e?.message || e); }
+  try { if (typeof initPage === 'function') await initPage(); } catch (e) { console.warn('[initPage]', e?.message || e); }
+  try { await initVizyon(); } catch (e) { console.warn('[initVizyon]', e?.message || e); }
   console.log('✅ Quantro hazir!');
 }
-
-if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initApp); }
-else { initApp(); }
 
 // === PART 2: UI Interactions, Modals, Filters & Animations ===
 // Quantro UI Utilities
@@ -2631,7 +2701,9 @@ let calMonth  = new Date().getMonth();
     }
 
     function openIlanForm() {
-      document.getElementById('ilan-form-overlay').classList.add('open');
+      const ov = document.getElementById('ilan-form-overlay');
+      if (!ov) { window.location.href = '/ilanlar'; return; }
+      ov.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
     function closeIlanForm(e) {
@@ -2811,36 +2883,7 @@ let calMonth  = new Date().getMonth();
         document.getElementById('auth-error').classList.remove('show');
       };
 
-      window.doLogin = function() {
-        const raw  = document.getElementById('login-username').value.trim();
-        const pass = document.getElementById('login-password').value;
-        if (!raw || !pass) { showAuthError('Lütfen kullanıcı adı ve şifreyi girin.'); return; }
-        const users = getUsers();
-        const user  = users.find(u => (u.username === raw || u.email === raw) && u.password === pass);
-        if (!user) { showAuthError('Kullanıcı adı/e-posta veya şifre hatalı.'); return; }
-        saveSession(user);
-        enterSite(user);
-      };
-
-      window.doRegister = function() {
-        const name  = document.getElementById('reg-name').value.trim();
-        const uname = document.getElementById('reg-username').value.trim();
-        const email = document.getElementById('reg-email').value.trim();
-        const pass  = document.getElementById('reg-password').value;
-        const pass2 = document.getElementById('reg-password2').value;
-        if (!name || !uname || !email || !pass) { showAuthError('Lütfen tüm alanları doldurun.'); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuthError('Geçerli bir e-posta girin.'); return; }
-        if (pass.length < 6) { showAuthError('Şifre en az 6 karakter olmalı.'); return; }
-        if (pass !== pass2) { showAuthError('Şifreler eşleşmiyor.'); return; }
-        const users = getUsers();
-        if (users.find(u => u.username === uname)) { showAuthError('Bu kullanıcı adı zaten alınmış.'); return; }
-        if (users.find(u => u.email === email)) { showAuthError('Bu e-posta zaten kayıtlı.'); return; }
-        const newUser = { name, username: uname, email, password: pass };
-        users.push(newUser);
-        saveUsers(users);
-        saveSession(newUser);
-        enterSite(newUser);
-      };
+      // Legacy localStorage doLogin/doRegister removed — handled by Supabase Auth in overrideAuthFunctions()
 
       // ── Helper: avatar color from email
       function gacAvatarColor(email) {
@@ -3159,3 +3202,10 @@ let calMonth  = new Date().getMonth();
       showToast('✅ Ayarlar kaydedildi!');
     }
     uygulaAyarlar();
+
+// === BOOTSTRAP (always runs AFTER Part 1 & Part 2 definitions) ===
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
