@@ -148,7 +148,7 @@
   </div>
 
 <?php include __DIR__ . "/templates/shared/footer.php"; ?>
-<script src="templates/task-board.js"></script>
+<script src="assets/js/task-board.js"></script>
 <script>
 // Gorevler page - Kanban board
 initPage = async function() { if (typeof initTaskBoard === "function") await initTaskBoard(); };

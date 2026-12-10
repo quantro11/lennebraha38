@@ -1,5 +1,6 @@
-  <!-- ===== AUTH OVERLAY ===== -->
-  <div id="auth-overlay">
+  <!-- ===== AUTH OVERLAY (MODAL) ===== -->
+  <div id="auth-overlay" role="dialog" aria-modal="true" aria-label="Giriş Yap veya Kayıt Ol">
+    <button type="button" class="auth-close-btn" onclick="closeAuthModal()" aria-label="Giriş penceresini kapat">✕</button>
 
     <!-- LEFT PANEL: Branding -->
     <div class="auth-panel-left">
@@ -144,10 +145,10 @@
   <div class="noise-overlay"></div>
 
   <!-- ===== NAV ===== -->
-  <nav id="main-nav">
+  <nav id="main-nav" aria-label="Ana gezinme">
     <div class="container">
       <div class="nav-content">
-        <a href="index.php" class="logo" style="display:flex;align-items:center;gap:0;">
+        <a href="index.php" class="logo" aria-label="Quantro Ana Sayfa" style="display:flex;align-items:center;gap:0;">
           <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:36px;width:auto;">
         </a>
         <div class="nav-links">
@@ -161,8 +162,9 @@
           <a href="mentorlar.php">Mentorlar</a>
           <a href="takvim.php">Takvim</a>
           <a href="iletisim.php">İletişim</a>
-          <div class="nav-user-wrap" id="nav-user-wrap">
-            <div class="nav-user-badge" id="nav-user-badge" onclick="toggleUserDropdown()" title="Profil Menüsü">
+          <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
+          <div class="nav-user-wrap" id="nav-user-wrap" style="display:none;">
+            <div class="nav-user-badge" id="nav-user-badge" role="button" tabindex="0" aria-label="Profil Menüsü" onclick="toggleUserDropdown()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserDropdown()" title="Profil Menüsü">
               <div class="nav-user-avatar" id="nav-user-avatar">?</div>
               <span id="nav-user-name">Kullanıcı</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;transition:transform 0.2s" id="nav-chevron"><path d="m6 9 6 6 6-6"/></svg>

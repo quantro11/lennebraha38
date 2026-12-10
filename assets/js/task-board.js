@@ -359,7 +359,7 @@ async function renderEkipDavetleri(ekipId) {
       <span class="ekip-avatar">✉️</span>
       <span style="flex:1">${escapeHtml(d.email)}</span>
       <span class="ekip-rol">Bekliyor</span>
-      <button class="btn btn-ghost btn-sm" title="Linki kopyala" onclick="event.stopPropagation();kopyalaDavetLinkiBasit('${window.location.origin + window.location.pathname}?davet=${d.token}')">📋</button>
+      <button class="btn btn-ghost btn-sm" title="Linki kopyala" data-invite-link="${escapeHtml(window.location.origin + window.location.pathname + '?davet=' + encodeURIComponent(d.token))}" onclick="event.stopPropagation();kopyalaDavetLinkiBasit(this.dataset.inviteLink)">📋</button>
     </div>
   `).join('');
 }

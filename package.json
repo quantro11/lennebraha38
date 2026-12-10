@@ -1,0 +1,15 @@
+{
+  "name": "quantro-platform",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantro — Türkiye Yarışma, Takım Kurma ve Topluluk Platformu",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify.mjs",
+    "verify": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
