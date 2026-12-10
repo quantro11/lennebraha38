@@ -1,13 +1,17 @@
 {
   "name": "quantro-platform",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "description": "Quantro — Türkiye Yarışma, Takım Kurma ve Topluluk Platformu",
+  "description": "Quantro — Türkiye Yarışma, Takım Kurma ve Topluluk Platformu (Zero-Trust Serverless + Parameterized PostgreSQL)",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node tests/verify.mjs",
-    "verify": "npm run build && npm test"
+    "verify": "npm run build && npm test",
+    "db:migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -1,15 +1,13 @@
-// Quantro — Centralized Configuration & Core Security Utilities
-// Single source of truth for Supabase connection, Turkish cities, and XSS sanitization.
+// Quantro — Centralized Configuration & Core Security Utilities (v4.0)
+// Zero-Trust Same-Origin Architecture: all DB & auth calls go through /api/* serverless routes.
 
-const SUPABASE_URL = 'https://vmjjunbgcfndnryaznmp.supabase.co';
-// Standard Supabase anon JWT (public by design — protected by Row Level Security on all 22 tables)
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtamp1bmJnY2ZuZG5yeWF6bm1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDA3ODQsImV4cCI6MjExMjQ3Njc4NH0.Y8T4FfuetC6xPKUHkRlHAy_DSoFRPmcnIxo2HNEg8-g';
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
 
 window.QUANTRO_CONFIG = Object.freeze({
   appName: 'Quantro',
-  version: '3.0.0',
-  supabaseUrl: SUPABASE_URL,
-  supabaseKey: SUPABASE_ANON_KEY,
+  version: '4.0.0',
+  apiBase: '/api',
 });
 
 function escapeHtml(str) {
@@ -25,6 +23,7 @@ function safeUrl(url) {
   if (!url) return '';
   const trimmed = String(url).trim();
   if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) return escapeHtml(trimmed);
   return '';
 }
 

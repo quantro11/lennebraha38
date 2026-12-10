@@ -141,8 +141,8 @@ function renderHead(meta) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
-  <!-- Pinned Supabase JS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${SUPABASE_SDK_VERSION}/dist/umd/supabase.min.js"></script>
+  <!-- Zero-Trust Same-Origin API Client -->
+  <script src="assets/js/api-client.js"></script>
 </head>
 <body>`;
 }

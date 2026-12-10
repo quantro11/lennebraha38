@@ -1,39 +1,32 @@
-# Quantro — Türkiye Yarışma & Takım Kurma Platformu
+# Quantro v4.0 — Türkiye Yarışma & Takım Kurma Platformu
 
 Teknofest, TÜBİTAK, ICPC, Kaggle ve CTF yarışmaları için takım kurma, Kanban görev yönetimi, mentörlük, forum, proje kuluçka, oyunlaştırma (XP & rozet) ve sertifika doğrulama platformu.
 
-## Mimari
+## Mimari (v4.0 — Zero-Trust Serverless + Parameterized PostgreSQL)
 
-- **Ön Yüz (Zero-PHP):** Saf HTML5 kaynak şablonları (`src/pages/*.html` + `src/partials/{header,footer}.html`) → `npm run build` ile önbelleklenebilir harici varlıklara (`assets/css/main.css`, `assets/js/config.js`, `assets/js/app.js`, `assets/js/task-board.js`) bağlı statik HTML + `robots.txt` + `sitemap.xml` üretimi. Tüm mevcut görsel tasarım %100 korunmuştur.
-- **Veritabanı & Kimlik Doğrulama:** Supabase (PostgreSQL + Row Level Security + Realtime + Storage + RPC).
-- **Sunucusuz AI Endpoint:** `api/ai-assist.js` (Vercel Serverless Function — API anahtarlarını sunucu tarafında tutar; Anthropic Claude, Google Gemini veya OpenAI destekler).
-- **Barındırma:** Vercel (`vercel.json` ile Clean URLs, güvenlik başlıkları ve `/assets/*` önbellekleme).
+- **Ön Yüz (Zero-PHP):** Saf HTML5 şablonları (`src/pages/*.html` + `src/partials/{header,footer}.html`) → `npm run build` ile önbelleklenebilir harici varlıklara (`assets/css/main.css`, `assets/js/api-client.js`, `assets/js/config.js`, `assets/js/app.js`, `assets/js/task-board.js`) bağlı statik HTML + `robots.txt` + `sitemap.xml` üretimi.
+- **Same-Origin Zero-Trust API (`api/`):**
+  - `api/auth.js` — `scrypt` şifre hash + `timingSafeEqual` + `HttpOnly; SameSite=Lax; Secure` HS256 JWT oturum çerezi.
+  - `api/data.js` — Tüm 21 tablo için sıkı tablo/kolon allowlist (`api/_lib/policies.js`), sunucu kaynaklı sahiplik doğrulaması ve **%100 parametreli SQL (`$1, $2, ...`)**.
+  - `api/rpc.js` — Sunucu allowlist'li `xp_ekle`, `rozet_ver`, atomik transaction'lı `ekip_daveti_kabul` ve girişsiz `sertifika_dogrula`.
+  - `api/ai-assist.js` — Sunucu tarafı AI metin asistanı (Anthropic / Gemini / OpenAI).
+  - `api/health.js` — Veritabanı sağlık kontrolü.
+- **Veritabanı (`db/`):** Standart PostgreSQL 15+ (Neon, Vercel Postgres, Railway, Render vb. herhangi bir Postgres ile uyumlu — harici `*.supabase.co` bağımlılığı yok!).
 
-## Kurulum & Geliştirme
+## Kurulum & Yayınlama (Vercel + Neon Postgres)
 
-### 1. Statik Sayfaları Derle ve Doğrula
+### 1. Ortam Değişkenleri (Vercel → Project Settings → Environment Variables)
+- `DATABASE_URL` — PostgreSQL bağlantı adresiniz *(ör. Neon veya Vercel Postgres connection string)*
+- `JWT_SECRET` — En az 32 karakterlik rastgele gizli anahtar
+- *(İsteğe bağlı AI asistanı için)* `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` veya `OPENAI_API_KEY`
+
+### 2. Veritabanı Tablolarını Oluşturma
+Postgres SQL Editor'da (veya `DATABASE_URL` ile `npm run db:migrate` çalıştırarak) sırayla uygulayın:
+1. [`db/001_schema.sql`](db/001_schema.sql)
+2. [`db/002_seed.sql`](db/002_seed.sql)
+
+### 3. Derleme ve Doğrulama
 ```bash
 npm run build
 npm test
 ```
-
-### 2. Supabase Veritabanı Kurulumu
-Supabase Dashboard → **SQL Editor** içinde aşağıdaki 3 dosyayı **sırayla** çalıştırın (tamamı idempotenttir):
-1. [`supabase/migrations/001_schema.sql`](supabase/migrations/001_schema.sql)
-2. [`supabase/migrations/002_rls_and_rpcs.sql`](supabase/migrations/002_rls_and_rpcs.sql)
-3. [`supabase/migrations/003_seed.sql`](supabase/migrations/003_seed.sql)
-
-### 3. Ortam Değişkenleri (Vercel)
-AI metin asistanı (`/api/ai-assist`) için aşağıdaki anahtarlardan **herhangi birini** Vercel Project Settings → Environment Variables bölümüne ekleyin:
-- `ANTHROPIC_API_KEY` *(önerilen)*
-- `GEMINI_API_KEY`
-- `OPENAI_API_KEY`
-
-İsteğe bağlı olarak canonical URL ve sitemap için `SITE_URL` (varsayılan: `https://quantro.vercel.app`) tanımlayabilirsiniz.
-
-## Güvenlik Modeli
-
-- Tüm `public.*` tablolarında **Row Level Security (RLS)** etkindir.
-- XP (`kpuanlar`), rozet (`rozetler`) ve sertifikalar (`sertifikalar`) istemci tarafından doğrudan yazılamaz; sunucu tarafı allowlist'li `SECURITY DEFINER` RPC'ler (`xp_ekle`, `rozet_ver`, `sertifika_dogrula`) kullanılır.
-- Mentor kendi `onayli` alanını değiştiremez; DM alıcısı mesaj içeriğini düzenleyemez (PostgreSQL `BEFORE UPDATE` trigger koruması).
-- Tüm kullanıcı girdileri DOM'a yazılmadan önce `escapeHtml()` / `safeUrl()` ve `data-*` attribute pattern'leri ile XSS'e karşı sterilize edilir.

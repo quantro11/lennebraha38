@@ -8,9 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 let passed = 0;
-function test(name, fn) {
+async function test(name, fn) {
   try {
-    fn();
+    await fn();
     console.log(`  PASS  ${name}`);
     passed += 1;
   } catch (err) {
@@ -23,16 +23,56 @@ console.log('Running Quantro Verification Suite...\n');
 
 test('JS syntax check passes on all scripts and API routes', () => {
   const files = [
+    'assets/js/api-client.js',
     'assets/js/config.js',
     'assets/js/app.js',
     'assets/js/task-board.js',
+    'api/_lib/db.js',
+    'api/_lib/auth.js',
+    'api/_lib/policies.js',
+    'api/auth.js',
+    'api/data.js',
+    'api/rpc.js',
+    'api/health.js',
     'api/ai-assist.js',
     'scripts/build.mjs',
+    'scripts/migrate.mjs',
     'tests/verify.mjs',
   ];
   for (const rel of files) {
     execFileSync(process.execPath, ['--check', path.join(ROOT, rel)], { stdio: 'pipe' });
   }
+});
+
+test('Zero external supabase.co URLs remain in client JS or built HTML', () => {
+  for (const rel of ['assets/js/api-client.js', 'assets/js/config.js', 'assets/js/app.js', 'index.html']) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.ok(!content.includes('.supabase.co'), `${rel} must not call *.supabase.co directly`);
+  }
+});
+
+await test('Zero-trust policies block client writes to kpuanlar, rozetler, sertifikalar, and mentorlar.onayli', async () => {
+  const { TABLE_POLICIES } = await import('../api/_lib/policies.js');
+  assert.equal(TABLE_POLICIES.kpuanlar.insertCols.length, 0);
+  assert.equal(TABLE_POLICIES.rozetler.insertCols.length, 0);
+  assert.equal(TABLE_POLICIES.sertifikalar.insertCols.length, 0);
+  assert.ok(!TABLE_POLICIES.mentorlar.insertCols.includes('onayli'));
+  assert.ok(!TABLE_POLICIES.mentorlar.updateCols.includes('onayli'));
+  assert.deepEqual(TABLE_POLICIES.dm_mesajlari.updateCols, ['okundu']);
+});
+
+await test('scrypt password hashing and HS256 JWT verification reject tampering', async () => {
+  process.env.JWT_SECRET = 'test-secret-key-at-least-32-chars-long!!';
+  const { hashPassword, verifyPassword, signSessionToken, verifySessionToken } = await import('../api/_lib/auth.js');
+  const hash = hashPassword('Quantro2026!');
+  assert.ok(verifyPassword('Quantro2026!', hash), 'Valid password must verify');
+  assert.ok(!verifyPassword('WrongPass123', hash), 'Invalid password must fail');
+
+  const token = signSessionToken({ id: 'u-123', email: 'test@quantro.tr', full_name: 'Test', role: 'user' });
+  const verified = verifySessionToken(token);
+  assert.equal(verified?.id, 'u-123');
+  assert.equal(verified?.email, 'test@quantro.tr');
+  assert.equal(verifySessionToken(token + 'tamper'), null, 'Tampered JWT must be rejected');
 });
 
 test('Zero legacy PHP files remain in repository', () => {
