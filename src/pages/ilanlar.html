@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <section id="ilanlar" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<section id="ilanlar" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">Fırsatlar</div>
@@ -230,7 +228,6 @@
     </div>
   </div>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script>
 // Ilanlar page - load ilanlar and override form handlers
 initPage = async function() {
@@ -239,5 +236,3 @@ initPage = async function() {
 };
 initVizyonPage = async function() { if (typeof ilanBasvurularim === "function") ilanBasvurularim(); };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

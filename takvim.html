@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
-  <!-- Supabase JS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <!-- Pinned Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 </head>
 <body>
   <!-- ===== AUTH OVERLAY (MODAL) ===== -->
@@ -245,8 +245,7 @@
     <button type="button" class="btn btn-primary" style="margin-top:0.5rem;justify-content:center;" onclick="closeMenu(); openAuthModal('login')">Giriş Yap / Kayıt Ol</button>
 
   </div>
-
-  <section id="takvim">
+<section id="takvim">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">Takvim</div>
@@ -335,7 +334,6 @@
       </div>
     </div>
   </section>
-
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
@@ -792,7 +790,6 @@
 
 </body>
 </html>
-
 <script>
 // Takvim page - load etkinlikler + render calendar
 initPage = async function() {
@@ -800,7 +797,6 @@ initPage = async function() {
   if (typeof renderCalendar === "function") renderCalendar();
 };
 </script>
-  <!-- ===== SHARED SCRIPTS ===== -->
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/app.js"></script>
-
 </body></html>

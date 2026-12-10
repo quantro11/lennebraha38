@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = process.env.SITE_URL || 'https://quantro.vercel.app';
+const SUPABASE_SDK_VERSION = '2.49.1';
 
 const PAGE_META = {
   index: {
@@ -140,52 +141,54 @@ function renderHead(meta) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
-  <!-- Supabase JS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <!-- Pinned Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${SUPABASE_SDK_VERSION}/dist/umd/supabase.min.js"></script>
 </head>
 <body>`;
 }
 
-function rewritePhpLinks(html) {
-  return html
-    .replace(/href="index\.php"/g, 'href="/"')
-    .replace(/href="([a-z0-9-]+)\.php"/g, 'href="/$1"')
-    .replace(/location\.href='index\.php'/g, "location.href='/'")
-    .replace(/location\.href='([a-z0-9-]+)\.php'/g, "location.href='/$1'");
-}
-
 function build() {
-  const headerTpl = fs.readFileSync(path.join(ROOT, 'templates/shared/header.php'), 'utf8');
-  const footerTpl = fs.readFileSync(path.join(ROOT, 'templates/shared/footer.php'), 'utf8');
-  const sharedJsTpl = fs.readFileSync(path.join(ROOT, 'templates/shared/shared-js.php'), 'utf8');
+  const headerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/header.html'), 'utf8');
+  const footerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/footer.html'), 'utf8');
+  const trMonths = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const now = new Date();
+  const currentMonthTr = `${trMonths[now.getMonth()]} ${now.getFullYear()}`;
 
   let totalBytes = 0;
   const pages = Object.keys(PAGE_META);
 
   for (const page of pages) {
-    const phpPath = path.join(ROOT, `${page}.php`);
-    if (!fs.existsSync(phpPath)) {
-      throw new Error(`Missing source template: ${phpPath}`);
+    const srcPath = path.join(ROOT, 'src/pages', `${page}.html`);
+    if (!fs.existsSync(srcPath)) {
+      throw new Error(`Missing source page: ${srcPath}`);
     }
-    let src = fs.readFileSync(phpPath, 'utf8');
     const meta = PAGE_META[page];
+    const bodyContent = fs
+      .readFileSync(srcPath, 'utf8')
+      .replaceAll('{{CURRENT_MONTH_TR}}', currentMonthTr);
 
-    src = src.replace(/<\?php\s+include\s+__DIR__\s*\.\s*["']\/templates\/shared\/head\.php["'];\s*\?>/g, () => renderHead(meta));
-    src = src.replace(/<\?php\s+include\s+__DIR__\s*\.\s*["']\/templates\/shared\/header\.php["'];\s*\?>/g, () => headerTpl);
-    src = src.replace(/<\?php\s+include\s+__DIR__\s*\.\s*["']\/templates\/shared\/footer\.php["'];\s*\?>/g, () => footerTpl);
-    src = src.replace(/<\?php\s+include\s+__DIR__\s*\.\s*["']\/templates\/shared\/shared-js\.php["'];\s*\?>/g, () => sharedJsTpl);
-    // Replace dynamic Turkish month/year expression in takvim.php
-    src = src.replace(/<\?php\s+\$months\s*=.*?\?>/g, () => {
-      const trMonths = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-      const now = new Date();
-      return `${trMonths[now.getMonth()]} ${now.getFullYear()}`;
-    });
-
-    if (src.includes('<?php')) {
-      throw new Error(`Unresolved PHP tag in ${page}.php`);
+    // Split page inline <script> (if any) so footer renders before page script and app.js runs last
+    const scriptIdx = bodyContent.indexOf('<script');
+    let mainHtml = bodyContent;
+    let pageScript = '';
+    if (scriptIdx !== -1) {
+      mainHtml = bodyContent.slice(0, scriptIdx).trimEnd();
+      pageScript = bodyContent.slice(scriptIdx).trim();
     }
 
-    const outHtml = rewritePhpLinks(src);
+    const outHtml = [
+      renderHead(meta),
+      headerTpl.trimEnd(),
+      mainHtml,
+      footerTpl.trimEnd(),
+      pageScript,
+      '  <script src="assets/js/config.js"></script>',
+      '  <script src="assets/js/app.js"></script>',
+      '</body></html>\n',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
     const outPath = path.join(ROOT, `${page}.html`);
     fs.writeFileSync(outPath, outHtml, 'utf8');
     totalBytes += Buffer.byteLength(outHtml, 'utf8');
@@ -196,7 +199,7 @@ function build() {
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
 
   // Generate sitemap.xml
-  const today = new Date().toISOString().slice(0, 10);
+  const today = now.toISOString().slice(0, 10);
   const urls = pages
     .map((p) => {
       const m = PAGE_META[p];

@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <!-- ===== HERO ===== -->
+<!-- ===== HERO ===== -->
   <header class="hero">
     <div class="floor-grid"></div>
 
@@ -48,11 +46,11 @@
             </div>
           </div>
           <div class="hero-actions">
-            <a href="ilanlar.php" class="btn btn-primary">
+            <a href="/ilanlar" class="btn btn-primary">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               İlanları Keşfet
             </a>
-            <a href="yarismalar.php" class="btn btn-secondary">
+            <a href="/yarismalar" class="btn btn-secondary">
               Yarışmaları Gör
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
@@ -82,26 +80,26 @@
         <p>XP kazan, takım kur, projeni büyüt</p>
       </div>
       <div class="cards-grid reveal">
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='liderlik.php'">
+        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/liderlik'">
           <div class="card-icon">🏆</div>
           <h3>Liderlik</h3>
           <p>Aktivitelerden XP kazan, seviye atla ve rozetlerini topla. Topluluğun en aktif üyesi ol.</p>
           <div class="liderlik-onizleme" id="liderlik-onizleme" style="margin:.6rem 0;font-size:.8rem;color:var(--text-dim);">Yükleniyor...</div>
           <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='forum.php'">
+        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/forum'">
           <div class="card-icon">💬</div>
           <h3>Forum</h3>
           <p>Yarışmalar, takımlar ve mentorluk üzerine tartış. Sorularına topluluktan cevap al.</p>
           <span class="card-link">Forum'a Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='projeler.php'">
+        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/projeler'">
           <div class="card-icon">🚀</div>
           <h3>Projeler</h3>
           <p>Yarışma sonrası projeni kuluçkada büyüt: fikir → spec → MVP → yayın → yatırımcı.</p>
           <span class="card-link">Projelerime Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='mentorlar.php'">
+        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/mentorlar'">
           <div class="card-icon">🎓</div>
           <h3>Mentorlar</h3>
           <p>Deneyimli üyelerden mentorluk al veya sen mentor ol. Tecrübelerini paylaş.</p>
@@ -111,7 +109,6 @@
     </div>
   </section>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script>
 async function liderlikOnizlemeYukle() {
   try {
@@ -131,5 +128,3 @@ initPage = async function() {
   liderlikOnizlemeYukle();
 };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

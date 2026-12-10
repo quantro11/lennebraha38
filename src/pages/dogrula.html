@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <section id="dogrula">
+<section id="dogrula">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">Doğrulama</div>
@@ -19,7 +17,6 @@
     </div>
   </section>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script>
 function dogrulaTokenKontrol() {
   const token = document.getElementById('dogrula-token')?.value?.trim();
@@ -36,5 +33,3 @@ initPage = async function() {
   }
 };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

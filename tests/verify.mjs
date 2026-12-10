@@ -23,6 +23,7 @@ console.log('Running Quantro Verification Suite...\n');
 
 test('JS syntax check passes on all scripts and API routes', () => {
   const files = [
+    'assets/js/config.js',
     'assets/js/app.js',
     'assets/js/task-board.js',
     'api/ai-assist.js',
@@ -32,6 +33,14 @@ test('JS syntax check passes on all scripts and API routes', () => {
   for (const rel of files) {
     execFileSync(process.execPath, ['--check', path.join(ROOT, rel)], { stdio: 'pipe' });
   }
+});
+
+test('Zero legacy PHP files remain in repository', () => {
+  const phpFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith('.php'));
+  assert.equal(phpFiles.length, 0, `Legacy PHP files must be removed: ${phpFiles.join(', ')}`);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'templates')), 'Legacy templates/ directory must be removed');
+  assert.ok(fs.existsSync(path.join(ROOT, 'src/pages/index.html')), 'src/pages/index.html must exist');
+  assert.ok(fs.existsSync(path.join(ROOT, 'src/partials/header.html')), 'src/partials/header.html must exist');
 });
 
 test('No direct browser calls to api.anthropic.com in client JS', () => {

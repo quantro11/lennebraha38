@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <section id="yarismalar">
+<section id="yarismalar">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">Kategoriler</div>
@@ -197,7 +195,6 @@
     </div>
   </div>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script>
 // Yarismalar page - kategori modal data + JS
     var KD = {
@@ -355,5 +352,3 @@ document.addEventListener('DOMContentLoaded', function() {
 initPage = async function() { if (typeof loadKategoriler === "function") await loadKategoriler(); };
 initVizyonPage = async function() { if (typeof basvuruYukle === "function") basvuruYukle(); };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

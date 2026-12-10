@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <section id="gorevler">
+<section id="gorevler">
     <div class="container">
       <div class="section-header">
         <h2>Görev <span>&amp; Ekip</span> Yönetimi</h2>
@@ -147,11 +145,8 @@
     </div>
   </div>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script src="assets/js/task-board.js"></script>
 <script>
 // Gorevler page - Kanban board
 initPage = async function() { if (typeof initTaskBoard === "function") await initTaskBoard(); };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

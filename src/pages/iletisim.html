@@ -1,6 +1,4 @@
-<?php include __DIR__ . "/templates/shared/head.php"; ?>
-<?php include __DIR__ . "/templates/shared/header.php"; ?>
-  <section id="iletisim">
+<section id="iletisim">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">İletişim</div>
@@ -156,12 +154,9 @@
     </div>
   </section>
 
-<?php include __DIR__ . "/templates/shared/footer.php"; ?>
 <script>
 // Iletisim page - contact form
 initPage = async function() {
   if (typeof overrideContactForm === "function") overrideContactForm();
 };
 </script>
-<?php include __DIR__ . "/templates/shared/shared-js.php"; ?>
-</body></html>

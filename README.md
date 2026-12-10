@@ -4,7 +4,7 @@ Teknofest, TÜBİTAK, ICPC, Kaggle ve CTF yarışmaları için takım kurma, Kan
 
 ## Mimari
 
-- **Ön Yüz:** Modüler şablonlar (`*.php` + `templates/shared/`) → `npm run build` ile önbelleklenebilir harici varlıklara (`assets/css/main.css`, `assets/js/app.js`, `assets/js/task-board.js`) bağlı statik HTML + `robots.txt` + `sitemap.xml` üretimi.
+- **Ön Yüz (Zero-PHP):** Saf HTML5 kaynak şablonları (`src/pages/*.html` + `src/partials/{header,footer}.html`) → `npm run build` ile önbelleklenebilir harici varlıklara (`assets/css/main.css`, `assets/js/config.js`, `assets/js/app.js`, `assets/js/task-board.js`) bağlı statik HTML + `robots.txt` + `sitemap.xml` üretimi. Tüm mevcut görsel tasarım %100 korunmuştur.
 - **Veritabanı & Kimlik Doğrulama:** Supabase (PostgreSQL + Row Level Security + Realtime + Storage + RPC).
 - **Sunucusuz AI Endpoint:** `api/ai-assist.js` (Vercel Serverless Function — API anahtarlarını sunucu tarafında tutar; Anthropic Claude, Google Gemini veya OpenAI destekler).
 - **Barındırma:** Vercel (`vercel.json` ile Clean URLs, güvenlik başlıkları ve `/assets/*` önbellekleme).
