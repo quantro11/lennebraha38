@@ -4,8 +4,8 @@
 // Quantro Supabase Integration Module
 // Bu modül localStorage/DOM tabanlı sahte sistemi Supabase ile değiştirir
 
-const SUPABASE_URL = 'https://shvdsyclykgflyzgpdsi.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNodmRzeWNseWtnZmx5emdwZHNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzU2NjMsImV4cCI6MjA5NjI1MTY2M30.aO9yuXS8uH5YFwYumWIWsjBikQ0SHQJ0n3mGMl7GGXU';
+const SUPABASE_URL = 'https://vmjjunbgcfndnryaznmp.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_jp9ExjTUhszGvo0GqmFYaQ_hEV-HCB3';
 // supabase UMD script'i 'var supabase' globali tanimlar — burada yeniden
 // 'let supabase' TANIMLANAMAZ (SyntaxError: already been declared).
 // 'var' yeniden tanimlamaya izin verir; initSupabase() window.supabase'i kullanir.
