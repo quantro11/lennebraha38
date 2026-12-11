@@ -1296,12 +1296,8 @@ async function initApp() {
       toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    /* ---- CARD TILT ---- */
-    function tiltCard() { /* disabled 3D tilt for crisp flat UI */ }deg) rotateY(${ry}deg) translateZ(8px)`;
-      card.style.setProperty('--mx', `${(x / r.width) * 100}%`);
-      card.style.setProperty('--my', `${(y / r.height) * 100}%`);
-    }
-
+    /* ---- CARD TILT (disabled for crisp flat UI) ---- */
+    function tiltCard() {}
     function resetTilt() {}
 
     /* ---- İLAN FILTER ---- */
