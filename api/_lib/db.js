@@ -1,9 +1,14 @@
-// Quantro — Parameterized PostgreSQL Connection Pool (Zero-Trust Backend)
+// Quantro — Parameterized PostgreSQL Connection Pool + Auto-Bootstrap (Zero-Trust Backend)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
 const { Pool } = pg;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 let pool;
+let schemaReadyPromise = null;
 
 export function getPool() {
   if (!pool) {
@@ -25,10 +30,35 @@ export function getPool() {
 }
 
 /**
+ * Idempotently initializes all 22 tables + seed data on the first cold start
+ * if public.users does not yet exist. Safe to run on any fresh Postgres / Neon DB.
+ */
+export async function ensureSchema() {
+  if (!schemaReadyPromise) {
+    schemaReadyPromise = (async () => {
+      const p = getPool();
+      const check = await p.query("SELECT to_regclass('public.users') AS tbl");
+      if (!check.rows[0]?.tbl) {
+        const dbDir = path.resolve(__dirname, '../../db');
+        const schemaSql = fs.readFileSync(path.join(dbDir, '001_schema.sql'), 'utf8');
+        const seedSql = fs.readFileSync(path.join(dbDir, '002_seed.sql'), 'utf8');
+        await p.query(schemaSql);
+        await p.query(seedSql);
+      }
+    })().catch((err) => {
+      schemaReadyPromise = null;
+      throw err;
+    });
+  }
+  return schemaReadyPromise;
+}
+
+/**
  * Execute a strictly parameterized SQL query ($1, $2, ...).
  * Never interpolate untrusted input into `text`.
  */
 export async function query(text, params = []) {
+  await ensureSchema();
   return getPool().query(text, params);
 }
 
@@ -36,6 +66,7 @@ export async function query(text, params = []) {
  * Execute multiple parameterized queries atomically inside a transaction.
  */
 export async function withTransaction(fn) {
+  await ensureSchema();
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');

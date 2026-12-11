@@ -2,6 +2,11 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "db/**"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
