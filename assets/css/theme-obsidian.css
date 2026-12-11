@@ -281,14 +281,16 @@ nav#main-nav.scrolled {
   box-shadow: none !important;
 }
 
-/* Hero — Atmospheric Warm Daylight Canvas */
+/* Hero — Architectural Daylight Canvas with Subtle Dot Matrix */
 header.hero {
   min-height: auto !important;
-  padding: 7.2rem 0 4.8rem !important;
-  background:
-    radial-gradient(52% 48% at 15% 0%, rgba(37, 99, 235, 0.09), transparent 70%),
-    radial-gradient(45% 45% at 88% 12%, rgba(249, 115, 22, 0.08), transparent 68%),
-    var(--bg-deep) !important;
+  padding: 7.4rem 0 4.5rem !important;
+  background-color: var(--bg-deep) !important;
+  background-image:
+    radial-gradient(56% 52% at 12% 0%, rgba(37, 99, 235, 0.12), transparent 72%),
+    radial-gradient(48% 48% at 90% 8%, rgba(249, 115, 22, 0.1), transparent 70%),
+    radial-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 24px 24px !important;
   border-bottom: 1px solid var(--border);
 }
 
@@ -748,3 +750,270 @@ footer a {
 footer a:hover {
   color: var(--primary) !important;
 }
+
+/* ============================================================================
+   PREMIUM LANDING ARCHITECTURE: Live Metrics Strip, Asymmetric Bento & CTA
+   ============================================================================ */
+.live-metrics-bar {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .live-metrics-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metric-cell {
+  padding: 1.25rem 1.4rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metric-cell:last-child {
+  border-right: none;
+}
+
+.metric-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+}
+
+.metric-lbl {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Hero Workbench Progress Bar */
+.track-readiness {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.track-readiness-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.track-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.track-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Asymmetric 12-Column Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-4 { grid-column: span 4; }
+
+@media (max-width: 960px) {
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-4 {
+    grid-column: span 12;
+  }
+}
+
+.bento-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(37, 99, 235, 0.32);
+}
+
+.bento-card-dark {
+  background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.4);
+}
+
+.bento-card-dark h3 {
+  color: #ffffff !important;
+}
+
+.bento-card-dark p {
+  color: #cbd5e1 !important;
+}
+
+.bento-card-dark .card-link {
+  color: #93c5fd !important;
+}
+
+/* Interactive Mini-Kanban Inside Featured Dark Bento Card */
+.mini-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .mini-kanban {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mk-col {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mk-col-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mk-task {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+
+.mk-task:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(147, 197, 253, 0.45);
+  transform: translateY(-1px);
+}
+
+.mk-task-done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+
+/* Interactive 5-Stage Incubation Stepper */
+.stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stage-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.stage-pill.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+/* Editorial Dark Conversion Banner */
+.cta-banner {
+  background:
+    radial-gradient(50% 80% at 92% 20%, rgba(249, 115, 22, 0.22), transparent 70%),
+    radial-gradient(50% 80% at 10% 90%, rgba(37, 99, 235, 0.28), transparent 70%),
+    #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-2xl);
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.38);
+}
+
+.cta-banner h2 {
+  color: #ffffff !important;
+  font-size: clamp(1.55rem, 3vw, 2.15rem) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.cta-banner p {
+  color: #cbd5e1 !important;
+  max-width: 500px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.cta-banner-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-coral {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 6px 18px -4px rgba(249, 115, 22, 0.45) !important;
+}
+
+.btn-coral:hover {
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+  transform: translateY(-1px) !important;
+}
+

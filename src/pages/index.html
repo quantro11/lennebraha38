@@ -41,17 +41,17 @@
               İlanları Keşfet
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="/yarismalar" class="btn btn-secondary">
-              Yarışmaları İncele
-            </a>
+            <button type="button" class="btn btn-coral" onclick="openAuthModal('register')">
+              Ücretsiz Katıl
+            </button>
           </div>
         </div>
 
         <!-- RIGHT: Interactive Competition Workbench -->
         <div class="hero-bento reveal">
           <div class="hero-bento-head">
-            <span class="hero-bento-label">Alan Seç &amp; Keşfet</span>
-            <span class="hero-bento-status"><span class="hero-bento-dot"></span>2026 Sezonu Aktif</span>
+            <span class="hero-bento-label">quantro.app / sezon-2026</span>
+            <span class="hero-bento-status"><span class="hero-bento-dot"></span>Sezon Aktif</span>
           </div>
 
           <div class="track-tabs" role="tablist" aria-label="Yarışma alanları">
@@ -67,6 +67,13 @@
               <span class="track-urgency-tag" id="ht-tag">BAŞVURULAR AÇIK</span>
             </div>
             <p class="track-detail-desc" id="ht-desc">İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.</p>
+            <div class="track-readiness">
+              <div class="track-readiness-row">
+                <span>Takım Talep Yoğunluğu</span>
+                <span id="ht-pct">82%</span>
+              </div>
+              <div class="track-bar"><div class="track-bar-fill" id="ht-bar" style="width:82%;"></div></div>
+            </div>
             <div class="track-chips" id="ht-chips">
               <span class="track-chip">Gömülü Sistemler</span>
               <span class="track-chip">Python / YZ</span>
@@ -78,59 +85,134 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
-
-          <div class="hero-bento-foot">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
-              <span class="hero-bento-label">Liderlik Özeti</span>
-              <a href="/liderlik" style="font-size:0.78rem;font-weight:600;color:var(--primary);text-decoration:none;">Tümünü gör →</a>
-            </div>
-            <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.83rem;color:var(--text-dim);">Yükleniyor...</div>
-          </div>
         </div>
 
+      </div>
+
+      <!-- LIVE METRICS STRIP (Pulled live from Neon PostgreSQL) -->
+      <div class="live-metrics-bar reveal">
+        <div class="metric-cell">
+          <span class="metric-val" id="m-kategoriler">14</span>
+          <span class="metric-lbl">Yarışma Kategorisi</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val" id="m-ilanlar">—</span>
+          <span class="metric-lbl">Aktif İlan</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val" id="m-profiller">—</span>
+          <span class="metric-lbl">Yarışmacı Profili</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val" id="m-forum">—</span>
+          <span class="metric-lbl">Forum Tartışması</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <section id="topluluk" style="padding:4.5rem 0;">
+  <!-- ===== ASYMMETRIC BENTO SHOWCASE ===== -->
+  <section id="topluluk" style="padding:5rem 0;">
     <div class="container">
       <div class="section-header reveal">
-        <div class="badge-pill">Platform Modülleri</div>
-        <h2>Tek çatı altında çalışma alanı</h2>
-        <p>Yarışma hazırlığından proje teslimine kadar ihtiyacınız olan temel araçlar</p>
+        <div class="badge-pill">Çalışma Alanı</div>
+        <h2>Yarışma sürecinin her adımı tek platformda</h2>
+        <p>Takım kurmaktan teslim tarihlerine kadar canlı ve etkileşimli modüller</p>
       </div>
-      <div class="cards-grid reveal">
-        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/liderlik'" onkeydown="if(event.key==='Enter')location.href='/liderlik'">
-          <div class="card-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+
+      <div class="bento-grid reveal">
+        <!-- FEATURED DARK CARD: Interactive Mini-Kanban (Span 7) -->
+        <div class="bento-card bento-card-dark bento-span-7">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+              <span class="hero-bento-label" style="color:#93c5fd;">CANLI ÖNİZLEME · GÖREV TIKLA &amp; İLERLET</span>
+              <a href="/gorevler" class="card-link" style="text-decoration:none;">Panoyu Aç →</a>
+            </div>
+            <h3 style="font-size:1.35rem;margin-bottom:0.4rem;">Ekipler &amp; Kanban Görev Panosu</h3>
+            <p style="font-size:0.9rem;line-height:1.55;">Özel davet linkiyle ekibini topla, görevleri sütunlar arasında taşı ve ekip duyurularını tek yerden yönet. Aşağıdaki kartlara tıklayarak deneyebilirsin:</p>
           </div>
-          <h3>Liderlik</h3>
-          <p>Topluluk katkılarından XP topla, rozetlerini aç ve aktif üyeler arasındaki sıranı takip et.</p>
+          <div class="mini-kanban" id="mini-kanban">
+            <div class="mk-col">
+              <div class="mk-col-title"><span>Yapılacak</span><span id="mk-c0">1</span></div>
+              <div id="mk-col-0"></div>
+            </div>
+            <div class="mk-col">
+              <div class="mk-col-title"><span>Devam Eden</span><span id="mk-c1">1</span></div>
+              <div id="mk-col-1"></div>
+            </div>
+            <div class="mk-col">
+              <div class="mk-col-title"><span>Tamamlandı</span><span id="mk-c2">1</span></div>
+              <div id="mk-col-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDE CARD: Live Leaderboard (Span 5) -->
+        <div class="bento-card bento-span-5" style="cursor:pointer;" onclick="location.href='/liderlik'">
+          <div>
+            <div class="card-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+            <h3 style="font-size:1.2rem;margin-bottom:0.35rem;">Liderlik &amp; XP Sistemi</h3>
+            <p style="font-size:0.88rem;line-height:1.55;margin-bottom:1rem;">İlan aç, projelerini güncelle, forumda katkı sun; sunucu doğrulamalı XP ve rozetlerle sıralamada yüksel.</p>
+            <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.83rem;color:var(--text-dim);">Yükleniyor...</div>
+          </div>
           <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/forum'" onkeydown="if(event.key==='Enter')location.href='/forum'">
-          <div class="card-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+
+        <!-- LOWER CARD 1: Forum (Span 4) -->
+        <div class="bento-card bento-span-4" style="cursor:pointer;" onclick="location.href='/forum'">
+          <div>
+            <div class="card-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Topluluk Forumu</h3>
+            <p style="font-size:0.86rem;line-height:1.55;">Yarışma şartnameleri, teknik mimari ve donanım seçimleri üzerine sorularını toplulukla tartış.</p>
           </div>
-          <h3>Forum</h3>
-          <p>Yarışma kuralları, teknik mimari ve takım kurma süreçleri üzerine tartışma başlat.</p>
           <span class="card-link">Foruma Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
-          <div class="card-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
+
+        <!-- LOWER CARD 2: Proje Kuluçkası (Span 4) -->
+        <div class="bento-card bento-span-4" style="cursor:pointer;" onclick="location.href='/projeler'">
+          <div>
+            <div class="card-icon" style="background:var(--accent-soft)!important;color:var(--accent)!important;border-color:rgba(249,115,22,0.22)!important;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
+            </div>
+            <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Proje Kuluçkası</h3>
+            <p style="font-size:0.86rem;line-height:1.55;margin-bottom:0.85rem;">Yarışma sonrası projeni gerçek bir ürüne dönüştür, aşamalarını şeffaf biçimde takip et.</p>
+            <div class="stage-pills">
+              <span class="stage-pill active">Fikir</span>
+              <span class="stage-pill active">Spec</span>
+              <span class="stage-pill active">MVP</span>
+              <span class="stage-pill">Yayında</span>
+              <span class="stage-pill">Yatırımcı</span>
+            </div>
           </div>
-          <h3>Projeler</h3>
-          <p>Projeni fikirden tasarım, MVP ve canlı yayın aşamalarına kadar adım adım takip et.</p>
           <span class="card-link">Projeleri Aç <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/mentorlar'" onkeydown="if(event.key==='Enter')location.href='/mentorlar'">
-          <div class="card-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+
+        <!-- LOWER CARD 3: Mentorlar (Span 4) -->
+        <div class="bento-card bento-span-4" style="cursor:pointer;" onclick="location.href='/mentorlar'">
+          <div>
+            <div class="card-icon" style="background:var(--success-soft)!important;color:var(--success)!important;border-color:rgba(5,150,105,0.22)!important;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Mentorluk Ağı</h3>
+            <p style="font-size:0.86rem;line-height:1.55;">Önceki sezon finalistlerinden ve mühendislerden teknik tasarım incelemesi talep et.</p>
           </div>
-          <h3>Mentorlar</h3>
-          <p>Alanında deneyimli mentorlardan teknik inceleme ve yönlendirme talebi oluştur.</p>
           <span class="card-link">Mentorları Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </div>
+
+      <!-- ===== CONVERSION BANNER ===== -->
+      <div class="cta-banner reveal" style="margin-top:3.5rem;">
+        <div>
+          <h2>Ekibini bugün kur, 2026 sezonuna hazır gir.</h2>
+          <p>Ücretsiz hesabını saniyeler içinde oluştur; profilini yayınla, aktif ilanlara başvur veya kendi yarışma ekibini kur.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <button type="button" class="btn btn-coral" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
+          <a href="/yarismalar" class="btn btn-secondary">Yarışmaları İncele</a>
         </div>
       </div>
     </div>
@@ -141,6 +223,7 @@ const HERO_TRACKS = {
   teknofest: {
     title: 'Teknofest 2026',
     tag: 'BAŞVURULAR AÇIK',
+    pct: 82,
     desc: 'İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.',
     chips: ['Gömülü Sistemler', 'Python / YZ', 'CAD & Mekanik', 'Aviyonik'],
     cta: 'Teknofest ilanlarını ve ekipleri gör',
@@ -149,6 +232,7 @@ const HERO_TRACKS = {
   tubitak: {
     title: 'TÜBİTAK 2204-A & 2209-A',
     tag: 'ARAŞTIRMA DESTEĞİ',
+    pct: 68,
     desc: 'Lise ve üniversite araştırma projeleri için akademik danışmanlık, deney tasarımı ve ekip arkadaşı eşleşmesi.',
     chips: ['Veri Analizi', 'Literatür', 'Biyoteknoloji', 'Fizik / Mat'],
     cta: 'TÜBİTAK programlarını incele',
@@ -157,6 +241,7 @@ const HERO_TRACKS = {
   icpc: {
     title: 'ICPC & Algoritma',
     tag: 'HAFTALIK TURLAR',
+    pct: 74,
     desc: 'ACM-ICPC, Codeforces ve LeetCode yarışmaları için 3 kişilik algoritma takımları kur, problem setleriyle hazırlan.',
     chips: ['C++ / STL', 'Graf Teorisi', 'Dinamik Programlama', 'Veri Yapıları'],
     cta: 'Yazılım profillerini keşfet',
@@ -165,6 +250,7 @@ const HERO_TRACKS = {
   ctf: {
     title: 'Siber Güvenlik & CTF',
     tag: 'JEOPARDY & A/D',
+    pct: 79,
     desc: 'Web güvenliği, kriptografi, tersine mühendislik ve adli bilişim alanlarında CTF ekibini oluştur.',
     chips: ['Web / OWASP', 'Reverse Eng', 'Pwn / Binary', 'Forensics'],
     cta: 'Siber güvenlik topluluğuna katıl',
@@ -182,11 +268,55 @@ function selectHeroTrack(key, btn) {
   document.getElementById('ht-title').textContent = t.title;
   document.getElementById('ht-tag').textContent = t.tag;
   document.getElementById('ht-desc').textContent = t.desc;
+  document.getElementById('ht-pct').textContent = t.pct + '%';
+  document.getElementById('ht-bar').style.width = t.pct + '%';
   document.getElementById('ht-chips').innerHTML = t.chips.map((c) => '<span class="track-chip">' + escapeHtml(c) + '</span>').join('');
   document.getElementById('ht-cta-label').textContent = t.cta;
   document.getElementById('ht-cta').setAttribute('href', t.href);
 }
 window.selectHeroTrack = selectHeroTrack;
+
+const MINI_TASKS = [
+  { id: 1, title: 'KTR Rapor Taslağı', col: 0 },
+  { id: 2, title: 'Telemetri Arayüzü', col: 1 },
+  { id: 3, title: 'Ekip Kurulumu', col: 2 }
+];
+
+function renderMiniKanban() {
+  for (let c = 0; c < 3; c++) {
+    const list = MINI_TASKS.filter((t) => t.col === c);
+    const box = document.getElementById('mk-col-' + c);
+    const cnt = document.getElementById('mk-c' + c);
+    if (cnt) cnt.textContent = String(list.length);
+    if (!box) continue;
+    box.innerHTML = list.map((t) =>
+      '<button type="button" class="mk-task ' + (c === 2 ? 'mk-task-done' : '') + '" onclick="advanceMiniTask(' + t.id + ')">' + escapeHtml(t.title) + '</button>'
+    ).join('');
+  }
+}
+
+function advanceMiniTask(id) {
+  const t = MINI_TASKS.find((x) => x.id === id);
+  if (!t) return;
+  t.col = (t.col + 1) % 3;
+  renderMiniKanban();
+}
+window.advanceMiniTask = advanceMiniTask;
+
+async function liveMetricsYukle() {
+  const say = async (tablo) => {
+    try { const { count } = await supabase.from(tablo).select('id', { count: 'exact', head: true }); return count || 0; }
+    catch { return 0; }
+  };
+  const [kat, ilan, prof, forum] = await Promise.all([
+    say('kategoriler'), say('ilanlar'), say('profiller'), say('forum_konulari')
+  ]);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+  set('m-kategoriler', kat || 14);
+  set('m-ilanlar', ilan);
+  set('m-profiller', prof);
+  set('m-forum', forum);
+}
 
 async function liderlikOnizlemeYukle() {
   try {
@@ -194,14 +324,16 @@ async function liderlikOnizlemeYukle() {
     const el = document.getElementById('liderlik-onizleme');
     if (!el) return;
     if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : escapeHtml(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--primary);">'+Number(k.xp)+' XP</b></div>').join('');
+    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : escapeHtml(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--primary);">'+Number(k.xp)+' XP</b></div>').join('');
   } catch (e) {}
 }
 async function onizlemeKullaniciId() {
   try { const s = (await supabase.auth.getSession()).data.session; window._qtUserId = s?.user?.id; } catch (e) {}
 }
 initPage = async function() {
+  renderMiniKanban();
   onizlemeKullaniciId();
   liderlikOnizlemeYukle();
+  liveMetricsYukle();
 };
 </script>
