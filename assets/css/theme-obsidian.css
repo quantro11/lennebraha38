@@ -1,0 +1,487 @@
+/* ============================================================================
+   Quantro — Precision Obsidian Design System (Anti-AI-Slop Overhaul)
+   Inspired by Linear, Vercel, and Raycast: neutral dark surfaces, 1px hairline
+   borders, crisp Inter + JetBrains Mono typography, zero neon glows or gimmicks.
+   ============================================================================ */
+
+:root {
+  --brand: #09090b;
+  --brand-light: #18181b;
+  --brand-glow: transparent;
+
+  --bg-deep: #09090b;
+  --bg-surface: #0c0c0e;
+  --bg-card: #111113;
+  --bg-card-hover: #18181b;
+  --card-bg: #111113;
+
+  --primary: #fafafa;
+  --primary-glow: transparent;
+  --accent: #3b82f6;
+  --accent-glow: transparent;
+
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+
+  --text-main: #fafafa;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-active: rgba(255, 255, 255, 0.28);
+  --glass: rgba(9, 9, 11, 0.86);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+  --shadow-glow: none;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 18px;
+}
+
+/* Kill all AI-slop decorative layers and custom laggy cursors */
+#v-bg-canvas,
+#v-cursor,
+#v-cursor-ring,
+.bg-scene,
+.bg-orb,
+.noise-overlay,
+.floor-grid,
+.f-cube,
+.sphere-orbit,
+.sphere-glow,
+#v-sphere-canvas {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+html,
+body {
+  background: var(--bg-deep) !important;
+  color: var(--text-main) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  cursor: auto !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button,
+[role='button'],
+select,
+input[type='submit'] {
+  cursor: pointer !important;
+}
+
+/* Typography — restrained, editorial, zero gradient text gimmicks */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: -0.03em !important;
+  color: var(--text-main) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Navigation */
+nav#main-nav {
+  padding: 0.85rem 0 !important;
+  background: rgba(9, 9, 11, 0.84) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+nav#main-nav.scrolled {
+  padding: 0.72rem 0 !important;
+  background: rgba(9, 9, 11, 0.94) !important;
+  border-bottom: 1px solid var(--border-hover) !important;
+  box-shadow: none !important;
+}
+
+.hamburger {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.hamburger:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-hover) !important;
+}
+
+/* Slide-in Drawer */
+.drawer-panel {
+  background: #0c0c0e !important;
+  border-left: 1px solid var(--border) !important;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.75) !important;
+}
+
+.drawer-links a {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--text-dim) !important;
+  padding: 0.62rem 0.8rem !important;
+  border-radius: var(--radius-md) !important;
+  gap: 0.7rem !important;
+}
+
+.drawer-links a svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.drawer-links a:hover {
+  color: var(--text-main) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: transparent !important;
+  transform: none !important;
+}
+
+.drawer-links a:hover svg {
+  color: var(--text-main);
+}
+
+/* Buttons — high contrast, crisp, zero neon glow */
+.btn,
+.auth-btn {
+  border-radius: var(--radius-md) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.btn-primary,
+.auth-btn {
+  background: #fafafa !important;
+  color: #09090b !important;
+  border: 1px solid #fafafa !important;
+}
+
+.btn-primary:hover,
+.auth-btn:hover {
+  background: #e4e4e7 !important;
+  border-color: #e4e4e7 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary,
+.btn-ghost {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-hover) !important;
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-active) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Eyebrows & Section Pills */
+.hero-eyebrow,
+.badge-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--text-dim) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  padding: 0.32rem 0.75rem !important;
+  box-shadow: none !important;
+}
+
+/* Hero Section — Editorial Split Layout */
+header.hero {
+  min-height: auto !important;
+  padding: 7.5rem 0 4.5rem !important;
+  background: radial-gradient(60% 45% at 50% 0%, rgba(59, 130, 246, 0.07), transparent 70%) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-layout {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 3.5rem !important;
+  align-items: center !important;
+}
+
+@media (max-width: 960px) {
+  .hero-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+  }
+}
+
+.hero-content {
+  text-align: left !important;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.4rem) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  margin: 1.1rem 0 1.25rem !important;
+}
+
+.hero-content h1 .h1-muted {
+  color: var(--text-dim) !important;
+  display: block;
+}
+
+.hero-content > p {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-dim) !important;
+  max-width: 520px !important;
+  margin: 0 0 2rem !important;
+}
+
+.hero-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.hero-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.hero-step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+  line-height: 1;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.hero-step-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.15rem;
+}
+
+.hero-step-desc {
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Hero Right Panel — Clean Product Snapshot */
+.hero-bento {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-bento-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bento-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hero-bento-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.hero-bento-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.hero-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.85rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.hero-track-item:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+
+.hero-track-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hero-track-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hero-bento-foot {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* Cards — Flat, Crisp, Hairline Borders, Zero 3D Wobble */
+.card-3d,
+.ilan-card,
+.profil-card,
+.mentor-kart,
+.proje-kart,
+.forum-konu,
+.ekip-card,
+.analitik-kart,
+.sss-item,
+.page-form-area,
+.auth-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease !important;
+}
+
+.card-3d:hover,
+.ilan-card:hover,
+.profil-card:hover,
+.mentor-kart:hover,
+.proje-kart:hover,
+.forum-konu:hover,
+.ekip-card:hover {
+  border-color: var(--border-hover) !important;
+  background: var(--bg-card-hover) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.card-icon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-main) !important;
+  margin-bottom: 1rem !important;
+  box-shadow: none !important;
+}
+
+.card-link {
+  color: var(--text-main) !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+}
+
+/* Auth Modal — Clean Split Obsidian */
+#auth-overlay {
+  background: rgba(9, 9, 11, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.auth-panel-left {
+  background: #0c0c0e !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+.auth-panel-right {
+  background: #09090b !important;
+}
+
+.auth-left-headline .hl-blue {
+  color: var(--text-dim) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--text-dim) !important;
+}
+
+.auth-feature-icon {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-main) !important;
+}
+
+.auth-input,
+.form-control {
+  background: #0c0c0e !important;
+  border: 1px solid var(--border-hover) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-main) !important;
+}
+
+.auth-input:focus,
+.form-control:focus {
+  border-color: #fafafa !important;
+  box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.1) !important;
+}
+
+/* Footer */
+footer {
+  background: #09090b !important;
+  border-top: 1px solid var(--border) !important;
+}

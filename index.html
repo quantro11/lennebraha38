@@ -19,8 +19,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/theme-obsidian.css">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js"></script>
 </head>
@@ -29,42 +30,48 @@
   <div id="auth-overlay" role="dialog" aria-modal="true" aria-label="Giriş Yap veya Kayıt Ol">
     <button type="button" class="auth-close-btn" onclick="closeAuthModal()" aria-label="Giriş penceresini kapat">✕</button>
 
-    <!-- LEFT PANEL: Branding -->
+    <!-- LEFT PANEL: Editorial Branding -->
     <div class="auth-panel-left">
       <div class="auth-left-top">
         <div class="auth-left-logo">
-          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:40px;width:auto;">
+          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
         </div>
         <div class="auth-left-headline">
-          Yarışmada<br><span class="hl-blue">Kazanmaya</span><br>Hazır mısın?
+          Ekibini kur,<br><span class="hl-blue">birlikte üret.</span>
         </div>
-        <p class="auth-left-desc">Teknofest'ten ICPC'ye, TÜBİTAK'tan Kaggle'a — Türkiye'nin en yetenekli zihinleri burada buluşuyor.</p>
+        <p class="auth-left-desc">Teknofest, TÜBİTAK, ICPC ve CTF ekipleri için ilan, görev panosu, mentorluk ve topluluk alanı.</p>
         <div class="auth-left-features">
           <div class="auth-feature-row">
-            <div class="auth-feature-icon" style="background:rgba(59,130,246,0.12);">🏆</div>
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
             <div class="auth-feature-text">
-              <div class="auth-feature-title">500+ Yarışma</div>
-              <div class="auth-feature-sub">Teknofest, TÜBİTAK, ICPC ve daha fazlası</div>
+              <div class="auth-feature-title">Yarışma Takibi</div>
+              <div class="auth-feature-sub">Başvurularını, rapor tarihlerini ve süreçlerini tek yerde tut</div>
             </div>
           </div>
           <div class="auth-feature-row">
-            <div class="auth-feature-icon" style="background:rgba(6,182,212,0.12);">👥</div>
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
             <div class="auth-feature-text">
-              <div class="auth-feature-title">Takım Kurma</div>
-              <div class="auth-feature-sub">Alanında uzman ekip arkadaşları bul</div>
+              <div class="auth-feature-title">Takım &amp; Görev Panosu</div>
+              <div class="auth-feature-sub">Davet linki ile ekip kur, Kanban panosunda iş bölümü yap</div>
             </div>
           </div>
           <div class="auth-feature-row">
-            <div class="auth-feature-icon" style="background:rgba(139,92,246,0.12);">🤖</div>
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
             <div class="auth-feature-text">
-              <div class="auth-feature-title">AI Destekli</div>
-              <div class="auth-feature-sub">Sana özel yarışma ve profil önerileri</div>
+              <div class="auth-feature-title">Doğrulanabilir Profil</div>
+              <div class="auth-feature-sub">Projelerini, mentorluk geçmişini ve sertifikalarını sergile</div>
             </div>
           </div>
         </div>
       </div>
       <div class="auth-left-bottom">
-        © 2026 Quantro · <a href="#">Gizlilik Politikası</a> · <a href="#">Şartlar</a>
+        © 2026 Quantro · <a href="/sss">SSS</a> · <a href="/iletisim">İletişim</a>
       </div>
     </div>
 
@@ -72,9 +79,9 @@
     <div class="auth-panel-right">
       <div class="auth-card">
         <div class="auth-logo">
-          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:40px;width:auto;">
+          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
         </div>
-        <p class="auth-subtitle">Hesabınıza giriş yapın veya yeni hesap oluşturun 🏆</p>
+        <p class="auth-subtitle">Hesabınıza giriş yapın veya yeni hesap oluşturun</p>
 
         <div class="auth-tabs">
           <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Giriş Yap</button>
@@ -86,97 +93,65 @@
         <!-- LOGIN FORM -->
         <div id="auth-login-form" class="auth-form">
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Kullanıcı Adı veya E-posta</label>
-            <input type="text" class="auth-input" id="login-username" placeholder="kullanici@email.com" autocomplete="username">
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Kullanıcı Adı veya E-posta</label>
+            <input type="text" class="auth-input" id="login-username" placeholder="ornek@email.com" autocomplete="username">
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Şifre</label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Şifre</label>
             <div class="pw-wrap">
               <input type="password" class="auth-input" id="login-password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
               <button type="button" class="pw-toggle" onclick="togglePw('login-password',this)" tabindex="-1" title="Şifreyi göster/gizle">
-                <svg id="login-password-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="login-password-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
-          <button class="auth-btn" onclick="doLogin()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-            Giriş Yap
-          </button>
+          <button class="auth-btn" onclick="doLogin()">Giriş Yap</button>
         </div>
 
         <!-- REGISTER FORM -->
         <div id="auth-register-form" class="auth-form" style="display:none;">
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Ad Soyad <span style="color:#ef4444">*</span></label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Ad Soyad <span style="color:#ef4444">*</span></label>
             <input type="text" class="auth-input" id="reg-name" placeholder="Adınız Soyadınız" autocomplete="name">
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Kullanıcı Adı <span style="color:#ef4444">*</span></label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Kullanıcı Adı <span style="color:#ef4444">*</span></label>
             <input type="text" class="auth-input" id="reg-username" placeholder="kullaniciadi" autocomplete="username">
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">E-posta <span style="color:#ef4444">*</span></label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">E-posta <span style="color:#ef4444">*</span></label>
             <input type="email" class="auth-input" id="reg-email" placeholder="ornek@email.com" autocomplete="email">
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Şifre <span style="color:#ef4444">*</span></label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Şifre <span style="color:#ef4444">*</span></label>
             <div class="pw-wrap">
               <input type="password" class="auth-input" id="reg-password" placeholder="En az 6 karakter" autocomplete="new-password">
               <button type="button" class="pw-toggle" onclick="togglePw('reg-password',this)" tabindex="-1" title="Şifreyi göster/gizle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;color:var(--text-dim);display:block;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;">Şifre Tekrar <span style="color:#ef4444">*</span></label>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:0.4rem;">Şifre Tekrar <span style="color:#ef4444">*</span></label>
             <div class="pw-wrap">
               <input type="password" class="auth-input" id="reg-password2" placeholder="Şifrenizi tekrar girin" autocomplete="new-password" onkeydown="if(event.key==='Enter') doRegister()">
               <button type="button" class="pw-toggle" onclick="togglePw('reg-password2',this)" tabindex="-1" title="Şifreyi göster/gizle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
-          <button class="auth-btn" onclick="doRegister()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-            Hesap Oluştur
-          </button>
+          <button class="auth-btn" onclick="doRegister()">Hesap Oluştur</button>
         </div>
       </div>
     </div>
-
   </div>
-
-  <script>
-  /* Sayfa gecislerinde giris ekrani flash'ini onle: oturum varsa overlay'i ilk boyamada gosterme */
-  try {
-    var k = Object.keys(localStorage).find(function(x) { return x.indexOf('sb-') === 0 && x.indexOf('-auth-token') > 0; });
-    if (k && (localStorage.getItem(k) || '').indexOf('access_token') > -1) {
-      var ao = document.getElementById('auth-overlay');
-      if (ao) ao.style.display = 'none';
-    }
-  } catch (e) {}
-  </script>
-
-  <!-- PARTICLE CANVAS + CURSOR -->
-  <canvas id="v-bg-canvas"></canvas>
-  <div id="v-cursor"></div>
-  <div id="v-cursor-ring"></div>
-
-  <!-- BG -->
-  <div class="bg-scene">
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-orb bg-orb-3"></div>
-  </div>
-  <div class="noise-overlay"></div>
 
   <!-- ===== NAV ===== -->
   <nav id="main-nav" aria-label="Ana gezinme">
     <div class="container">
       <div class="nav-content">
         <a href="/" class="logo" aria-label="Quantro Ana Sayfa" style="display:flex;align-items:center;gap:0;">
-          <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:34px;width:auto;">
+          <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:32px;width:auto;">
         </a>
         <div class="nav-actions">
           <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
@@ -184,7 +159,7 @@
             <div class="nav-user-badge" id="nav-user-badge" role="button" tabindex="0" aria-label="Profil Menüsü" onclick="toggleUserDropdown()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserDropdown()" title="Profil Menüsü">
               <div class="nav-user-avatar" id="nav-user-avatar">?</div>
               <span id="nav-user-name">Kullanıcı</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;transition:transform 0.2s" id="nav-chevron"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;transition:transform 0.2s" id="nav-chevron"><path d="m6 9 6 6 6-6"/></svg>
             </div>
             <div class="nav-user-dropdown" id="nav-user-dropdown">
               <div class="dropdown-header">
@@ -192,21 +167,21 @@
                 <div class="dropdown-header-email" id="dd-email">—</div>
               </div>
               <button class="dropdown-item" onclick="closeUserDropdown(); openSettingsModal()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 Ayarlar
               </button>
               <button class="dropdown-item" onclick="closeUserDropdown(); openProfilForm()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                Profili Düzelt
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profili Düzenle
               </button>
               <button class="dropdown-item" onclick="closeUserDropdown(); openDmModal('','')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Mesajlar
                 <span class="nav-icon-wrap"><span class="dm-bildirim-rozet" id="dm-bildirim-rozet"></span></span>
               </button>
               <div class="dropdown-divider"></div>
               <button class="dropdown-item danger" onclick="closeUserDropdown(); doLogout()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                 Çıkış Yap
               </button>
             </div>
@@ -223,133 +198,152 @@
   <div class="mobile-menu" id="mobile-menu" onclick="if(event.target===this) closeMenu()">
     <div class="drawer-panel" role="navigation" aria-label="Sayfa menüsü">
       <div class="drawer-header">
-        <span class="drawer-title">Menü</span>
+        <span class="drawer-title">Gezinme</span>
         <button type="button" class="drawer-close" onclick="closeMenu()" aria-label="Menüyü kapat">✕</button>
       </div>
       <div class="drawer-links">
-        <a href="/" onclick="closeMenu()"><span>🏠</span> Ana Sayfa</a>
-        <a href="/yarismalar" onclick="closeMenu()"><span>🏆</span> Yarışmalar</a>
-        <a href="/ilanlar" onclick="closeMenu()"><span>📋</span> İlanlar</a>
-        <a href="/profiller" onclick="closeMenu()"><span>👤</span> Profiller</a>
-        <a href="/gorevler" onclick="closeMenu()"><span>🤝</span> Ekipler &amp; Görevler</a>
-        <a href="/forum" onclick="closeMenu()"><span>💬</span> Forum</a>
-        <a href="/liderlik" onclick="closeMenu()"><span>⚡</span> Liderlik</a>
-        <a href="/projeler" onclick="closeMenu()"><span>🚀</span> Projeler</a>
-        <a href="/mentorlar" onclick="closeMenu()"><span>🎓</span> Mentorlar</a>
-        <a href="/takvim" onclick="closeMenu()"><span>📅</span> Takvim</a>
-        <a href="/dogrula" onclick="closeMenu()"><span>🏅</span> Sertifika Doğrula</a>
-        <a href="/panel" onclick="closeMenu()"><span>📊</span> Panel</a>
-        <a href="/sss" onclick="closeMenu()"><span>❓</span> SSS</a>
-        <a href="/iletisim" onclick="closeMenu()"><span>✉️</span> İletişim</a>
+        <a href="/" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ana Sayfa</a>
+        <a href="/yarismalar" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Yarışmalar</a>
+        <a href="/ilanlar" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>İlanlar</a>
+        <a href="/profiller" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profiller</a>
+        <a href="/gorevler" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>Ekipler &amp; Görevler</a>
+        <a href="/forum" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Forum</a>
+        <a href="/liderlik" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>Liderlik</a>
+        <a href="/projeler" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>Projeler</a>
+        <a href="/mentorlar" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Mentorlar</a>
+        <a href="/takvim" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Takvim</a>
+        <a href="/dogrula" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Sertifika Doğrula</a>
+        <a href="/panel" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Panel</a>
+        <a href="/sss" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>SSS</a>
+        <a href="/iletisim" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>İletişim</a>
       </div>
     </div>
   </div>
-<!-- ===== HERO ===== -->
+  <!-- ===== HERO ===== -->
   <header class="hero">
-    <div class="floor-grid"></div>
-
-    <!-- floating 3D wireframe cubes -->
-    <div class="f-cube c1"><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div></div>
-    <div class="f-cube c2"><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div></div>
-    <div class="f-cube c3"><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div></div>
-    <div class="f-cube c4"><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div></div>
-
     <div class="container">
       <div class="hero-layout">
 
-        <!-- LEFT: Visionary Text -->
+        <!-- LEFT: Editorial Copy -->
         <div class="hero-content reveal">
-          <div class="hero-eyebrow">YARIŞMA PLATFORMU</div>
+          <div class="hero-eyebrow">YARIŞMA &amp; TAKIM PLATFORMU</div>
           <h1>
-            <span class="h1-l1">Fikir Senden,</span>
-            <span class="h1-l2">Takımını Bulması</span>
-            <span class="h1-l3">Bizden.</span>
+            Yarışma ekibini kur,
+            <span class="h1-muted">projeni disiplinle yönet.</span>
           </h1>
-          <p>Teknofest'ten ICPC'ye, TÜBİTAK'tan Kaggle'a — Türkiye'nin en yetenekli zihinleri burada buluşuyor. Ekibini kur, mentörünü seç, projenle dünyayı değiştir.</p>
+          <p>Teknofest, TÜBİTAK, ICPC ve siber güvenlik yarışmaları için doğru rolü bul, ekibini oluştur, görev panosunda ilerle ve mentorluk desteği al.</p>
 
-          <!-- Platform Nasıl Çalışır -->
-          <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2.5rem;text-align:left;">
-            <div style="display:flex;align-items:flex-start;gap:0.85rem;">
-              <div style="width:32px;height:32px;min-width:32px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">📋</div>
+          <div class="hero-steps">
+            <div class="hero-step">
+              <span class="hero-step-num">01</span>
               <div>
-                <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.1rem;">İlan Aç veya Keşfet</div>
-                <div style="font-size:0.8rem;color:var(--text-dim);">Aradığın rolü veya projeyi saniyeler içinde yayınla ya da mevcut ilanları filtrele.</div>
+                <div class="hero-step-title">İlan yayınla veya filtrele</div>
+                <div class="hero-step-desc">Aradığın teknik rolü, şehri ve yarışma alanını belirleyerek doğrudan ilan aç.</div>
               </div>
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.85rem;">
-              <div style="width:32px;height:32px;min-width:32px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🤝</div>
+            <div class="hero-step">
+              <span class="hero-step-num">02</span>
               <div>
-                <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.1rem;">Eşleş & İletişime Geç</div>
-                <div style="font-size:0.8rem;color:var(--text-dim);">Profilleri incele, başvur ve ortalama 48 saniyede eşleşme sağla.</div>
+                <div class="hero-step-title">Doğru profillerle eşleş</div>
+                <div class="hero-step-desc">Yeteneklere ve müsaitlik durumuna göre profilleri incele, doğrudan mesajlaş.</div>
               </div>
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.85rem;">
-              <div style="width:32px;height:32px;min-width:32px;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🏆</div>
+            <div class="hero-step">
+              <span class="hero-step-num">03</span>
               <div>
-                <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.1rem;">Yarış & Kazan</div>
-                <div style="font-size:0.8rem;color:var(--text-dim);">Takımınla yarışmaya katıl, mentör desteği al, ödülünü topla.</div>
+                <div class="hero-step-title">Görev panosu ve takvimle ilerle</div>
+                <div class="hero-step-desc">Davet linkiyle ekibini topla, Kanban görev panosu ve başvuru takvimiyle teslimleri kaçırma.</div>
               </div>
             </div>
           </div>
+
           <div class="hero-actions">
             <a href="/ilanlar" class="btn btn-primary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               İlanları Keşfet
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="/yarismalar" class="btn btn-secondary">
-              Yarışmaları Gör
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Yarışmaları İncele
             </a>
           </div>
-
         </div>
 
-        <!-- RIGHT: 3D Sphere -->
-        <div class="hero-visual">
-          <div class="sphere-orbit"></div>
-          <div class="sphere-orbit"></div>
-          <div class="sphere-glow"></div>
-          <canvas id="v-sphere-canvas" width="500" height="500"></canvas>
+        <!-- RIGHT: Clean Product Snapshot -->
+        <div class="hero-bento reveal">
+          <div class="hero-bento-head">
+            <span class="hero-bento-label">Aktif Alanlar</span>
+            <span class="hero-bento-status"><span class="hero-bento-dot"></span>2026 Sezonu</span>
+          </div>
+          <div class="hero-track-list">
+            <a href="/yarismalar" class="hero-track-item">
+              <span class="hero-track-name">Teknofest 2026</span>
+              <span class="hero-track-meta">İHA · YZ · Roket · Siber</span>
+            </a>
+            <a href="/yarismalar" class="hero-track-item">
+              <span class="hero-track-name">TÜBİTAK Programları</span>
+              <span class="hero-track-meta">2204-A · 2209-A · Olimpiyat</span>
+            </a>
+            <a href="/yarismalar" class="hero-track-item">
+              <span class="hero-track-name">Yazılım &amp; Algoritma</span>
+              <span class="hero-track-meta">ICPC · Codeforces · LeetCode</span>
+            </a>
+            <a href="/yarismalar" class="hero-track-item">
+              <span class="hero-track-name">Siber Güvenlik</span>
+              <span class="hero-track-meta">Jeopardy · Attack &amp; Defense</span>
+            </a>
+          </div>
+          <div class="hero-bento-foot">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+              <span class="hero-bento-label">Liderlik Özeti</span>
+              <a href="/liderlik" style="font-size:0.78rem;color:var(--text-dim);text-decoration:none;">Tümünü gör →</a>
+            </div>
+            <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.82rem;color:var(--text-dim);">Yükleniyor...</div>
+          </div>
         </div>
 
       </div>
     </div>
-
-
   </header>
 
-  <section id="topluluk" style="padding:5rem 0;">
+  <section id="topluluk" style="padding:4.5rem 0;">
     <div class="container">
       <div class="section-header reveal">
-        <div class="badge-pill">Topluluk</div>
-        <h2>Topluluğa Katıl</h2>
-        <p>XP kazan, takım kur, projeni büyüt</p>
+        <div class="badge-pill">Platform Modülleri</div>
+        <h2>Tek çatı altında çalışma alanı</h2>
+        <p>Yarışma hazırlığından proje teslimine kadar ihtiyacınız olan temel araçlar</p>
       </div>
       <div class="cards-grid reveal">
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/liderlik'">
-          <div class="card-icon">🏆</div>
+        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/liderlik'" onkeydown="if(event.key==='Enter')location.href='/liderlik'">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </div>
           <h3>Liderlik</h3>
-          <p>Aktivitelerden XP kazan, seviye atla ve rozetlerini topla. Topluluğun en aktif üyesi ol.</p>
-          <div class="liderlik-onizleme" id="liderlik-onizleme" style="margin:.6rem 0;font-size:.8rem;color:var(--text-dim);">Yükleniyor...</div>
-          <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <p>Topluluk katkılarından XP topla, rozetlerini aç ve aktif üyeler arasındaki sıranı takip et.</p>
+          <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/forum'">
-          <div class="card-icon">💬</div>
+        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/forum'" onkeydown="if(event.key==='Enter')location.href='/forum'">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
           <h3>Forum</h3>
-          <p>Yarışmalar, takımlar ve mentorluk üzerine tartış. Sorularına topluluktan cevap al.</p>
-          <span class="card-link">Forum'a Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <p>Yarışma kuralları, teknik mimari ve takım kurma süreçleri üzerine tartışma başlat.</p>
+          <span class="card-link">Foruma Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/projeler'">
-          <div class="card-icon">🚀</div>
+        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
+          </div>
           <h3>Projeler</h3>
-          <p>Yarışma sonrası projeni kuluçkada büyüt: fikir → spec → MVP → yayın → yatırımcı.</p>
-          <span class="card-link">Projelerime Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <p>Projeni fikirden tasarım, MVP ve canlı yayın aşamalarına kadar adım adım takip et.</p>
+          <span class="card-link">Projeleri Aç <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
-        <div class="card-3d" style="cursor:pointer;" onclick="location.href='/mentorlar'">
-          <div class="card-icon">🎓</div>
+        <div class="card-3d" role="button" tabindex="0" onclick="location.href='/mentorlar'" onkeydown="if(event.key==='Enter')location.href='/mentorlar'">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
           <h3>Mentorlar</h3>
-          <p>Deneyimli üyelerden mentorluk al veya sen mentor ol. Tecrübelerini paylaş.</p>
-          <span class="card-link">Mentorları Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <p>Alanında deneyimli mentorlardan teknik inceleme ve yönlendirme talebi oluştur.</p>
+          <span class="card-link">Mentorları Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
       </div>
     </div>
@@ -816,9 +810,8 @@ async function liderlikOnizlemeYukle() {
     const { data } = await supabase.from('xp_toplam').select('kullanici_id, xp').order('xp', { ascending: false }).limit(3);
     const el = document.getElementById('liderlik-onizleme');
     if (!el) return;
-    if (!data || !data.length) { el.textContent = 'Henüz XP toplanmadı — ilk sen başla! ⚡'; return; }
-    const medals = ['🥇', '🥈', '🥉'];
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.15rem 0;"><span>'+medals[i]+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : '#'+k.kullanici_id.slice(0,6))+'</span><b>'+k.xp+' XP</b></div>').join('');
+    if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
+    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : escapeHtml(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--text-main);">'+Number(k.xp)+' XP</b></div>').join('');
   } catch (e) {}
 }
 async function onizlemeKullaniciId() {
