@@ -8,9 +8,9 @@
           <div class="hero-eyebrow">YARIŞMA &amp; TAKIM PLATFORMU</div>
           <h1>
             Yarışma ekibini kur,
-            <span class="h1-muted">projeni disiplinle yönet.</span>
+            <span class="h1-accent">projeni disiplinle yönet.</span>
           </h1>
-          <p>Teknofest, TÜBİTAK, ICPC ve siber güvenlik yarışmaları için doğru rolü bul, ekibini oluştur, görev panosunda ilerle ve mentorluk desteği al.</p>
+          <p>Teknofest, TÜBİTAK, ICPC ve siber güvenlik yarışmaları için doğru rolü bul, ekibini oluştur, Kanban panosunda ilerle ve mentor desteği al.</p>
 
           <div class="hero-steps">
             <div class="hero-step">
@@ -39,7 +39,7 @@
           <div class="hero-actions">
             <a href="/ilanlar" class="btn btn-primary">
               İlanları Keşfet
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="/yarismalar" class="btn btn-secondary">
               Yarışmaları İncele
@@ -47,36 +47,44 @@
           </div>
         </div>
 
-        <!-- RIGHT: Clean Product Snapshot -->
+        <!-- RIGHT: Interactive Competition Workbench -->
         <div class="hero-bento reveal">
           <div class="hero-bento-head">
-            <span class="hero-bento-label">Aktif Alanlar</span>
-            <span class="hero-bento-status"><span class="hero-bento-dot"></span>2026 Sezonu</span>
+            <span class="hero-bento-label">Alan Seç &amp; Keşfet</span>
+            <span class="hero-bento-status"><span class="hero-bento-dot"></span>2026 Sezonu Aktif</span>
           </div>
-          <div class="hero-track-list">
-            <a href="/yarismalar" class="hero-track-item">
-              <span class="hero-track-name">Teknofest 2026</span>
-              <span class="hero-track-meta">İHA · YZ · Roket · Siber</span>
-            </a>
-            <a href="/yarismalar" class="hero-track-item">
-              <span class="hero-track-name">TÜBİTAK Programları</span>
-              <span class="hero-track-meta">2204-A · 2209-A · Olimpiyat</span>
-            </a>
-            <a href="/yarismalar" class="hero-track-item">
-              <span class="hero-track-name">Yazılım &amp; Algoritma</span>
-              <span class="hero-track-meta">ICPC · Codeforces · LeetCode</span>
-            </a>
-            <a href="/yarismalar" class="hero-track-item">
-              <span class="hero-track-name">Siber Güvenlik</span>
-              <span class="hero-track-meta">Jeopardy · Attack &amp; Defense</span>
+
+          <div class="track-tabs" role="tablist" aria-label="Yarışma alanları">
+            <button type="button" class="track-tab active" role="tab" aria-selected="true" onclick="selectHeroTrack('teknofest', this)">Teknofest</button>
+            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('tubitak', this)">TÜBİTAK</button>
+            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('icpc', this)">Yazılım</button>
+            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('ctf', this)">Siber</button>
+          </div>
+
+          <div class="track-detail-box" id="hero-track-panel">
+            <div class="track-detail-top">
+              <span class="track-detail-title" id="ht-title">Teknofest 2026</span>
+              <span class="track-urgency-tag" id="ht-tag">BAŞVURULAR AÇIK</span>
+            </div>
+            <p class="track-detail-desc" id="ht-desc">İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.</p>
+            <div class="track-chips" id="ht-chips">
+              <span class="track-chip">Gömülü Sistemler</span>
+              <span class="track-chip">Python / YZ</span>
+              <span class="track-chip">CAD &amp; Mekanik</span>
+              <span class="track-chip">Aviyonik</span>
+            </div>
+            <a href="/ilanlar" class="track-cta" id="ht-cta">
+              <span id="ht-cta-label">Teknofest ilanlarını ve ekipleri gör</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
+
           <div class="hero-bento-foot">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
               <span class="hero-bento-label">Liderlik Özeti</span>
-              <a href="/liderlik" style="font-size:0.78rem;color:var(--text-dim);text-decoration:none;">Tümünü gör →</a>
+              <a href="/liderlik" style="font-size:0.78rem;font-weight:600;color:var(--primary);text-decoration:none;">Tümünü gör →</a>
             </div>
-            <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.82rem;color:var(--text-dim);">Yükleniyor...</div>
+            <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.83rem;color:var(--text-dim);">Yükleniyor...</div>
           </div>
         </div>
 
@@ -94,48 +102,99 @@
       <div class="cards-grid reveal">
         <div class="card-3d" role="button" tabindex="0" onclick="location.href='/liderlik'" onkeydown="if(event.key==='Enter')location.href='/liderlik'">
           <div class="card-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
           </div>
           <h3>Liderlik</h3>
           <p>Topluluk katkılarından XP topla, rozetlerini aç ve aktif üyeler arasındaki sıranı takip et.</p>
-          <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="card-link">Sıralamayı Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
         <div class="card-3d" role="button" tabindex="0" onclick="location.href='/forum'" onkeydown="if(event.key==='Enter')location.href='/forum'">
           <div class="card-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3>Forum</h3>
           <p>Yarışma kuralları, teknik mimari ve takım kurma süreçleri üzerine tartışma başlat.</p>
-          <span class="card-link">Foruma Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="card-link">Foruma Git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
         <div class="card-3d" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
           <div class="card-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
           </div>
           <h3>Projeler</h3>
           <p>Projeni fikirden tasarım, MVP ve canlı yayın aşamalarına kadar adım adım takip et.</p>
-          <span class="card-link">Projeleri Aç <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="card-link">Projeleri Aç <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
         <div class="card-3d" role="button" tabindex="0" onclick="location.href='/mentorlar'" onkeydown="if(event.key==='Enter')location.href='/mentorlar'">
           <div class="card-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </div>
           <h3>Mentorlar</h3>
           <p>Alanında deneyimli mentorlardan teknik inceleme ve yönlendirme talebi oluştur.</p>
-          <span class="card-link">Mentorları Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="card-link">Mentorları Gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
       </div>
     </div>
   </section>
 
 <script>
+const HERO_TRACKS = {
+  teknofest: {
+    title: 'Teknofest 2026',
+    tag: 'BAŞVURULAR AÇIK',
+    desc: 'İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.',
+    chips: ['Gömülü Sistemler', 'Python / YZ', 'CAD & Mekanik', 'Aviyonik'],
+    cta: 'Teknofest ilanlarını ve ekipleri gör',
+    href: '/ilanlar'
+  },
+  tubitak: {
+    title: 'TÜBİTAK 2204-A & 2209-A',
+    tag: 'ARAŞTIRMA DESTEĞİ',
+    desc: 'Lise ve üniversite araştırma projeleri için akademik danışmanlık, deney tasarımı ve ekip arkadaşı eşleşmesi.',
+    chips: ['Veri Analizi', 'Literatür', 'Biyoteknoloji', 'Fizik / Mat'],
+    cta: 'TÜBİTAK programlarını incele',
+    href: '/yarismalar'
+  },
+  icpc: {
+    title: 'ICPC & Algoritma',
+    tag: 'HAFTALIK TURLAR',
+    desc: 'ACM-ICPC, Codeforces ve LeetCode yarışmaları için 3 kişilik algoritma takımları kur, problem setleriyle hazırlan.',
+    chips: ['C++ / STL', 'Graf Teorisi', 'Dinamik Programlama', 'Veri Yapıları'],
+    cta: 'Yazılım profillerini keşfet',
+    href: '/profiller'
+  },
+  ctf: {
+    title: 'Siber Güvenlik & CTF',
+    tag: 'JEOPARDY & A/D',
+    desc: 'Web güvenliği, kriptografi, tersine mühendislik ve adli bilişim alanlarında CTF ekibini oluştur.',
+    chips: ['Web / OWASP', 'Reverse Eng', 'Pwn / Binary', 'Forensics'],
+    cta: 'Siber güvenlik topluluğuna katıl',
+    href: '/forum'
+  }
+};
+
+function selectHeroTrack(key, btn) {
+  const t = HERO_TRACKS[key];
+  if (!t) return;
+  document.querySelectorAll('.track-tab').forEach((b) => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+  });
+  document.getElementById('ht-title').textContent = t.title;
+  document.getElementById('ht-tag').textContent = t.tag;
+  document.getElementById('ht-desc').textContent = t.desc;
+  document.getElementById('ht-chips').innerHTML = t.chips.map((c) => '<span class="track-chip">' + escapeHtml(c) + '</span>').join('');
+  document.getElementById('ht-cta-label').textContent = t.cta;
+  document.getElementById('ht-cta').setAttribute('href', t.href);
+}
+window.selectHeroTrack = selectHeroTrack;
+
 async function liderlikOnizlemeYukle() {
   try {
     const { data } = await supabase.from('xp_toplam').select('kullanici_id, xp').order('xp', { ascending: false }).limit(3);
     const el = document.getElementById('liderlik-onizleme');
     if (!el) return;
     if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : escapeHtml(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--text-main);">'+Number(k.xp)+' XP</b></div>').join('');
+    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : escapeHtml(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--primary);">'+Number(k.xp)+' XP</b></div>').join('');
   } catch (e) {}
 }
 async function onizlemeKullaniciId() {
