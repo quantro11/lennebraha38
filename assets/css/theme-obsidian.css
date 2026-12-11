@@ -1021,3 +1021,201 @@ footer a {
 footer a:hover {
   color: var(--gold) !important;
 }
+
+/* ============================================================================
+   BACKGROUND PATHS HERO (Exact Architectural SVG Paths + Spring Letter Reveal)
+   ============================================================================ */
+header.hero.hero-paths {
+  position: relative !important;
+  min-height: 92vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 6.5rem 0 3.5rem !important;
+  overflow: hidden !important;
+  background: #faf8f5 !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.bp-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bp-bg svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #141311;
+}
+
+.bp-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 420 1200;
+  animation: bpFlow var(--bp-dur, 24s) linear infinite;
+  animation-delay: var(--bp-delay, 0s);
+}
+
+.bp-path-gold {
+  stroke: #b45309;
+}
+
+@keyframes bpFlow {
+  0% {
+    stroke-dashoffset: 1620;
+    opacity: var(--bp-op-min, 0.14);
+  }
+  50% {
+    opacity: var(--bp-op-max, 0.45);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: var(--bp-op-min, 0.14);
+  }
+}
+
+.bp-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+.bp-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: clamp(2.8rem, 7vw, 5.4rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.045em !important;
+  margin: 1.4rem 0 1.6rem !important;
+  color: #141311 !important;
+}
+
+.bp-word {
+  display: inline-block;
+  margin-right: 0.24em;
+  white-space: nowrap;
+}
+
+.bp-word:last-child {
+  margin-right: 0;
+}
+
+.bp-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(48px);
+  animation: bpLetterIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.bp-word-serif .bp-letter {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: #b45309 !important;
+  font-size: 1.08em;
+}
+
+@keyframes bpLetterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bp-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.68;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+
+.bp-cta-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Signature Framed Glass Pill CTA (exact BackgroundPaths button feel) */
+.bp-btn-frame {
+  display: inline-block;
+  padding: 1px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(20, 19, 17, 0.16), rgba(20, 19, 17, 0.05));
+  box-shadow: 0 12px 32px -10px rgba(20, 19, 17, 0.18);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.bp-btn-frame:hover {
+  box-shadow: 0 18px 40px -10px rgba(20, 19, 17, 0.26);
+}
+
+.bp-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2rem;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 19, 17, 0.08);
+  color: #141311;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bp-btn-frame:hover .bp-btn-inner {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.bp-btn-arrow {
+  display: inline-block;
+  opacity: 0.72;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.bp-btn-frame:hover .bp-btn-arrow {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.bp-btn-dark .bp-btn-inner {
+  background: #141311;
+  color: #faf8f5;
+  border-color: rgba(229, 181, 103, 0.25);
+}
+
+.bp-btn-dark:hover .bp-btn-inner {
+  background: #241f1a;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .bp-letter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
