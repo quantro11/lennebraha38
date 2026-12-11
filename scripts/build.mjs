@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE_URL = process.env.SITE_URL || 'https://quantro.vercel.app';
+const SITE_URL = process.env.SITE_URL || 'https://quantroabs.vercel.app';
 const SUPABASE_SDK_VERSION = '2.49.1';
 
 const PAGE_META = {

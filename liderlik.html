@@ -6,13 +6,13 @@
   <meta name="description" content="Topluluk aktivitelerinden XP kazan, seviye atla, rozetlerini topla ve liderlik sıralamasında yerini al.">
   <meta name="theme-color" content="#060D18">
   <title>Liderlik Tablosu ve Rozetler · Quantro</title>
-  <link rel="canonical" href="https://quantro.vercel.app/liderlik">
+  <link rel="canonical" href="https://quantroabs.vercel.app/liderlik">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Quantro">
   <meta property="og:title" content="Liderlik Tablosu ve Rozetler · Quantro">
   <meta property="og:description" content="Topluluk aktivitelerinden XP kazan, seviye atla, rozetlerini topla ve liderlik sıralamasında yerini al.">
-  <meta property="og:url" content="https://quantro.vercel.app/liderlik">
+  <meta property="og:url" content="https://quantroabs.vercel.app/liderlik">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Liderlik Tablosu ve Rozetler · Quantro">
   <meta name="twitter:description" content="Topluluk aktivitelerinden XP kazan, seviye atla, rozetlerini topla ve liderlik sıralamasında yerini al.">
@@ -176,19 +176,9 @@
     <div class="container">
       <div class="nav-content">
         <a href="/" class="logo" aria-label="Quantro Ana Sayfa" style="display:flex;align-items:center;gap:0;">
-          <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:36px;width:auto;">
+          <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:34px;width:auto;">
         </a>
-        <div class="nav-links">
-          <a href="/yarismalar">Yarışmalar</a>
-          <a href="/ilanlar">İlanlar</a>
-          <a href="/profiller">Profiller</a>
-          <a href="/gorevler">Ekipler</a>
-          <a href="/forum">Forum</a>
-          <a href="/liderlik">Liderlik</a>
-          <a href="/projeler">Projeler</a>
-          <a href="/mentorlar">Mentorlar</a>
-          <a href="/takvim">Takvim</a>
-          <a href="/iletisim">İletişim</a>
+        <div class="nav-actions">
           <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
           <div class="nav-user-wrap" id="nav-user-wrap" style="display:none;">
             <div class="nav-user-badge" id="nav-user-badge" role="button" tabindex="0" aria-label="Profil Menüsü" onclick="toggleUserDropdown()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserDropdown()" title="Profil Menüsü">
@@ -221,29 +211,38 @@
               </button>
             </div>
           </div>
+          <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
-        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menü">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
   </nav>
 
-  <!-- ===== MOBILE MENU ===== -->
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="/yarismalar" onclick="closeMenu()">Yarışmalar</a>
-    <a href="/ilanlar" onclick="closeMenu()">İlanlar</a>
-    <a href="/profiller" onclick="closeMenu()">Profiller</a>
-    <a href="/gorevler" onclick="closeMenu()">Ekipler</a>
-    <a href="/forum" onclick="closeMenu()">Forum</a>
-    <a href="/liderlik" onclick="closeMenu()">Liderlik</a>
-    <a href="/projeler" onclick="closeMenu()">Projeler</a>
-    <a href="/mentorlar" onclick="closeMenu()">Mentorlar</a>
-    <a href="/takvim" onclick="closeMenu()">Takvim</a>
-    <a href="/iletisim" onclick="closeMenu()">İletişim</a>
-    <a href="/sss" onclick="closeMenu()">SSS</a>
-    <button type="button" class="btn btn-primary" style="margin-top:0.5rem;justify-content:center;" onclick="closeMenu(); openAuthModal('login')">Giriş Yap / Kayıt Ol</button>
-
+  <!-- ===== NAVIGATION DRAWER (3-ÇİZGİ MENÜ) ===== -->
+  <div class="mobile-menu" id="mobile-menu" onclick="if(event.target===this) closeMenu()">
+    <div class="drawer-panel" role="navigation" aria-label="Sayfa menüsü">
+      <div class="drawer-header">
+        <span class="drawer-title">Menü</span>
+        <button type="button" class="drawer-close" onclick="closeMenu()" aria-label="Menüyü kapat">✕</button>
+      </div>
+      <div class="drawer-links">
+        <a href="/" onclick="closeMenu()"><span>🏠</span> Ana Sayfa</a>
+        <a href="/yarismalar" onclick="closeMenu()"><span>🏆</span> Yarışmalar</a>
+        <a href="/ilanlar" onclick="closeMenu()"><span>📋</span> İlanlar</a>
+        <a href="/profiller" onclick="closeMenu()"><span>👤</span> Profiller</a>
+        <a href="/gorevler" onclick="closeMenu()"><span>🤝</span> Ekipler &amp; Görevler</a>
+        <a href="/forum" onclick="closeMenu()"><span>💬</span> Forum</a>
+        <a href="/liderlik" onclick="closeMenu()"><span>⚡</span> Liderlik</a>
+        <a href="/projeler" onclick="closeMenu()"><span>🚀</span> Projeler</a>
+        <a href="/mentorlar" onclick="closeMenu()"><span>🎓</span> Mentorlar</a>
+        <a href="/takvim" onclick="closeMenu()"><span>📅</span> Takvim</a>
+        <a href="/dogrula" onclick="closeMenu()"><span>🏅</span> Sertifika Doğrula</a>
+        <a href="/panel" onclick="closeMenu()"><span>📊</span> Panel</a>
+        <a href="/sss" onclick="closeMenu()"><span>❓</span> SSS</a>
+        <a href="/iletisim" onclick="closeMenu()"><span>✉️</span> İletişim</a>
+      </div>
+    </div>
   </div>
 <section id="liderlik">
     <div class="container">
