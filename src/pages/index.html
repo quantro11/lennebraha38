@@ -395,19 +395,12 @@ window.advanceMiniTask = advanceMiniTask;
 renderMiniKanban();
 
 async function liveMetricsYukle() {
-  const say = async (tablo) => {
-    try { const { count } = await supabase.from(tablo).select('id', { count: 'exact', head: true }); return count || 0; }
-    catch { return 0; }
-  };
-  const [kat, ilan, prof, forum] = await Promise.all([
-    say('kategoriler'), say('ilanlar'), say('profiller'), say('forum_konulari')
-  ]);
   const animateNum = (id, target) => {
     const el = document.getElementById(id);
     if (!el) return;
     const end = Number(target) || 0;
     const start = performance.now();
-    const dur = 600;
+    const dur = 520;
     const tick = (now) => {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -416,27 +409,40 @@ async function liveMetricsYukle() {
     };
     requestAnimationFrame(tick);
   };
-  animateNum('m-kategoriler', kat || 14);
-  animateNum('m-ilanlar', ilan);
-  animateNum('m-profiller', prof);
-  animateNum('m-forum', forum);
+
+  try {
+    const res = await fetch('/api/metrics', { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('metrics');
+    const m = await res.json();
+    animateNum('m-kategoriler', m.kategoriler || 14);
+    animateNum('m-ilanlar', m.ilanlar || 0);
+    animateNum('m-profiller', m.profiller || 0);
+    animateNum('m-forum', m.forum || 0);
+
+    const el = document.getElementById('liderlik-onizleme');
+    if (el) {
+      const top = Array.isArray(m.top_xp) ? m.top_xp : [];
+      if (!top.length) {
+        el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
+      } else {
+        el.innerHTML = top.map((k, i) =>
+          '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#' +
+          (i + 1) + ' ' + (k.kullanici_id === window._qtUserId ? 'Sen' : _esc(k.isim || String(k.kullanici_id).slice(0, 6))) +
+          '</span><b style="font-family:JetBrains Mono,monospace;color:var(--signal);">' + Number(k.xp) + ' XP</b></div>'
+        ).join('');
+      }
+    }
+  } catch (e) {
+    const el = document.getElementById('liderlik-onizleme');
+    if (el) el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
+  }
 }
 
-async function liderlikOnizlemeYukle() {
-  try {
-    const { data } = await supabase.from('xp_toplam').select('kullanici_id, xp').order('xp', { ascending: false }).limit(3);
-    const el = document.getElementById('liderlik-onizleme');
-    if (!el) return;
-    if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : _esc(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--signal);">'+Number(k.xp)+' XP</b></div>').join('');
-  } catch (e) {}
-}
 async function onizlemeKullaniciId() {
   try { const s = (await supabase.auth.getSession()).data.session; window._qtUserId = s?.user?.id; } catch (e) {}
 }
 initPage = async function() {
-  onizlemeKullaniciId();
-  liderlikOnizlemeYukle();
+  await onizlemeKullaniciId();
   liveMetricsYukle();
 };
 </script>

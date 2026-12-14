@@ -13,6 +13,23 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Per-IP brute-force protection for login/register (15 attempts per 5 minutes)
+const authBuckets = new Map();
+function checkAuthRateLimit(req) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
+  const now = Date.now();
+  const win = 5 * 60_000;
+  let list = authBuckets.get(ip);
+  if (!list) { list = []; authBuckets.set(ip, list); }
+  while (list.length && now - list[0] > win) list.shift();
+  if (list.length >= 15) return false;
+  list.push(now);
+  if (authBuckets.size > 2000) {
+    authBuckets.delete(authBuckets.keys().next().value);
+  }
+  return true;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const action = (req.query?.action || req.body?.action || '').toString().toLowerCase();
@@ -33,6 +50,10 @@ export default async function handler(req, res) {
     if (action === 'logout') {
       clearSessionCookie(res);
       return res.status(200).json({ ok: true });
+    }
+
+    if ((action === 'register' || action === 'login') && !checkAuthRateLimit(req)) {
+      return res.status(429).json({ error: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.' });
     }
 
     if (action === 'register') {

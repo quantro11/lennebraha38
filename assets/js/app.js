@@ -3005,3 +3005,10 @@ if (document.readyState === 'loading') {
 } else {
   initApp();
 }
+
+// Register Quantro PWA Service Worker (non-blocking)
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

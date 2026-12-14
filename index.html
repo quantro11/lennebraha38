@@ -17,6 +17,7 @@
   <meta name="twitter:title" content="Quantro · Türkiye Yarışma ve Takım Kurma Platformu">
   <meta name="twitter:description" content="Teknofest, TÜBİTAK, ICPC ve Kaggle için takımını kur, mentörünü seç, görevlerini yönet ve projeni büyüt.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2310B981'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1012,19 +1013,12 @@ window.advanceMiniTask = advanceMiniTask;
 renderMiniKanban();
 
 async function liveMetricsYukle() {
-  const say = async (tablo) => {
-    try { const { count } = await supabase.from(tablo).select('id', { count: 'exact', head: true }); return count || 0; }
-    catch { return 0; }
-  };
-  const [kat, ilan, prof, forum] = await Promise.all([
-    say('kategoriler'), say('ilanlar'), say('profiller'), say('forum_konulari')
-  ]);
   const animateNum = (id, target) => {
     const el = document.getElementById(id);
     if (!el) return;
     const end = Number(target) || 0;
     const start = performance.now();
-    const dur = 600;
+    const dur = 520;
     const tick = (now) => {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -1033,30 +1027,43 @@ async function liveMetricsYukle() {
     };
     requestAnimationFrame(tick);
   };
-  animateNum('m-kategoriler', kat || 14);
-  animateNum('m-ilanlar', ilan);
-  animateNum('m-profiller', prof);
-  animateNum('m-forum', forum);
+
+  try {
+    const res = await fetch('/api/metrics', { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('metrics');
+    const m = await res.json();
+    animateNum('m-kategoriler', m.kategoriler || 14);
+    animateNum('m-ilanlar', m.ilanlar || 0);
+    animateNum('m-profiller', m.profiller || 0);
+    animateNum('m-forum', m.forum || 0);
+
+    const el = document.getElementById('liderlik-onizleme');
+    if (el) {
+      const top = Array.isArray(m.top_xp) ? m.top_xp : [];
+      if (!top.length) {
+        el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
+      } else {
+        el.innerHTML = top.map((k, i) =>
+          '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#' +
+          (i + 1) + ' ' + (k.kullanici_id === window._qtUserId ? 'Sen' : _esc(k.isim || String(k.kullanici_id).slice(0, 6))) +
+          '</span><b style="font-family:JetBrains Mono,monospace;color:var(--signal);">' + Number(k.xp) + ' XP</b></div>'
+        ).join('');
+      }
+    }
+  } catch (e) {
+    const el = document.getElementById('liderlik-onizleme');
+    if (el) el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
+  }
 }
 
-async function liderlikOnizlemeYukle() {
-  try {
-    const { data } = await supabase.from('xp_toplam').select('kullanici_id, xp').order('xp', { ascending: false }).limit(3);
-    const el = document.getElementById('liderlik-onizleme');
-    if (!el) return;
-    if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : _esc(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--signal);">'+Number(k.xp)+' XP</b></div>').join('');
-  } catch (e) {}
-}
 async function onizlemeKullaniciId() {
   try { const s = (await supabase.auth.getSession()).data.session; window._qtUserId = s?.user?.id; } catch (e) {}
 }
 initPage = async function() {
-  onizlemeKullaniciId();
-  liderlikOnizlemeYukle();
+  await onizlemeKullaniciId();
   liveMetricsYukle();
 };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=1b3e9d3d"></script>
+  <script src="assets/js/app.js?v=88117612"></script>
 </body></html>
