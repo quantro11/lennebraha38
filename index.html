@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=183fa440">
+  <link rel="stylesheet" href="assets/css/design-system.css?v=1cb7e6ea">
   <!-- Zero-Trust Same-Origin API Client -->
-  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/api-client.js?v=7d288b54"></script>
 </head>
 <body>
   <!-- ===== AUTH OVERLAY (MODAL) ===== -->
@@ -221,7 +221,7 @@
   </div>
 
   <!-- ===== 21ST.DEV COMMAND PALETTE (⌘K) ===== -->
-  <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Hızlı Gezinme" onclick="if(event.target===this) closeCmdPalette()">
+  <div class="cmd-overlay" id="cmd-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="Hızlı Gezinme" onclick="if(event.target===this) closeCmdPalette()">
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1152,6 +1152,6 @@ initPage = async function() {
   liveMetricsYukle();
 };
 </script>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/config.js?v=1eeb93e0"></script>
+  <script src="assets/js/app.js?v=493e1137"></script>
 </body></html>

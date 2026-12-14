@@ -119,8 +119,9 @@ test('All 14 built HTML pages have unique SEO tags, external assets, and zero PH
     assert.ok(sizeKb < 75, `${file} is too large (${sizeKb.toFixed(1)} KB) — inline bloat detected`);
     assert.ok(!html.includes('<?php'), `${file} contains unresolved PHP tag`);
     assert.ok(!/href="[^"]+\.php"/.test(html), `${file} contains raw .php link`);
-    assert.ok(html.includes('href="assets/css/main.css"'), `${file} missing external main.css`);
-    assert.ok(html.includes('src="assets/js/app.js"'), `${file} missing external app.js`);
+    assert.ok(/href="assets\/css\/main\.css(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external main.css`);
+    assert.ok(/href="assets\/css\/design-system\.css(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external design-system.css`);
+    assert.ok(/src="assets\/js\/app\.js(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external app.js`);
     assert.ok(html.includes('rel="canonical"'), `${file} missing canonical link`);
     assert.ok(html.includes('property="og:title"'), `${file} missing og:title`);
 

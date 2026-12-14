@@ -797,11 +797,12 @@ footer a:hover { color: #ffffff !important; }
 
 /* Metallic silver-emerald kinetic sheen on Hero second line */
 .hero-title-accent {
-  background: linear-gradient(110deg, #fafafa 22%, #6ee7b7 48%, #ffffff 74%);
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  background: linear-gradient(110deg, #fafafa 22%, #6ee7b7 48%, #ffffff 74%) !important;
+  background-size: 240% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
   animation: heroTitleSheen 7s ease-in-out infinite;
 }
 
@@ -810,16 +811,11 @@ footer a:hover { color: #ffffff !important; }
   50% { background-position: 100% 50%; }
 }
 
-/* Choreographed studio entrance for hero stack */
+/* Smooth modal entrance without hiding above-the-fold hero on first paint */
 @keyframes heroRise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-.hero-21-center .shimmer-pill { animation: shimmerSlide 4s linear infinite, heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero-21-center .hero-21-title { animation: heroRise 0.65s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero-21-center .hero-21-sub { animation: heroRise 0.65s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero-21-center .beam-cta-group { animation: heroRise 0.65s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* Machined 1px top specular catchlight on dark obsidian surfaces */
 .spotlight-card,
@@ -992,7 +988,7 @@ footer a:hover { color: #ffffff !important; }
 }
 
 .cmd-overlay.open {
-  display: flex;
+  display: flex !important;
 }
 
 .cmd-dialog {

@@ -1,11 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = process.env.SITE_URL || 'https://quantroabs.vercel.app';
 const SUPABASE_SDK_VERSION = '2.49.1';
+
+function assetVer(relPath) {
+  const buf = fs.readFileSync(path.join(ROOT, relPath));
+  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
 
 const PAGE_META = {
   index: {
@@ -116,7 +122,7 @@ function escAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function renderHead(meta) {
+function renderHead(meta, hashes) {
   const canonical = `${SITE_URL.replace(/\/$/, '')}${meta.path === '/' ? '/' : meta.path}`;
   return `<!DOCTYPE html>
 <html lang="tr">
@@ -140,10 +146,10 @@ function renderHead(meta) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=${hashes.mainCss}">
+  <link rel="stylesheet" href="assets/css/design-system.css?v=${hashes.designCss}">
   <!-- Zero-Trust Same-Origin API Client -->
-  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/api-client.js?v=${hashes.apiClient}"></script>
 </head>
 <body>`;
 }
@@ -151,6 +157,13 @@ function renderHead(meta) {
 function build() {
   const headerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/header.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/footer.html'), 'utf8');
+  const hashes = {
+    mainCss: assetVer('assets/css/main.css'),
+    designCss: assetVer('assets/css/design-system.css'),
+    apiClient: assetVer('assets/js/api-client.js'),
+    configJs: assetVer('assets/js/config.js'),
+    appJs: assetVer('assets/js/app.js'),
+  };
   const trMonths = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const now = new Date();
   const currentMonthTr = `${trMonths[now.getMonth()]} ${now.getFullYear()}`;
@@ -178,13 +191,13 @@ function build() {
     }
 
     const outHtml = [
-      renderHead(meta),
+      renderHead(meta, hashes),
       headerTpl.trimEnd(),
       mainHtml,
       footerTpl.trimEnd(),
       pageScript,
-      '  <script src="assets/js/config.js"></script>',
-      '  <script src="assets/js/app.js"></script>',
+      `  <script src="assets/js/config.js?v=${hashes.configJs}"></script>`,
+      `  <script src="assets/js/app.js?v=${hashes.appJs}"></script>`,
       '</body></html>\n',
     ]
       .filter(Boolean)
