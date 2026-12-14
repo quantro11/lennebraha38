@@ -200,7 +200,7 @@ nav#main-nav.scrolled {
 /* ===== 21ST.DEV SPOTLIGHT HERO ===== */
 header.hero.hero-21 {
   position: relative !important;
-  min-height: 88vh !important;
+  min-height: 82vh !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
@@ -208,6 +208,16 @@ header.hero.hero-21 {
   overflow: hidden !important;
   background: #050505 !important;
   border-bottom: 1px solid var(--border);
+}
+
+/* Prevent flex-column + max-content marquee from ever expanding .container beyond viewport */
+header.hero.hero-21 > .container {
+  width: 100% !important;
+  max-width: 1200px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
 }
 
 /* Masked Architectural Grid */
@@ -282,22 +292,31 @@ header.hero.hero-21 {
 }
 
 .hero-21-title {
-  font-size: clamp(2.75rem, 6.4vw, 5.1rem) !important;
+  font-size: clamp(2.35rem, 6.2vw, 5rem) !important;
   font-weight: 800 !important;
-  line-height: 1.04 !important;
+  line-height: 1.06 !important;
   letter-spacing: -0.045em !important;
-  margin: 1.5rem 0 1.4rem !important;
+  margin: 1.4rem auto 1.35rem !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
   background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
 .hero-21-sub {
-  font-size: clamp(1rem, 1.45vw, 1.16rem);
-  line-height: 1.68;
-  color: var(--text-dim);
-  max-width: 600px;
-  margin: 0 auto 2.3rem;
+  font-size: clamp(0.96rem, 1.45vw, 1.14rem) !important;
+  line-height: 1.68 !important;
+  color: var(--text-dim) !important;
+  max-width: 600px !important;
+  width: 100% !important;
+  margin: 0 auto 2.2rem !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
 }
 
 /* 21st.dev Rotating Conic Border-Beam CTA Button */
@@ -371,10 +390,12 @@ header.hero.hero-21 {
 .marquee-wrap {
   position: relative;
   z-index: 2;
-  margin-top: 3.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 3.25rem;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee-track {
@@ -427,6 +448,8 @@ header.hero.hero-21 {
   margin-top: 2.5rem;
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 960px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: rgba(14, 14, 16, 0.88);
@@ -437,6 +460,8 @@ header.hero.hero-21 {
 
 @media (max-width: 760px) {
   .live-metrics-bar { grid-template-columns: repeat(2, 1fr); }
+  .metric-cell:nth-child(2n) { border-right: none; }
+  .metric-cell:nth-child(-n + 2) { border-bottom: 1px solid var(--border); }
 }
 
 .metric-cell { padding: 1.2rem 1.35rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.2rem; text-align: left; }
@@ -830,6 +855,8 @@ footer a:hover { color: #ffffff !important; }
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.18s ease, transform 0.18s ease !important;
 }
 .spotlight-card:hover .card-link {
@@ -971,6 +998,16 @@ footer a:hover { color: #ffffff !important; }
 
 @media (max-width: 640px) {
   .nav-cmd-label { display: none; }
+}
+
+@media (max-width: 520px) {
+  .nav-actions { gap: 0.4rem !important; }
+  .nav-cmd-btn { padding: 0 0.52rem !important; }
+  .nav-cmd-kbd { display: none !important; }
+  .nav-user-badge { padding: 0.25rem 0.5rem !important; gap: 0.35rem !important; }
+  #nav-user-name { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.78rem; }
+  header.hero.hero-21 { padding: 6.2rem 0 2.75rem !important; min-height: auto !important; }
+  .shimmer-pill { font-size: 0.64rem !important; padding: 0.32rem 0.75rem !important; max-width: 100%; }
 }
 
 /* Command Palette Modal (⌘K) */
