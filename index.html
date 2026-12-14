@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Teknofest, TÜBİTAK, ICPC ve Kaggle için takımını kur, mentörünü seç, görevlerini yönet ve projeni büyüt.">
-  <meta name="theme-color" content="#111110">
+  <meta name="theme-color" content="#050505">
   <title>Quantro · Türkiye Yarışma ve Takım Kurma Platformu</title>
   <link rel="canonical" href="https://quantroabs.vercel.app/">
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quantro · Türkiye Yarışma ve Takım Kurma Platformu">
   <meta name="twitter:description" content="Teknofest, TÜBİTAK, ICPC ve Kaggle için takımını kur, mentörünü seç, görevlerini yönet ve projeni büyüt.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111110'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23E8B86D'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2310B981'%3EQ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -214,97 +214,68 @@
       </div>
     </div>
   </div>
-  <!-- ===== EDITORIAL SPLIT HERO ===== -->
-  <header class="hero">
+  <!-- ===== 21ST.DEV SPOTLIGHT HERO ===== -->
+  <header class="hero hero-21" id="hero-21">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
+
     <div class="container">
-      <div class="hero-layout">
-
-        <!-- LEFT: Grounded Editorial Copy -->
-        <div class="hero-content reveal">
-          <div class="hero-eyebrow">YARIŞMA &amp; TAKIM PLATFORMU</div>
-          <h1>
-            Yarışma ekibini kur,
-            <span class="h1-serif">projeni disiplinle yönet.</span>
-          </h1>
-          <p>Teknofest, TÜBİTAK, ICPC ve siber güvenlik yarışmaları için doğru rolü bul, ekibini oluştur, Kanban panosunda ilerle ve mentor desteği al.</p>
-
-          <div class="hero-steps">
-            <div class="hero-step">
-              <span class="hero-step-num">01</span>
-              <div>
-                <div class="hero-step-title">İlan yayınla veya filtrele</div>
-                <div class="hero-step-desc">Aradığın teknik rolü, şehri ve yarışma alanını belirleyerek doğrudan ilan aç.</div>
-              </div>
-            </div>
-            <div class="hero-step">
-              <span class="hero-step-num">02</span>
-              <div>
-                <div class="hero-step-title">Doğru profillerle eşleş</div>
-                <div class="hero-step-desc">Yeteneklere ve müsaitlik durumuna göre profilleri incele, doğrudan mesajlaş.</div>
-              </div>
-            </div>
-            <div class="hero-step">
-              <span class="hero-step-num">03</span>
-              <div>
-                <div class="hero-step-title">Görev panosu ve takvimle ilerle</div>
-                <div class="hero-step-desc">Davet linkiyle ekibini topla, Kanban panosu ve başvuru takvimiyle teslimleri kaçırma.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a href="/ilanlar" class="btn btn-primary">
-              İlanları Keşfet
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <button type="button" class="btn btn-gold" onclick="openAuthModal('register')">Ücretsiz Katıl</button>
-          </div>
+      <div class="hero-21-center">
+        <div class="shimmer-pill">
+          <span class="shimmer-dot"></span>
+          <span>2026 SEZONU · TEKNOFEST · TÜBİTAK · ICPC · CTF</span>
         </div>
 
-        <!-- RIGHT: Interactive 4-Track Competition Workbench -->
-        <div class="hero-bento reveal">
-          <div class="hero-bento-head">
-            <span class="hero-bento-label">quantro.app / sezon-2026</span>
-            <span class="hero-bento-status"><span class="hero-bento-dot"></span>Sezon Aktif</span>
-          </div>
+        <h1 class="hero-21-title">
+          Yarışma ekibini kur.<br>Projeni birlikte büyüt.
+        </h1>
 
-          <div class="track-tabs" role="tablist" aria-label="Yarışma alanları">
-            <button type="button" class="track-tab active" role="tab" aria-selected="true" onclick="selectHeroTrack('teknofest', this)">Teknofest</button>
-            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('tubitak', this)">TÜBİTAK</button>
-            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('icpc', this)">Yazılım</button>
-            <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('ctf', this)">Siber</button>
-          </div>
+        <p class="hero-21-sub">
+          Mühendislik, yazılım ve bilim yarışmaları için rolüne uygun ekip arkadaşlarını bul, Kanban görev panosunda ilerle ve mentorluk al.
+        </p>
 
-          <div class="track-detail-box" id="hero-track-panel">
-            <div class="track-detail-top">
-              <span class="track-detail-title" id="ht-title">Teknofest 2026</span>
-              <span class="track-urgency-tag" id="ht-tag">BAŞVURULAR AÇIK</span>
-            </div>
-            <p class="track-detail-desc" id="ht-desc">İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.</p>
-            <div class="track-readiness">
-              <div class="track-readiness-row">
-                <span>Takım Talep Yoğunluğu</span>
-                <span id="ht-pct">82%</span>
-              </div>
-              <div class="track-bar"><div class="track-bar-fill" id="ht-bar" style="width:82%;"></div></div>
-            </div>
-            <div class="track-chips" id="ht-chips">
-              <span class="track-chip">Gömülü Sistemler</span>
-              <span class="track-chip">Python / YZ</span>
-              <span class="track-chip">CAD &amp; Mekanik</span>
-              <span class="track-chip">Aviyonik</span>
-            </div>
-            <a href="/ilanlar" class="track-cta" id="ht-cta">
-              <span id="ht-cta-label">Teknofest ilanlarını ve ekipleri gör</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
+        <div class="beam-cta-group">
+          <a href="/ilanlar" class="beam-btn-wrap">
+            <span class="beam-btn-inner">
+              <span>İlanları Keşfet</span>
+              <span class="beam-arrow">→</span>
+            </span>
+          </a>
+          <button type="button" class="btn btn-primary" style="padding:0.92rem 1.7rem;" onclick="openAuthModal('register')">
+            Ücretsiz Hesap Oluştur
+          </button>
         </div>
+      </div>
 
+      <!-- 21ST.DEV INFINITE KINETIC MARQUEE -->
+      <div class="marquee-wrap" aria-label="Yarışma kategorileri">
+        <div class="marquee-track">
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Teknofest İHA</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Model Roket</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Gömülü Sistemler</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Web Güvenliği</a>
+          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Elektrikli Araç</a>
+          <!-- Duplicate for seamless infinite loop -->
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Teknofest İHA</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Model Roket</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Gömülü Sistemler</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Web Güvenliği</a>
+          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Elektrikli Araç</a>
+        </div>
       </div>
 
       <!-- LIVE METRICS STRIP -->
-      <div class="live-metrics-bar reveal">
+      <div class="live-metrics-bar reveal" style="max-width:960px;margin-left:auto;margin-right:auto;">
         <div class="metric-cell">
           <span class="metric-val" id="m-kategoriler">14</span>
           <span class="metric-lbl">Yarışma Kategorisi</span>
@@ -325,25 +296,65 @@
     </div>
   </header>
 
-  <!-- ===== ASYMMETRIC BENTO SHOWCASE ===== -->
+  <!-- ===== 21ST.DEV SPOTLIGHT BENTO SHOWCASE ===== -->
   <section id="topluluk" style="padding:5rem 0;">
     <div class="container">
       <div class="section-header reveal">
         <div class="badge-pill">Çalışma Alanı</div>
         <h2>Yarışma sürecinin her adımı tek platformda</h2>
-        <p>Takım kurmaktan teslim tarihlerine kadar canlı ve etkileşimli modüller</p>
+        <p>Kartların üzerinde gezinin — canlı modüllerle ekibinizi uçtan uca yönetin</p>
+      </div>
+
+      <!-- INTERACTIVE TRACK WORKBENCH -->
+      <div class="hero-bento spotlight-card reveal" style="margin-bottom:1.5rem;">
+        <div class="hero-bento-head">
+          <span class="hero-bento-label">quantro.app / alan-kesfet</span>
+          <span class="hero-bento-status"><span class="hero-bento-dot"></span>2026 Aktif</span>
+        </div>
+
+        <div class="track-tabs" role="tablist" aria-label="Yarışma alanları">
+          <button type="button" class="track-tab active" role="tab" aria-selected="true" onclick="selectHeroTrack('teknofest', this)">Teknofest</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('tubitak', this)">TÜBİTAK</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('icpc', this)">Yazılım</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" onclick="selectHeroTrack('ctf', this)">Siber</button>
+        </div>
+
+        <div class="track-detail-box" id="hero-track-panel">
+          <div class="track-detail-top">
+            <span class="track-detail-title" id="ht-title">Teknofest 2026</span>
+            <span class="track-urgency-tag" id="ht-tag">BAŞVURULAR AÇIK</span>
+          </div>
+          <p class="track-detail-desc" id="ht-desc">İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.</p>
+          <div class="track-readiness">
+            <div class="track-readiness-row">
+              <span>Takım Talep Yoğunluğu</span>
+              <span id="ht-pct">82%</span>
+            </div>
+            <div class="track-bar"><div class="track-bar-fill" id="ht-bar" style="width:82%;"></div></div>
+          </div>
+          <div class="track-chips" id="ht-chips">
+            <span class="track-chip">Gömülü Sistemler</span>
+            <span class="track-chip">Python / YZ</span>
+            <span class="track-chip">CAD &amp; Mekanik</span>
+            <span class="track-chip">Aviyonik</span>
+          </div>
+          <a href="/ilanlar" class="track-cta" id="ht-cta">
+            <span id="ht-cta-label">Teknofest ilanlarını ve ekipleri gör</span>
+            <span>→</span>
+          </a>
+        </div>
       </div>
 
       <div class="bento-grid reveal">
-        <!-- FEATURED CARD: Interactive Mini-Kanban (Span 7) -->
-        <div class="bento-card bento-card-featured bento-span-7">
+        <!-- FEATURED SPOTLIGHT CARD: Interactive Mini-Kanban (Span 7) -->
+        <div class="spotlight-card bento-span-7">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
-              <span class="hero-bento-label" style="color:var(--gold);">CANLI ÖNİZLEME · GÖREV TIKLA &amp; İLERLET</span>
+              <span class="hero-bento-label" style="color:var(--signal);">CANLI ÖNİZLEME · GÖREV TIKLA &amp; İLERLET</span>
               <a href="/gorevler" class="card-link" style="text-decoration:none;">Panoyu Aç →</a>
             </div>
             <h3 style="font-size:1.35rem;margin-bottom:0.4rem;">Ekipler &amp; Kanban Görev Panosu</h3>
-            <p style="font-size:0.9rem;line-height:1.55;">Özel davet linkiyle ekibini topla, görevleri sütunlar arasında taşı ve ekip duyurularını tek yerden yönet.</p>
+            <p style="font-size:0.9rem;line-height:1.55;color:var(--text-dim);">Özel davet linkiyle ekibini topla, görevleri sütunlar arasında taşı ve ekip duyurularını tek yerden yönet.</p>
           </div>
           <div class="mini-kanban" id="mini-kanban">
             <div class="mk-col">
@@ -361,39 +372,39 @@
           </div>
         </div>
 
-        <!-- SIDE CARD: Live Leaderboard (Span 5) -->
-        <div class="bento-card bento-span-5" role="button" tabindex="0" onclick="location.href='/liderlik'" onkeydown="if(event.key==='Enter')location.href='/liderlik'">
+        <!-- SIDE SPOTLIGHT CARD: Live Leaderboard (Span 5) -->
+        <div class="spotlight-card bento-span-5" role="button" tabindex="0" onclick="location.href='/liderlik'" onkeydown="if(event.key==='Enter')location.href='/liderlik'">
           <div>
             <div class="card-icon">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
             </div>
             <h3 style="font-size:1.2rem;margin-bottom:0.35rem;">Liderlik &amp; XP Sistemi</h3>
-            <p style="font-size:0.88rem;line-height:1.55;margin-bottom:1rem;">İlan aç, projelerini güncelle, forumda katkı sun; sunucu doğrulamalı XP ve rozetlerle sıralamada yüksel.</p>
+            <p style="font-size:0.88rem;line-height:1.55;color:var(--text-dim);margin-bottom:1rem;">İlan aç, projelerini güncelle, forumda katkı sun; sunucu doğrulamalı XP ve rozetlerle yüksel.</p>
             <div class="liderlik-onizleme" id="liderlik-onizleme" style="font-size:0.83rem;color:var(--text-dim);">Yükleniyor...</div>
           </div>
           <span class="card-link">Sıralamayı Gör →</span>
         </div>
 
-        <!-- LOWER CARD 1: Forum (Span 4) -->
-        <div class="bento-card bento-span-4" role="button" tabindex="0" onclick="location.href='/forum'" onkeydown="if(event.key==='Enter')location.href='/forum'">
+        <!-- LOWER SPOTLIGHT CARD 1: Forum -->
+        <div class="spotlight-card bento-span-4" role="button" tabindex="0" onclick="location.href='/forum'" onkeydown="if(event.key==='Enter')location.href='/forum'">
           <div>
             <div class="card-icon">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Topluluk Forumu</h3>
-            <p style="font-size:0.86rem;line-height:1.55;">Yarışma şartnameleri, teknik mimari ve donanım seçimleri üzerine sorularını toplulukla tartış.</p>
+            <p style="font-size:0.86rem;line-height:1.55;color:var(--text-dim);">Yarışma şartnameleri, teknik mimari ve donanım seçimleri üzerine sorularını tartış.</p>
           </div>
           <span class="card-link">Foruma Git →</span>
         </div>
 
-        <!-- LOWER CARD 2: Proje Kuluçkası (Span 4) -->
-        <div class="bento-card bento-span-4" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
+        <!-- LOWER SPOTLIGHT CARD 2: Projeler -->
+        <div class="spotlight-card bento-span-4" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
           <div>
             <div class="card-icon">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="m12 4 8 12H4z"/></svg>
             </div>
             <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Proje Kuluçkası</h3>
-            <p style="font-size:0.86rem;line-height:1.55;margin-bottom:0.85rem;">Yarışma sonrası projeni gerçek bir ürüne dönüştür, aşamalarını şeffaf biçimde takip et.</p>
+            <p style="font-size:0.86rem;line-height:1.55;color:var(--text-dim);margin-bottom:0.85rem;">Yarışma sonrası projeni gerçek bir ürüne dönüştür, aşamalarını şeffaf takip et.</p>
             <div class="stage-pills">
               <span class="stage-pill active">Fikir</span>
               <span class="stage-pill active">Spec</span>
@@ -405,14 +416,14 @@
           <span class="card-link">Projeleri Aç →</span>
         </div>
 
-        <!-- LOWER CARD 3: Mentorlar (Span 4) -->
-        <div class="bento-card bento-span-4" role="button" tabindex="0" onclick="location.href='/mentorlar'" onkeydown="if(event.key==='Enter')location.href='/mentorlar'">
+        <!-- LOWER SPOTLIGHT CARD 3: Mentorlar -->
+        <div class="spotlight-card bento-span-4" role="button" tabindex="0" onclick="location.href='/mentorlar'" onkeydown="if(event.key==='Enter')location.href='/mentorlar'">
           <div>
             <div class="card-icon">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
             <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Mentorluk Ağı</h3>
-            <p style="font-size:0.86rem;line-height:1.55;">Önceki sezon finalistlerinden ve mühendislerden teknik tasarım incelemesi talep et.</p>
+            <p style="font-size:0.86rem;line-height:1.55;color:var(--text-dim);">Önceki sezon finalistlerinden ve mühendislerden teknik tasarım incelemesi talep et.</p>
           </div>
           <span class="card-link">Mentorları Gör →</span>
         </div>
@@ -425,7 +436,7 @@
           <p>Ücretsiz hesabını saniyeler içinde oluştur; profilini yayınla, aktif ilanlara başvur veya kendi yarışma ekibini kur.</p>
         </div>
         <div class="cta-banner-actions">
-          <button type="button" class="btn btn-gold" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
+          <button type="button" class="btn btn-primary" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
           <a href="/yarismalar" class="btn btn-secondary">Yarışmaları İncele</a>
         </div>
       </div>
@@ -890,6 +901,25 @@
 <script>
 const _esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// 21st.dev Mouse-Tracking Spotlight for Hero & Bento Cards
+(function initSpotlights() {
+  const hero = document.getElementById('hero-21');
+  if (hero) {
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--hx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--hy', (e.clientY - r.top) + 'px');
+    });
+  }
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
+
 const HERO_TRACKS = {
   teknofest: {
     title: 'Teknofest 2026',
@@ -996,7 +1026,7 @@ async function liderlikOnizlemeYukle() {
     const el = document.getElementById('liderlik-onizleme');
     if (!el) return;
     if (!data || !data.length) { el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.'; return; }
-    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : _esc(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--gold);">'+Number(k.xp)+' XP</b></div>').join('');
+    el.innerHTML = data.map((k, i) => '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--border);"><span>#'+(i+1)+' '+(k.kullanici_id === (window._qtUserId) ? 'Sen' : _esc(String(k.kullanici_id).slice(0,6)))+'</span><b style="font-family:JetBrains Mono,monospace;color:var(--signal);">'+Number(k.xp)+' XP</b></div>').join('');
   } catch (e) {}
 }
 async function onizlemeKullaniciId() {
