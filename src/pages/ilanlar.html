@@ -8,7 +8,7 @@
 
       <!-- İlan Ekle Button -->
       <div class="ilan-add-btn-wrap reveal">
-        <button class="btn btn-primary" onclick="openIlanForm()" style="font-size:0.95rem;padding:0.9rem 2rem;box-shadow:0 6px 24px rgba(59,130,246,0.45),0 0 0 1px rgba(59,130,246,0.2);">
+        <button class="btn btn-primary" onclick="openIlanForm()" style="font-size:0.95rem;padding:0.9rem 2rem;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
           İlan Ekle
         </button>
@@ -25,7 +25,9 @@
       <div class="ilanlar-grid reveal" id="ilanlar-grid">
 
         <div class="empty-grid-msg" id="ilanlar-empty-msg">
-          <div class="empty-icon">📋</div>
+          <div class="empty-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          </div>
           <h4>Henüz ilan yok</h4>
           <p>İlk ilanı sen ekle! Yukarıdaki "İlan Ekle" butonuna tıkla.</p>
         </div>
@@ -55,7 +57,7 @@
   <section id="ilan-basvuru-alan" style="padding:2rem 0;">
     <div class="container">
       <div class="page-form-area" id="ilan-basvuru-form" style="max-width:560px;margin:0 auto;">
-        <h3>📮 İlana Başvur</h3>
+        <h3>İlana Başvur</h3>
         <p class="pfa-sub">İlana başvurunu gönder.</p>
         <input type="hidden" id="ib-iland-id">
         <div class="dm-alici">İlan: <b id="ib-iland-ad">—</b></div>

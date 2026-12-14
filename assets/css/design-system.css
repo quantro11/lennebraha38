@@ -1186,3 +1186,47 @@ footer::before {
   }
 }
 
+/* User-controlled Reduced Motion mode from Settings modal */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ===== SUBPAGE UNIFICATION & SMOOTH REVEAL ===== */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body > section:first-of-type:not(#topluluk) {
+  padding-top: 7.25rem !important;
+  background:
+    radial-gradient(60% 240px at 50% 0%, rgba(16, 185, 129, 0.065), transparent 72%),
+    var(--bg-deep) !important;
+}
+
+.empty-grid-msg {
+  background: #0e0e10 !important;
+  border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 2.75rem 1.5rem !important;
+  text-align: center !important;
+}
+
+.empty-icon {
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 auto 1rem !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--signal) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.25rem !important;
+}
+

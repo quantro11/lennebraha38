@@ -3106,20 +3106,6 @@ let calMonth  = new Date().getMonth();
       document.getElementById('settings-overlay').classList.remove('open');
       document.body.style.overflow = '';
     }
-    function toggleCursorSetting(btn) {
-      btn.classList.toggle('on');
-      const on = btn.classList.contains('on');
-      const cur  = document.getElementById('v-cursor');
-      const ring = document.getElementById('v-cursor-ring');
-      if (cur)  cur.style.display  = on ? '' : 'none';
-      if (ring) ring.style.display = on ? '' : 'none';
-    }
-    function toggleParticleSetting(btn) {
-      btn.classList.toggle('on');
-      const on = btn.classList.contains('on');
-      const canvas = document.getElementById('v-bg-canvas');
-      if (canvas) canvas.style.opacity = on ? '.8' : '0';
-    }
     function qtAyarlarOku() {
       try { return JSON.parse(localStorage.getItem('quantro-ayarlar') || '{}'); } catch (e) { return {}; }
     }
@@ -3129,38 +3115,30 @@ let calMonth  = new Date().getMonth();
     }
     function uygulaAyarlar() {
       const a = qtAyarlarOku();
-      ['n-yarisma', 'n-ilan', 'n-davet', 'cursor-toggle', 'particle-toggle'].forEach(id => {
+      ['n-yarisma', 'n-ilan', 'n-davet', 'reduced-motion-toggle'].forEach(id => {
         const el = document.getElementById(id);
         if (el && a[id] !== undefined) el.classList.toggle('on', !!a[id]);
       });
-      const cur = document.getElementById('v-cursor');
-      const ring = document.getElementById('v-cursor-ring');
-      if (a['cursor-toggle'] === false) { if (cur) cur.style.display = 'none'; if (ring) ring.style.display = 'none'; }
-      const canvas = document.getElementById('v-bg-canvas');
-      if (canvas && a['particle-toggle'] === false) canvas.style.opacity = '0';
+      document.documentElement.classList.toggle('reduce-motion', !!a['reduced-motion-toggle']);
     }
     function toggleAyar(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.toggle('on');
-      qtAyarYaz(id, el.classList.contains('on'));
-      if (id === 'cursor-toggle' || id === 'particle-toggle') {
-        const cur = document.getElementById('v-cursor');
-        const ring = document.getElementById('v-cursor-ring');
-        const canvas = document.getElementById('v-bg-canvas');
-        const on = el.classList.contains('on');
-        if (id === 'cursor-toggle') { if (cur) cur.style.display = on ? '' : 'none'; if (ring) ring.style.display = on ? '' : 'none'; }
-        if (id === 'particle-toggle' && canvas) canvas.style.opacity = on ? '.8' : '0';
+      const on = el.classList.contains('on');
+      qtAyarYaz(id, on);
+      if (id === 'reduced-motion-toggle') {
+        document.documentElement.classList.toggle('reduce-motion', on);
       }
     }
     function kaydetAyarlar() {
-      ['n-yarisma', 'n-ilan', 'n-davet', 'cursor-toggle', 'particle-toggle'].forEach(id => {
+      ['n-yarisma', 'n-ilan', 'n-davet', 'reduced-motion-toggle'].forEach(id => {
         const el = document.getElementById(id);
         if (el) qtAyarYaz(id, el.classList.contains('on'));
       });
       uygulaAyarlar();
       closeSettingsModal();
-      showToast('✅ Ayarlar kaydedildi!');
+      showToast('Ayarlar kaydedildi.');
     }
     uygulaAyarlar();
 

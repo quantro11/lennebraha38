@@ -53,7 +53,10 @@
   <div id="settings-overlay" onclick="if(event.target===this) closeSettingsModal()">
     <div class="settings-card">
       <div class="settings-header">
-        <h3>⚙️ Ayarlar</h3>
+        <h3 style="display:flex;align-items:center;gap:0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--signal);"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Ayarlar
+        </h3>
         <button class="ai-modal-close" onclick="closeSettingsModal()" aria-label="Ayarları kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="settings-section">
@@ -81,20 +84,13 @@
         </div>
       </div>
       <div class="settings-section">
-        <div class="settings-section-title">Görünüm</div>
+        <div class="settings-section-title">Erişilebilirlik &amp; Arayüz</div>
         <div class="settings-row">
           <div>
-            <div class="settings-row-label">Özel İmleç</div>
-            <div class="settings-row-sub">Animasyonlu özel imleci etkinleştir</div>
+            <div class="settings-row-label">Hareketi Azalt</div>
+            <div class="settings-row-sub">Kayan şerit ve ışık animasyonlarını durdur</div>
           </div>
-          <button class="settings-toggle on" id="cursor-toggle" onclick="toggleAyar('cursor-toggle')"></button>
-        </div>
-        <div class="settings-row">
-          <div>
-            <div class="settings-row-label">Parçacık Arka Planı</div>
-            <div class="settings-row-sub">Hareketli parçacık efektini göster</div>
-          </div>
-          <button class="settings-toggle on" id="particle-toggle" onclick="toggleAyar('particle-toggle')"></button>
+          <button class="settings-toggle" id="reduced-motion-toggle" onclick="toggleAyar('reduced-motion-toggle')" aria-label="Hareketi Azalt"></button>
         </div>
       </div>
       <div class="settings-section">

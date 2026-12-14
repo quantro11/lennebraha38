@@ -41,13 +41,19 @@ export async function ensureSchema() {
   if (!schemaReadyPromise) {
     schemaReadyPromise = (async () => {
       const p = getPool();
+      const dbDir = path.resolve(__dirname, '../../db');
       const check = await p.query("SELECT to_regclass('public.users') AS tbl");
       if (!check.rows[0]?.tbl) {
-        const dbDir = path.resolve(__dirname, '../../db');
         const schemaSql = fs.readFileSync(path.join(dbDir, '001_schema.sql'), 'utf8');
         const seedSql = fs.readFileSync(path.join(dbDir, '002_seed.sql'), 'utf8');
         await p.query(schemaSql);
         await p.query(seedSql);
+      } else {
+        const ilanCount = await p.query('SELECT COUNT(*)::int AS c FROM public.ilanlar');
+        if ((ilanCount.rows[0]?.c || 0) === 0) {
+          const seedSql = fs.readFileSync(path.join(dbDir, '002_seed.sql'), 'utf8');
+          await p.query(seedSql);
+        }
       }
     })().catch((err) => {
       schemaReadyPromise = null;
