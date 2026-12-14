@@ -3164,6 +3164,71 @@ let calMonth  = new Date().getMonth();
     }
     uygulaAyarlar();
 
+    /* ════════════════════════════════════════════════════════
+       21ST.DEV COMMAND PALETTE (⌘K / Ctrl+K)
+    ════════════════════════════════════════════════════════ */
+    let _cmdIdx = 0;
+    function openCmdPalette() {
+      const overlay = document.getElementById('cmd-overlay');
+      const input = document.getElementById('cmd-input');
+      if (!overlay) return;
+      overlay.classList.add('open');
+      if (input) {
+        input.value = '';
+        filterCmdPalette('');
+        setTimeout(() => input.focus(), 20);
+      }
+    }
+    function closeCmdPalette() {
+      const overlay = document.getElementById('cmd-overlay');
+      if (overlay) overlay.classList.remove('open');
+    }
+    function filterCmdPalette(q) {
+      const norm = String(q || '').toLocaleLowerCase('tr').trim();
+      const items = Array.from(document.querySelectorAll('#cmd-list .cmd-item'));
+      let firstVisible = -1;
+      items.forEach((el, i) => {
+        const hay = ((el.textContent || '') + ' ' + (el.getAttribute('data-cmd') || '')).toLocaleLowerCase('tr');
+        const match = !norm || hay.includes(norm);
+        el.style.display = match ? 'flex' : 'none';
+        el.classList.remove('cmd-active');
+        if (match && firstVisible === -1) firstVisible = i;
+      });
+      _cmdIdx = firstVisible;
+      if (_cmdIdx >= 0 && items[_cmdIdx]) items[_cmdIdx].classList.add('cmd-active');
+    }
+    document.addEventListener('keydown', function(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const overlay = document.getElementById('cmd-overlay');
+        if (overlay && overlay.classList.contains('open')) closeCmdPalette();
+        else openCmdPalette();
+        return;
+      }
+      const overlay = document.getElementById('cmd-overlay');
+      if (!overlay || !overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeCmdPalette(); return; }
+      const visible = Array.from(document.querySelectorAll('#cmd-list .cmd-item')).filter(el => el.style.display !== 'none');
+      if (!visible.length) return;
+      let cur = visible.findIndex(el => el.classList.contains('cmd-active'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cur >= 0) visible[cur].classList.remove('cmd-active');
+        cur = (cur + 1) % visible.length;
+        visible[cur].classList.add('cmd-active');
+        visible[cur].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cur >= 0) visible[cur].classList.remove('cmd-active');
+        cur = (cur - 1 + visible.length) % visible.length;
+        visible[cur].classList.add('cmd-active');
+        visible[cur].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && cur >= 0) {
+        e.preventDefault();
+        visible[cur].click();
+      }
+    });
+
 // === BOOTSTRAP (always runs AFTER Part 1 & Part 2 definitions) ===
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);

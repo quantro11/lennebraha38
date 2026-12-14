@@ -159,6 +159,11 @@
           <a href="/forum">Forum</a>
         </div>
         <div class="nav-actions">
+          <button type="button" class="nav-cmd-btn" onclick="openCmdPalette()" aria-label="Hızlı arama (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="nav-cmd-label">Ara</span>
+            <kbd class="nav-cmd-kbd">⌘K</kbd>
+          </button>
           <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
           <div class="nav-user-wrap" id="nav-user-wrap" style="display:none;">
             <div class="nav-user-badge" id="nav-user-badge" role="button" tabindex="0" aria-label="Profil Menüsü" onclick="toggleUserDropdown()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserDropdown()">
@@ -211,6 +216,35 @@
         <a href="/panel" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Panel</a>
         <a href="/sss" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>SSS</a>
         <a href="/iletisim" onclick="closeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>İletişim</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 21ST.DEV COMMAND PALETTE (⌘K) ===== -->
+  <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Hızlı Gezinme" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Sayfa, yarışma veya işlem ara..." autocomplete="off" oninput="filterCmdPalette(this.value)">
+        <kbd class="nav-cmd-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list">
+        <a href="/yarismalar" class="cmd-item" data-cmd="yarışmalar teknofest tübitak icpc ctf"><span>Yarışmalar</span><span class="cmd-item-hint">/yarismalar</span></a>
+        <a href="/ilanlar" class="cmd-item" data-cmd="ilanlar ekip arkadaşı başvuru"><span>Takım İlanları</span><span class="cmd-item-hint">/ilanlar</span></a>
+        <a href="/gorevler" class="cmd-item" data-cmd="ekipler görevler kanban pano"><span>Ekipler &amp; Kanban Panosu</span><span class="cmd-item-hint">/gorevler</span></a>
+        <a href="/profiller" class="cmd-item" data-cmd="profiller yarışmacı yetenek"><span>Yarışmacı Profilleri</span><span class="cmd-item-hint">/profiller</span></a>
+        <a href="/forum" class="cmd-item" data-cmd="forum tartışma soru cevap"><span>Topluluk Forumu</span><span class="cmd-item-hint">/forum</span></a>
+        <a href="/projeler" class="cmd-item" data-cmd="projeler kuluçka mvp"><span>Proje Kuluçkası</span><span class="cmd-item-hint">/projeler</span></a>
+        <a href="/mentorlar" class="cmd-item" data-cmd="mentorlar danışmanlık"><span>Mentorluk Ağı</span><span class="cmd-item-hint">/mentorlar</span></a>
+        <a href="/liderlik" class="cmd-item" data-cmd="liderlik xp sıralama rozet"><span>Liderlik &amp; XP</span><span class="cmd-item-hint">/liderlik</span></a>
+        <a href="/takvim" class="cmd-item" data-cmd="takvim tarih son başvuru"><span>Yarışma Takvimi</span><span class="cmd-item-hint">/takvim</span></a>
+        <a href="/dogrula" class="cmd-item" data-cmd="sertifika doğrula kod"><span>Sertifika Doğrula</span><span class="cmd-item-hint">/dogrula</span></a>
+        <button type="button" class="cmd-item" data-cmd="kayıt ol yeni hesap oluştur" onclick="closeCmdPalette(); openAuthModal('register')"><span>Ücretsiz Hesap Oluştur</span><span class="cmd-item-hint">Eylem</span></button>
+        <button type="button" class="cmd-item" data-cmd="giriş yap oturum aç" onclick="closeCmdPalette(); openAuthModal('login')"><span>Giriş Yap</span><span class="cmd-item-hint">Eylem</span></button>
+      </div>
+      <div class="cmd-footer">
+        <span>↑↓ Gezin · ↵ Seç</span>
+        <span>QUANTRO ⌘K</span>
       </div>
     </div>
   </div>
@@ -329,32 +363,45 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <div class="footer-inner">
+      <div class="footer-grid-3">
         <div class="footer-brand">
-          <a href="/" class="logo" style="display:flex;align-items:center;">
-            <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:36px;width:auto;">
+          <a href="/" class="logo" style="display:flex;align-items:center;margin-bottom:0.85rem;">
+            <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
           </a>
-          <p>Türkiye'nin yarışma odaklı profesyonel bağlantı platformu. Takımını bul, yarışmanı kazan.</p>
+          <p style="font-size:0.86rem;line-height:1.6;max-width:300px;color:var(--text-dim);">Türkiye'nin yarışma odaklı mühendislik ve takım ağı. Rolünü bul, ekibini kur, projeni büyüt.</p>
         </div>
-        <div class="footer-links">
-          <a href="/yarismalar">Yarışmalar</a>
-          <a href="/ilanlar">İlanlar</a>
-          <a href="/takvim">Takvim</a>
-          <a href="/gorevler">Ekipler</a>
-          <a href="/forum">Forum</a>
-          <a href="/liderlik">Liderlik</a>
-          <a href="/projeler">Projeler</a>
-          <a href="/mentorlar">Mentorlar</a>
-          <a href="/iletisim">İletişim</a>
-          <a href="/profiller">Profiller</a>
-          <a href="/sss">SSS</a>
-          <a href="/dogrula">Sertifika Doğrula</a>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <div class="footer-col-links">
+            <a href="/yarismalar">Yarışmalar</a>
+            <a href="/ilanlar">Takım İlanları</a>
+            <a href="/gorevler">Ekipler &amp; Kanban</a>
+            <a href="/takvim">Yarışma Takvimi</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Topluluk</div>
+          <div class="footer-col-links">
+            <a href="/profiller">Yarışmacı Profilleri</a>
+            <a href="/forum">Forum</a>
+            <a href="/projeler">Proje Kuluçkası</a>
+            <a href="/liderlik">Liderlik &amp; XP</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Destek</div>
+          <div class="footer-col-links">
+            <a href="/mentorlar">Mentorluk Ağı</a>
+            <a href="/dogrula">Sertifika Doğrula</a>
+            <a href="/sss">Sık Sorulanlar</a>
+            <a href="/iletisim">İletişim</a>
+          </div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Quantro. Tüm hakları saklıdır.</span>
-        <span style="display:flex;align-items:center;gap:0.4rem;">
-          <span style="width:6px;height:6px;background:#10b981;border-radius:50%;box-shadow:0 0 6px #10b981;"></span>
+        <span style="display:flex;align-items:center;gap:0.45rem;">
+          <span class="metric-live-dot" style="width:6px;height:6px;"></span>
           Tüm sistemler çalışıyor
         </span>
       </div>
