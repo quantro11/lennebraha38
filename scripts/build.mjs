@@ -13,6 +13,16 @@ function assetVer(relPath) {
   return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
 }
 
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>~])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .replace(/:(\s*)/g, ':')
+    .trim();
+}
+
 const PAGE_META = {
   index: {
     title: 'Quantro · Türkiye Yarışma ve Takım Kurma Platformu',
@@ -147,8 +157,7 @@ function renderHead(meta, hashes) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=${hashes.mainCss}">
-  <link rel="stylesheet" href="assets/css/design-system.css?v=${hashes.designCss}">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=${hashes.bundleCss}">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=${hashes.apiClient}"></script>
 </head>
@@ -158,9 +167,15 @@ function renderHead(meta, hashes) {
 function build() {
   const headerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/header.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(ROOT, 'src/partials/footer.html'), 'utf8');
+
+  // Bundle + minify main.css + design-system.css into a single render-blocking stylesheet
+  const mainCssRaw = fs.readFileSync(path.join(ROOT, 'assets/css/main.css'), 'utf8');
+  const designCssRaw = fs.readFileSync(path.join(ROOT, 'assets/css/design-system.css'), 'utf8');
+  const bundledCss = minifyCss(`${mainCssRaw}\n${designCssRaw}`);
+  fs.writeFileSync(path.join(ROOT, 'assets/css/quantro.min.css'), bundledCss, 'utf8');
+
   const hashes = {
-    mainCss: assetVer('assets/css/main.css'),
-    designCss: assetVer('assets/css/design-system.css'),
+    bundleCss: assetVer('assets/css/quantro.min.css'),
     apiClient: assetVer('assets/js/api-client.js'),
     configJs: assetVer('assets/js/config.js'),
     appJs: assetVer('assets/js/app.js'),

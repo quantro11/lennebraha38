@@ -64,7 +64,7 @@ function enterSiteWithUser(user, instant) {
   if (ddEmail) ddEmail.textContent = user.email || '—';
   if (loginBtn) loginBtn.style.display = 'none';
   if (userWrap) userWrap.style.display = '';
-  if (!instant && typeof showToast === 'function') showToast('👋 Hoş geldin, ' + firstName + '!');
+  if (!instant && typeof showToast === 'function') showToast('Hoş geldin, ' + firstName + '!');
 }
 
 function exitSite() {
@@ -75,7 +75,7 @@ function exitSite() {
   if (loginBtn) loginBtn.style.display = '';
   if (userWrap) userWrap.style.display = 'none';
   ['login-username','login-password'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  if (typeof showToast === 'function') showToast('👋 Çıkış yapıldı.');
+  if (typeof showToast === 'function') showToast('Çıkış yapıldı.');
 }
 
 function showAuthFeedback(message, isSuccess) {
@@ -204,7 +204,7 @@ async function supabaseCreateIlan(fd) {
     etiketler: fd.etiketler, kisi: fd.kisi, ilan_tipi: fd.tip, durum: fd.durum || 'Açık',
     emoji: fd.tipEmoji, kullanici_email: session?.user?.email || '', iletisim_email: fd.iletisim
   }).select().single();
-  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('⚠️ İlan oluşturulamadı!'); return null; }
+  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('İlan oluşturulamadı!'); return null; }
   return data;
 }
 
@@ -222,9 +222,9 @@ function overrideIlanFunctions() {
     const etiketler = document.getElementById('if-etiketler')?.value?.trim();
     const kisi = document.getElementById('if-kisi')?.value?.trim() || '1 Kişi';
     const iletisim = document.getElementById('if-iletisim')?.value?.trim() || '';
-    if (!baslik || !kategori || !aciklama) { if (typeof showToast==='function') showToast('⚠️ Zorunlu alanları doldurun!'); return; }
+    if (!baslik || !kategori || !aciklama) { if (typeof showToast==='function') showToast('Zorunlu alanları doldurun!'); return; }
     const session = (await supabase.auth.getSession()).data.session;
-    if (!session) { if (typeof showToast==='function') showToast('⚠️ İlan yayınlamak için önce giriş yapmalısın!'); return; }
+    if (!session) { if (typeof showToast==='function') showToast('İlan yayınlamak için önce giriş yapmalısın!'); return; }
     const tipKey = window._ilanTip || 'takim';
     const tipLabel = { 'takim': 'Takım Üyesi', 'mentor': 'Mentör', 'ortak': 'Proje Ortağı' }[tipKey] || 'Takım Üyesi';
     const tipEmoji = { 'takim': '🤝', 'mentor': '🎓', 'ortak': '🚀' }[tipKey] || '📌';
@@ -234,7 +234,7 @@ function overrideIlanFunctions() {
       await loadIlanlar();
       ['if-baslik','if-aciklama','if-etiketler','if-kisi','if-iletisim'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       if (typeof closeIlanForm==='function') closeIlanForm();
-      if (typeof showToast==='function') showToast('✅ İlan yayınlandı!');
+      if (typeof showToast==='function') showToast('İlan yayınlandı!');
     }
   };
   window.deleteIlanCard = async function(btn) {
@@ -245,7 +245,7 @@ function overrideIlanFunctions() {
     if (!confirm('"'+baslik+'" ilanını silmek istediğine emin misin?')) return;
     if (await supabaseDeleteIlan(id)) {
       card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
-      setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('🗑️ İlan silindi.'); }, 300);
+      setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('İlan silindi.'); }, 300);
     }
   };
 }
@@ -351,7 +351,7 @@ async function supabaseCreateProfil(fd, avatarFile) {
   };
   if (fd.ariyorum) insertData.ariyorum = fd.ariyorum;
   const { data, error } = await supabase.from('profiller').insert(insertData).select().single();
-  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('⚠️ Profil oluşturulamadı!'); return null; }
+  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('Profil oluşturulamadı!'); return null; }
   return data;
 }
 
@@ -372,7 +372,7 @@ async function supabaseUpdateProfil(id, fd, avatarFile) {
   };
   if (fd.ariyorum) updateData.ariyorum = fd.ariyorum;
   const { error } = await supabase.from('profiller').update(updateData).eq('id', id);
-  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('⚠️ Profil güncellenemedi!'); return null; }
+  if (error) { console.error(error.message); if (typeof showToast==='function') showToast('Profil güncellenemedi!'); return null; }
   return { id };
 }
 
@@ -389,9 +389,9 @@ function overrideProfilFunctions() {
     const saat = document.getElementById('pf-saat')?.value;
     const ariyorum = document.getElementById('pf-ariyorum')?.value?.trim() || '';
     const isim = ad+' '+soyad;
-    if (!ad || !soyad || !bio || !skills || !iletisim) { if (typeof showToast==='function') showToast('⚠️ Zorunlu alanları doldurun!'); return; }
+    if (!ad || !soyad || !bio || !skills || !iletisim) { if (typeof showToast==='function') showToast('Zorunlu alanları doldurun!'); return; }
     const session = (await supabase.auth.getSession()).data.session;
-    if (!session) { if (typeof showToast==='function') showToast('⚠️ Profil eklemek için önce giriş yapmalısın!'); return; }
+    if (!session) { if (typeof showToast==='function') showToast('Profil eklemek için önce giriş yapmalısın!'); return; }
     const editId = window._editProfilId || null;
     const avatarFile = window._pfAvatarFile || null;
     const r = editId
@@ -403,7 +403,7 @@ function overrideProfilFunctions() {
       if (!editId) { xpEkle('profil-olustur', 50); rozetVer('profil-tam'); }
       await loadProfiller();
       if (typeof closeProfilForm==='function') closeProfilForm();
-      if (typeof showToast==='function') showToast('✅ '+isim+' profili ' + (editId ? 'güncellendi!' : 'eklendi!'));
+      if (typeof showToast==='function') showToast(''+isim+' profili ' + (editId ? 'güncellendi!' : 'eklendi!'));
     }
   };
   window.deleteProfilCard = async function(btn) {
@@ -413,7 +413,7 @@ function overrideProfilFunctions() {
     if (!confirm('"'+name+'" profilini silmek istediğine emin misin?')) return;
     if (id) await supabaseDeleteProfil(id);
     card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
-    setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('🗑️ Profil silindi.'); }, 300);
+    setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('Profil silindi.'); }, 300);
   };
 }
 
@@ -427,15 +427,15 @@ function overrideContactForm() {
     const uni = document.getElementById('field-universite')?.value?.trim()||'';
     const bolum = document.getElementById('field-bolum')?.value?.trim()||'';
     const proje = document.getElementById('field-proje')?.value?.trim()||'';
-    if (!ad || !email || !mesaj) { if (typeof showToast==='function') showToast('⚠️ Zorunlu alanları doldurun!'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (typeof showToast==='function') showToast('⚠️ Geçerli e-posta girin!'); return; }
+    if (!ad || !email || !mesaj) { if (typeof showToast==='function') showToast('Zorunlu alanları doldurun!'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (typeof showToast==='function') showToast('Geçerli e-posta girin!'); return; }
     const { error } = await supabase.from('mesajlar').insert({
       gonderen_ad: ad+' '+soyad, gonderen_email: email, konu, mesaj, universite: uni, bolum, proje
     });
     if (!error) {
-      if (typeof showToast==='function') showToast('✅ Mesajınız iletildi!');
+      if (typeof showToast==='function') showToast('Mesajınız iletildi!');
       ['field-ad','field-soyad','field-email','field-mesaj','field-universite','field-bolum','field-proje'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-    } else { if (typeof showToast==='function') showToast('⚠️ Mesaj gönderilemedi.'); }
+    } else { if (typeof showToast==='function') showToast('Mesaj gönderilemedi.'); }
   };
 }
 
@@ -611,13 +611,13 @@ function profilUyumSkoru(profil, aranan) {
 async function dmGonder(aliciEmail, icerik) {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return false; }
-    if (!icerik.trim()) { showToast('⚠️ Mesaj boş olamaz!'); return false; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return false; }
+    if (!icerik.trim()) { showToast('Mesaj boş olamaz!'); return false; }
     const { error } = await supabase.from('dm_mesajlari').insert({ gonderen_id: s.user.id, alici_email: aliciEmail, icerik });
-    if (error) { console.error(error.message); showToast('⚠️ Mesaj gönderilemedi!'); return false; }
-    showToast('✅ Mesaj gönderildi!');
+    if (error) { console.error(error.message); showToast('Mesaj gönderilemedi!'); return false; }
+    showToast('Mesaj gönderildi!');
     return true;
-  } catch (e) { showToast('⚠️ Mesaj gönderilemedi!'); return false; }
+  } catch (e) { showToast('Mesaj gönderilemedi!'); return false; }
 }
 async function dmKonusmam(aliciEmail) {
   try {
@@ -709,21 +709,21 @@ window.toggleForumForm = function() { const f = document.getElementById('forum-f
 window.forumKonuEkle = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const baslik = document.getElementById('forum-baslik')?.value?.trim();
     const icerik = document.getElementById('forum-icerik')?.value?.trim();
     const etiket = document.getElementById('forum-etiket')?.value || 'genel';
-    if (!baslik) { showToast('⚠️ Başlık gerekli!'); return; }
+    if (!baslik) { showToast('Başlık gerekli!'); return; }
     const { error } = await supabase.from('forum_konulari').insert({ baslik, icerik, kullanici_id: s.user.id, etiket });
-    if (error) { console.error(error.message); showToast('⚠️ Konu açılamadı!'); return; }
+    if (error) { console.error(error.message); showToast('Konu açılamadı!'); return; }
     document.getElementById('forum-form-alani')?.classList.remove('open');
     document.getElementById('forum-baslik').value = '';
     document.getElementById('forum-icerik').value = '';
     forumYukle(etiket);
-    showToast('✅ Konu yayınlandı!');
+    showToast('Konu yayınlandı!');
     xpEkle('forum-konu', 10);
     rozetVer('forumcu');
-  } catch (e) { showToast('⚠️ Konu açılamadı!'); }
+  } catch (e) { showToast('Konu açılamadı!'); }
 };
 window.forumDetayYukle = async function(konuId) {
   try {
@@ -753,15 +753,15 @@ window.forumGeriDon = function() { forumYukle(); };
 window.forumCevapEkle = async function(konuId) {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const icerik = document.getElementById('forum-cevap-icerik')?.value?.trim();
-    if (!icerik) { showToast('⚠️ Cevap boş olamaz!'); return; }
+    if (!icerik) { showToast('Cevap boş olamaz!'); return; }
     const { error } = await supabase.from('forum_cevaplari').insert({ konu_id: konuId, icerik, kullanici_id: s.user.id });
-    if (error) { console.error(error.message); showToast('⚠️ Cevap gönderilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Cevap gönderilemedi!'); return; }
     await supabase.from('forum_konulari').update({ cevap_sayisi: (await supabase.from('forum_konulari').select('cevap_sayisi').eq('id', konuId).single()).data.cevap_sayisi + 1 }).eq('id', konuId);
     forumDetayYukle(konuId);
     xpEkle('forum-cevap', 5);
-  } catch (e) { showToast('⚠️ Cevap gönderilemedi!'); }
+  } catch (e) { showToast('Cevap gönderilemedi!'); }
 };
 
 // ---- PROJELER (post-event kuluçka) ----
@@ -804,16 +804,16 @@ window.toggleProjeForm = function() { const f = document.getElementById('proje-f
 window.projeKaydet = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const ad = document.getElementById('proje-ad')?.value?.trim();
-    if (!ad) { showToast('⚠️ Proje adı gerekli!'); return; }
+    if (!ad) { showToast('Proje adı gerekli!'); return; }
     const { error } = await supabase.from('projeler').insert({
       kullanici_id: s.user.id, ad,
       aciklama: document.getElementById('proje-aciklama')?.value?.trim() || '',
       etiketler: document.getElementById('proje-etiketler')?.value?.trim() || '',
       asama: 'fikir'
     });
-    if (error) { console.error(error.message); showToast('⚠️ Proje kaydedilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Proje kaydedilemedi!'); return; }
     document.getElementById('proje-form-alani')?.classList.remove('open');
     document.getElementById('proje-ad').value = '';
     document.getElementById('proje-aciklama').value = '';
@@ -821,23 +821,23 @@ window.projeKaydet = async function() {
     projeYukle();
     xpEkle('proje-ekle', 20);
     rozetVer('proje-sahibi');
-    showToast('✅ Proje eklendi!');
-  } catch (e) { showToast('⚠️ Proje kaydedilemedi!'); }
+    showToast('Proje eklendi!');
+  } catch (e) { showToast('Proje kaydedilemedi!'); }
 };
 window.projeAsamaGuncelle = async function(id) {
   try {
     const { data } = await supabase.from('projeler').select('asama').eq('id', id).single();
     const idx = PROJE_ASAMALARI.findIndex(a => a[0] === data.asama);
-    if (idx >= PROJE_ASAMALARI.length - 1) { showToast('🏆 Zirvedesin — proje tamam!'); return; }
+    if (idx >= PROJE_ASAMALARI.length - 1) { showToast('Zirvedesin — proje tamam!'); return; }
     await supabase.from('projeler').update({ asama: PROJE_ASAMALARI[idx + 1][0], guncelleme: new Date().toISOString() }).eq('id', id);
     projeYukle();
     xpEkle('proje-asama', 15);
-    showToast('✅ Aşama ilerletildi!');
-  } catch (e) { showToast('⚠️ Güncellenemedi!'); }
+    showToast('Aşama ilerletildi!');
+  } catch (e) { showToast('Güncellenemedi!'); }
 };
 window.projeSil = async function(id) {
   if (!confirm('Projeyi silmek istiyor musun?')) return;
-  try { await supabase.from('projeler').delete().eq('id', id); projeYukle(); } catch (e) { showToast('⚠️ Silinemedi!'); }
+  try { await supabase.from('projeler').delete().eq('id', id); projeYukle(); } catch (e) { showToast('Silinemedi!'); }
 };
 
 // ---- MENTORLAR ----
@@ -870,9 +870,9 @@ window.toggleMentorForm = function() { const f = document.getElementById('mentor
 window.mentorKaydet = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const ad = document.getElementById('mentor-ad')?.value?.trim();
-    if (!ad) { showToast('⚠️ Ad gerekli!'); return; }
+    if (!ad) { showToast('Ad gerekli!'); return; }
     const { error } = await supabase.from('mentorlar').insert({
       kullanici_id: s.user.id, ad,
       unvan: document.getElementById('mentor-unvan')?.value?.trim() || '',
@@ -882,14 +882,14 @@ window.mentorKaydet = async function() {
       musait: document.getElementById('mentor-musait')?.value?.trim() || '',
       onayli: false
     });
-    if (error) { console.error(error.message); showToast('⚠️ Mentor kaydedilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Mentor kaydedilemedi!'); return; }
     document.getElementById('mentor-form-alani')?.classList.remove('open');
     ['mentor-ad','mentor-unvan','mentor-alanlar','mentor-deneyim','mentor-musait','mentor-tanitim'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     mentorYukle();
     xpEkle('mentor-ol', 25);
     rozetVer('mentor');
-    showToast('✅ Mentor profili oluşturuldu!');
-  } catch (e) { showToast('⚠️ Mentor kaydedilemedi!'); }
+    showToast('Mentor profili oluşturuldu!');
+  } catch (e) { showToast('Mentor kaydedilemedi!'); }
 };
 window.mentorTalebiModal = function(id, ad) {
   const f = document.getElementById('mentor-talep-form');
@@ -904,14 +904,14 @@ window.mentorTalepKapat = function() { const f = document.getElementById('mentor
 window.mentorTalepGonder = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const id = parseInt(document.getElementById('mentor-talep-id')?.value);
     const mesaj = document.getElementById('mentor-talep-mesaj')?.value?.trim() || '';
     const { error } = await supabase.from('mentor_eslesmeleri').insert({ mentor_id: id, kullanici_id: s.user.id, mesaj });
-    if (error) { console.error(error.message); showToast('⚠️ Talep gönderilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Talep gönderilemedi!'); return; }
     mentorTalepKapat();
-    showToast('✅ Mentorluk talebi gönderildi!');
-  } catch (e) { showToast('⚠️ Talep gönderilemedi!'); }
+    showToast('Mentorluk talebi gönderildi!');
+  } catch (e) { showToast('Talep gönderilemedi!'); }
 };
 
 // ---- YARISMA BASVURU TAKIP ----
@@ -947,9 +947,9 @@ window.toggleBasvuruForm = function() { const f = document.getElementById('basvu
 window.basvuruKaydet = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const yarisma_ad = document.getElementById('basvuru-yarisma')?.value?.trim();
-    if (!yarisma_ad) { showToast('⚠️ Yarışma adı gerekli!'); return; }
+    if (!yarisma_ad) { showToast('Yarışma adı gerekli!'); return; }
     const { error } = await supabase.from('yarisma_basvurulari').insert({
       kullanici_id: s.user.id, yarisma_ad,
       kategori: document.getElementById('basvuru-kategori')?.value?.trim() || '',
@@ -957,7 +957,7 @@ window.basvuruKaydet = async function() {
       durum: 'taslak',
       rapor_tarihi: document.getElementById('basvuru-rapor')?.value || null
     });
-    if (error) { console.error(error.message); showToast('⚠️ Başvuru kaydedilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Başvuru kaydedilemedi!'); return; }
     document.getElementById('basvuru-form-alani')?.classList.remove('open');
     document.getElementById('basvuru-yarisma').value = '';
     document.getElementById('basvuru-kategori').value = '';
@@ -965,27 +965,27 @@ window.basvuruKaydet = async function() {
     document.getElementById('basvuru-rapor').value = '';
     basvuruYukle();
     xpEkle('yarisma-kayit', 40);
-    showToast('✅ Başvuru kaydı eklendi!');
-  } catch (e) { showToast('⚠️ Başvuru kaydedilemedi!'); }
+    showToast('Başvuru kaydı eklendi!');
+  } catch (e) { showToast('Başvuru kaydedilemedi!'); }
 };
 window.basvuruDurumGuncelle = async function(id, durum) {
   try { await supabase.from('yarisma_basvurulari').update({ durum }).eq('id', id); } catch (e) {}
 };
 window.basvuruSil = async function(id) {
   if (!confirm('Başvuru kaydını silmek istiyor musun?')) return;
-  try { await supabase.from('yarisma_basvurulari').delete().eq('id', id); basvuruYukle(); } catch (e) { showToast('⚠️ Silinemedi!'); }
+  try { await supabase.from('yarisma_basvurulari').delete().eq('id', id); basvuruYukle(); } catch (e) { showToast('Silinemedi!'); }
 };
 
 // ---- HALK OYLAMASI ----
 window.oyVer = async function(yarisma, proje) {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Oy vermek için giriş yap!'); return; }
+    if (!s) { showToast('Oy vermek için giriş yap!'); return; }
     const { error } = await supabase.from('halk_oylari').insert({ kullanici_id: s.user.id, yarisma_ad: yarisma, proje_ad: proje });
-    if (error) { showToast('⚠️ Daha önce oy verdin!'); return; }
-    showToast('✅ Oy verildi! 🗳️');
+    if (error) { showToast('Daha önce oy verdin!'); return; }
+    showToast('Oy verildi! 🗳️');
     oylarYukle(yarisma);
-  } catch (e) { showToast('⚠️ Oy verilemedi!'); }
+  } catch (e) { showToast('Oy verilemedi!'); }
 };
 async function oylarYukle(yarisma) {
   try {
@@ -1024,7 +1024,7 @@ async function sertifikaYukle() {
 }
 window.sertifikaYukle = sertifikaYukle;
 window.sertifikaOlustur = async function() {
-  if (typeof showToast === 'function') showToast('ℹ️ Sertifikalar yalnızca platform yöneticileri tarafından düzenlenir.');
+  if (typeof showToast === 'function') showToast('Sertifikalar yalnızca platform yöneticileri tarafından düzenlenir.');
 };
 async function sertifikaDogrula(token) {
   const alan = document.getElementById('sertifika-dogrulama');
@@ -1063,16 +1063,16 @@ window.ilanBasvuruKapat = function() { const f = document.getElementById('ilan-b
 window.ilanBasvuruGonder = async function() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
-    if (!s) { showToast('⚠️ Önce giriş yapmalısın!'); return; }
+    if (!s) { showToast('Önce giriş yapmalısın!'); return; }
     const ilanId = parseInt(document.getElementById('ib-iland-id')?.value);
     const mesaj = document.getElementById('ib-mesaj')?.value?.trim();
     const { error } = await supabase.from('ilan_basvurulari').insert({ ilan_id: ilanId, kullanici_email: s.user.email, mesaj });
-    if (error) { console.error(error.message); showToast('⚠️ Başvuru gönderilemedi!'); return; }
+    if (error) { console.error(error.message); showToast('Başvuru gönderilemedi!'); return; }
     ilanBasvuruKapat();
     document.getElementById('ib-mesaj').value = '';
-    showToast('✅ İlana başvurdun! Sahibiyle iletişime geçilecek.');
+    showToast('İlana başvurdun! Sahibiyle iletişime geçilecek.');
     xpEkle('ilan-basvuru', 15);
-  } catch (e) { showToast('⚠️ Başvuru gönderilemedi!'); }
+  } catch (e) { showToast('Başvuru gönderilemedi!'); }
 };
 async function ilanBasvurularim() {
   try {
@@ -1191,7 +1191,7 @@ window.takvimExportICS = function() {
         });
       });
     });
-    if (!events.length) { showToast('⚠️ Dışa aktarılacak etkinlik yok!'); return; }
+    if (!events.length) { showToast('Dışa aktarılacak etkinlik yok!'); return; }
     let ics = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Quantro//Takvim//TR\n';
     events.forEach(e => {
       const fmt = (dt) => dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0') + 'T' + String(dt.getHours()).padStart(2, '0') + String(dt.getMinutes()).padStart(2, '0') + '00';
@@ -1206,8 +1206,8 @@ window.takvimExportICS = function() {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
-    showToast('✅ Takvim dışa aktarıldı (' + events.length + ' etkinlik)');
-  } catch (e) { showToast('⚠️ Dışa aktarılamadı!'); }
+    showToast('Takvim dışa aktarıldı (' + events.length + ' etkinlik)');
+  } catch (e) { showToast('Dışa aktarılamadı!'); }
 };
 
 async function initApp() {
@@ -1406,14 +1406,14 @@ async function initApp() {
       const baslik = card.dataset.baslik || card.querySelector('h4')?.textContent.trim() || 'bu ilan';
       if (!confirm(`"${baslik}" ilanını silmek istediğine emin misin?`)) return;
       const ok = await supabaseDeleteIlan(card.dataset.id);
-      if (!ok) { showToast('⚠️ İlan silinemedi!'); return; }
+      if (!ok) { showToast('İlan silinemedi!'); return; }
       card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
       card.style.opacity = '0';
       card.style.transform = 'scale(0.95)';
       setTimeout(() => {
         card.remove();
         renderIlanlarWithLimit();
-        showToast('🗑️ İlan silindi.');
+        showToast('İlan silindi.');
       }, 300);
     }
 
@@ -1491,13 +1491,13 @@ async function initApp() {
     async function applyFromDetail(ilanAdi) {
       const btn = document.getElementById('idm-apply-btn');
       const session = (await supabase.auth.getSession()).data.session;
-      if (!session) { showToast('⚠️ Başvuru için önce giriş yapmalısın!'); return; }
+      if (!session) { showToast('Başvuru için önce giriş yapmalısın!'); return; }
       const email = session.user.email;
       const { data: existing } = await supabase.from('mesajlar')
         .select('id').eq('gonderen_email', email).eq('konu', 'İlan Başvurusu').eq('proje', ilanAdi).limit(1);
       if (existing && existing.length) {
         if (btn) { btn.textContent = '✓ Başvuruldu'; btn.disabled = true; btn.style.boxShadow = 'none'; }
-        showToast('ℹ️ Bu ilana zaten başvurdun.');
+        showToast('Bu ilana zaten başvurdun.');
         return;
       }
       const { error } = await supabase.from('mesajlar').insert({
@@ -1507,7 +1507,7 @@ async function initApp() {
         mesaj: `"${ilanAdi}" ilanına başvuru yapıldı.`,
         proje: ilanAdi
       });
-      if (error) { console.error(error.message); showToast('⚠️ Başvuru gönderilemedi!'); return; }
+      if (error) { console.error(error.message); showToast('Başvuru gönderilemedi!'); return; }
       if (btn) {
         btn.textContent = '✓ Başvuruldu';
         btn.disabled = true;
@@ -1516,14 +1516,14 @@ async function initApp() {
         btn.style.color = 'var(--success)';
         btn.style.boxShadow = 'none';
       }
-      showToast(`✅ "${ilanAdi}" ilanına başvurunuz alındı!`);
+      showToast(`"${ilanAdi}" ilanına başvurunuz alındı!`);
     }
 
     /* ---- BAŞVUR HANDLER ---- */
     async function handleBasvur(btn, ilanAdi) {
       if (btn.disabled) return;
       const session = (await supabase.auth.getSession()).data.session;
-      if (!session) { showToast('⚠️ Başvuru için önce giriş yapmalısın!'); return; }
+      if (!session) { showToast('Başvuru için önce giriş yapmalısın!'); return; }
       const email = session.user.email;
       const { data: existing } = await supabase.from('mesajlar')
         .select('id').eq('gonderen_email', email).eq('konu', 'İlan Başvurusu').eq('proje', ilanAdi).limit(1);
@@ -1533,7 +1533,7 @@ async function initApp() {
         btn.style.background = 'rgba(16,185,129,0.2)';
         btn.style.color = '#10b981';
         btn.style.borderColor = 'rgba(16,185,129,0.3)';
-        showToast('ℹ️ Bu ilana zaten başvurdun.');
+        showToast('Bu ilana zaten başvurdun.');
         return;
       }
       const { error } = await supabase.from('mesajlar').insert({
@@ -1543,7 +1543,7 @@ async function initApp() {
         mesaj: `"${ilanAdi}" ilanına başvuru yapıldı.`,
         proje: ilanAdi
       });
-      if (error) { console.error(error.message); showToast('⚠️ Başvuru gönderilemedi!'); return; }
+      if (error) { console.error(error.message); showToast('Başvuru gönderilemedi!'); return; }
       const ilanId = parseInt(btn.closest('.ilan-card')?.dataset?.id) || null;
       if (ilanId) {
         try { await supabase.from('ilan_basvurulari').insert({ ilan_id: ilanId, kullanici_email: email }); xpEkle('ilan-basvuru', 15); } catch (e) {}
@@ -1553,7 +1553,7 @@ async function initApp() {
       btn.style.background = 'rgba(16,185,129,0.2)';
       btn.style.color = '#10b981';
       btn.style.borderColor = 'rgba(16,185,129,0.3)';
-      showToast(`✅ "${ilanAdi}" ilanına başvurunuz alındı!`);
+      showToast(`"${ilanAdi}" ilanına başvurunuz alındı!`);
     }
 
     /* ---- GMAIL CONTACT ---- */
@@ -1568,12 +1568,12 @@ async function initApp() {
       const proje  = document.getElementById('field-proje')      ? document.getElementById('field-proje').value.trim()      : '';
 
       if (!ad || !email || !mesaj) {
-        showToast('⚠️ Lütfen zorunlu alanları doldurun!');
+        showToast('Lütfen zorunlu alanları doldurun!');
         return;
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast('⚠️ Geçerli bir e-posta adresi girin!');
+        showToast('Geçerli bir e-posta adresi girin!');
         return;
       }
 
@@ -1594,7 +1594,7 @@ async function initApp() {
       );
 
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=quantro@gmail.com&su=${subject}&body=${body}`, '_blank');
-      showToast('📧 Gmail açılıyor...');
+      showToast('Gmail açılıyor...');
     }
 
     /* ---- CALENDAR ---- */
@@ -2220,12 +2220,12 @@ let calMonth  = new Date().getMonth();
       const adi    = document.getElementById('b-adi').value.trim();
       const email  = document.getElementById('b-email').value.trim();
       const mesaj  = document.getElementById('b-mesaj').value.trim();
-      if (!adi || !email || !mesaj) { showToast('❗ Lütfen tüm alanları doldurun.'); return; }
+      if (!adi || !email || !mesaj) { showToast('Lütfen tüm alanları doldurun.'); return; }
       const subject = encodeURIComponent(`Quantro — Takım Daveti: ${basvurTarget.name}`);
       const body    = encodeURIComponent(`Merhaba ${basvurTarget.name},\n\nQuantro platformu üzerinden seni takımımıza davet etmek istiyorum.\n\n${mesaj}\n\nGönderen: ${adi}\nE-posta: ${email}`);
       window.open(`https://mail.google.com/mail/?view=cm&to=${basvurTarget.email}&su=${subject}&body=${body}`, '_blank');
       closeBasvurModal();
-      showToast('✅ Gmail açıldı — mesajınızı gönderin!');
+      showToast('Gmail açıldı — mesajınızı gönderin!');
     }
 
 
@@ -2251,7 +2251,7 @@ let calMonth  = new Date().getMonth();
       const file = event.target.files[0];
       if (!file) return;
       if (file.size > 5 * 1024 * 1024) {
-        showToast('❗ Fotoğraf 5 MB\'dan küçük olmalı.'); return;
+        showToast('Fotoğraf 5 MB\'dan küçük olmalı.'); return;
       }
       window._pfAvatarFile = file;
       const reader = new FileReader();
@@ -2262,7 +2262,7 @@ let calMonth  = new Date().getMonth();
         img.src = currentAvatarDataUrl;
         img.classList.add('loaded');
         placeholder.style.opacity = '0';
-        showToast('✅ Fotoğraf yüklendi!');
+        showToast('Fotoğraf yüklendi!');
       };
       reader.readAsDataURL(file);
     }
@@ -2302,7 +2302,7 @@ let calMonth  = new Date().getMonth();
       const saat  = document.getElementById('pf-saat').value;
 
       if (!ad || !soyad || !bio || !skills || !ilet) {
-        showToast('❗ Lütfen tüm zorunlu alanları doldurun.'); return;
+        showToast('Lütfen tüm zorunlu alanları doldurun.'); return;
       }
 
       const fullName = `${ad} ${soyad}`;
@@ -2385,7 +2385,7 @@ let calMonth  = new Date().getMonth();
       if (emptyInit) emptyInit.style.display = 'none';
 
       closeProfilForm();
-      showToast(`✅ ${fullName} profili eklendi!`);
+      showToast(`${fullName} profili eklendi!`);
 
       // Scroll to new card
       setTimeout(() => {
@@ -2461,7 +2461,7 @@ let calMonth  = new Date().getMonth();
       card.style.transform = 'scale(0.95)';
       setTimeout(() => {
         card.remove();
-        showToast('🗑️ Profil silindi.');
+        showToast('Profil silindi.');
       }, 300);
     }
 
@@ -2558,9 +2558,9 @@ let calMonth  = new Date().getMonth();
           btn.style.boxShadow = '0 4px 15px rgba(16,185,129,0.2)';
           setTimeout(() => { closeProfilDetail(); }, 1500);
         }
-        showToast('✅ İletişim bilgisi kopyalandı!');
+        showToast('İletişim bilgisi kopyalandı!');
       }).catch(() => {
-        showToast('📋 ' + info);
+        showToast('' + info);
       });
     }
 
@@ -2571,7 +2571,7 @@ let calMonth  = new Date().getMonth();
       updateFormSteps();
       scrollToSection('iletisim');
       setTimeout(() => document.getElementById('field-ad').focus(), 400);
-      showToast('✅ Form otomatik dolduruldu!');
+      showToast('Form otomatik dolduruldu!');
     }
 
     function updateCharCount(ta) {
@@ -2598,7 +2598,7 @@ let calMonth  = new Date().getMonth();
     }
 
     function copyToClipboard(text, msg) {
-      navigator.clipboard.writeText(text).then(() => showToast('📋 ' + msg)).catch(() => showToast('📋 ' + text));
+      navigator.clipboard.writeText(text).then(() => showToast('' + msg)).catch(() => showToast('' + text));
     }
 
     function copyFormContact() {
@@ -2606,14 +2606,14 @@ let calMonth  = new Date().getMonth();
       const email = document.getElementById('field-email')?.value || '';
       const mesaj = document.getElementById('field-mesaj')?.value || '';
       const text  = `Ad: ${ad}\nE-posta: ${email}\nMesaj: ${mesaj}`;
-      navigator.clipboard.writeText(text).then(() => showToast('📋 Bilgiler panoya kopyalandı!')).catch(() => showToast('❗ Kopyalama başarısız.'));
+      navigator.clipboard.writeText(text).then(() => showToast('Bilgiler panoya kopyalandı!')).catch(() => showToast('Kopyalama başarısız.'));
     }
 
     async function fillWithAI() {
       const prompt = window.prompt('Ne arıyorsun? Kısaca anlat (Türkçe):');
       if (!prompt || !prompt.trim()) return;
 
-      showToast('✨ AI mesajı hazırlıyor...');
+      showToast('AI mesajı hazırlıyor...');
       try {
         const res = await fetch('/api/ai-assist', {
           method: 'POST',
@@ -2626,10 +2626,10 @@ let calMonth  = new Date().getMonth();
         if (text) {
           document.getElementById('field-mesaj').value = text;
           updateCharCount(document.getElementById('field-mesaj'));
-          showToast('✅ AI mesajı hazırladı!');
+          showToast('AI mesajı hazırladı!');
         }
       } catch {
-        showToast('⚠️ AI bağlantı hatası. Manuel yazabilirsin.');
+        showToast('AI bağlantı hatası. Manuel yazabilirsin.');
       }
     }
 
@@ -2675,7 +2675,7 @@ let calMonth  = new Date().getMonth();
     async function fillIlanWithAI() {
       const prompt = window.prompt('İlanı kısaca anlat (Türkçe) — AI senin için açıklama yazsın:');
       if (!prompt || !prompt.trim()) return;
-      showToast('✨ AI açıklama hazırlıyor...');
+      showToast('AI açıklama hazırlıyor...');
       try {
         const res = await fetch('/api/ai-assist', {
           method: 'POST',
@@ -2687,10 +2687,10 @@ let calMonth  = new Date().getMonth();
         const text = (data.text || '').trim();
         if (text) {
           document.getElementById('if-aciklama').value = text;
-          showToast('✅ AI açıklama oluşturdu!');
+          showToast('AI açıklama oluşturdu!');
         }
       } catch {
-        showToast('⚠️ AI bağlantı hatası. Manuel yazabilirsin.');
+        showToast('AI bağlantı hatası. Manuel yazabilirsin.');
       }
     }
 
@@ -2703,7 +2703,7 @@ let calMonth  = new Date().getMonth();
       const kisi     = document.getElementById('if-kisi').value.trim() || '1 Kişi';
 
       if (!baslik || !aciklama) {
-        showToast('❗ Lütfen başlık ve açıklamayı doldurun.'); return;
+        showToast('Lütfen başlık ve açıklamayı doldurun.'); return;
       }
 
       const badgeMap  = { yeni: 'badge-yeni', acik: 'badge-acik', yakin: 'badge-yakin' };
@@ -2771,7 +2771,7 @@ let calMonth  = new Date().getMonth();
       });
 
       closeIlanForm();
-      showToast(`✅ İlanınız yayınlandı! (${tipLabel})`);
+      showToast(`İlanınız yayınlandı! (${tipLabel})`);
 
       setTimeout(() => {
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2825,7 +2825,7 @@ let calMonth  = new Date().getMonth();
         document.getElementById('nav-user-name').textContent = firstName;
         document.getElementById('dd-name').textContent = user.name || 'Kullanıcı';
         document.getElementById('dd-email').textContent = user.email || '—';
-        showToast('👋 Hoş geldin, ' + firstName + '!');
+        showToast('Hoş geldin, ' + firstName + '!');
       }
 
       // [SUPABASE] Eski localStorage auto-login devre dışı — Supabase Auth kullanılıyor
@@ -2854,7 +2854,7 @@ let calMonth  = new Date().getMonth();
         overlay.classList.remove('hiding');
         document.getElementById('login-username').value = '';
         document.getElementById('login-password').value = '';
-        showToast('👋 Çıkış yapıldı.');
+        showToast('Çıkış yapıldı.');
       };
     })();
 

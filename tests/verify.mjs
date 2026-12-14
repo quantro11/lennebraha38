@@ -119,9 +119,8 @@ test('All 14 built HTML pages have unique SEO tags, external assets, and zero PH
     assert.ok(sizeKb < 75, `${file} is too large (${sizeKb.toFixed(1)} KB) — inline bloat detected`);
     assert.ok(!html.includes('<?php'), `${file} contains unresolved PHP tag`);
     assert.ok(!/href="[^"]+\.php"/.test(html), `${file} contains raw .php link`);
-    assert.ok(/href="assets\/css\/main\.css(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external main.css`);
-    assert.ok(/href="assets\/css\/design-system\.css(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external design-system.css`);
-    assert.ok(/src="assets\/js\/app\.js(\?v=[a-f0-9]+)?"/.test(html), `${file} missing external app.js`);
+    assert.ok(/href="assets\/css\/quantro\.min\.css\?v=[a-f0-9]+"/.test(html), `${file} missing content-hashed quantro.min.css bundle`);
+    assert.ok(/src="assets\/js\/app\.js\?v=[a-f0-9]+"/.test(html), `${file} missing content-hashed app.js`);
     assert.ok(html.includes('rel="canonical"'), `${file} missing canonical link`);
     assert.ok(html.includes('property="og:title"'), `${file} missing og:title`);
 
@@ -203,6 +202,27 @@ test('All inline button handlers across all 14 HTML pages resolve to defined fun
       }
     }
   }
+});
+
+test('PWA manifest, Service Worker, HSTS Preload, and strict CSP are configured', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'manifest.webmanifest')), 'manifest.webmanifest missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'sw.js')), 'sw.js missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/css/quantro.min.css')), 'quantro.min.css bundle missing');
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const globalHeaders = vercel.headers[0]?.headers || [];
+  const hsts = globalHeaders.find((h) => h.key === 'Strict-Transport-Security');
+  const csp = globalHeaders.find((h) => h.key === 'Content-Security-Policy');
+  assert.ok(hsts && hsts.value.includes('preload'), 'HSTS preload header missing');
+  assert.ok(csp && csp.value.includes("connect-src 'self'"), 'Strict CSP connect-src self missing');
+});
+
+test('Edge-cached /api/metrics, GET /api/data caching, and auth/write rate limits are active', () => {
+  const metricsApi = fs.readFileSync(path.join(ROOT, 'api/metrics.js'), 'utf8');
+  const dataApi = fs.readFileSync(path.join(ROOT, 'api/data.js'), 'utf8');
+  const authApi = fs.readFileSync(path.join(ROOT, 'api/auth.js'), 'utf8');
+  assert.ok(metricsApi.includes('s-maxage=30'), '/api/metrics must set Edge s-maxage');
+  assert.ok(dataApi.includes('s-maxage=30') && dataApi.includes('checkWriteRateLimit'), '/api/data must enable Edge GET caching & write rate limiting');
+  assert.ok(authApi.includes('checkAuthRateLimit'), '/api/auth must enforce brute-force rate limiting');
 });
 
 console.log(`\n${passed} tests passed.`);
