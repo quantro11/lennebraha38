@@ -100,18 +100,6 @@
       background-size: 64px 64px;
       mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 35%, transparent 100%);
     }
-
-    .bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.2;
-      will-change: transform;
-      animation: orbFloat 30s infinite alternate ease-in-out;
-    }
-
-    .bg-orb-1 { width: 700px; height: 700px; top: -200px; right: -200px; background: radial-gradient(circle, #1E3A5F, transparent 76%); }
-    .bg-orb-2 { width: 500px; height: 500px; bottom: -150px; left: -150px; background: radial-gradient(circle, #152238, transparent 76%); animation-delay: -10s; }
-    .bg-orb-3 { width: 400px; height: 400px; top: 50%; left: 40%; background: radial-gradient(circle, rgba(34,211,238,0.3), transparent 76%); animation-delay: -20s; opacity: 0.1; }
     @media (max-width: 600px) { .bg-orb { display: none; } }
 
     @keyframes orbFloat {
@@ -1359,14 +1347,6 @@
       mix-blend-mode: screen;
       will-change: transform;
     }
-    #v-cursor-ring {
-      position: fixed; width: 36px; height: 36px;
-      border: 1px solid rgba(6,182,212,.35);
-      border-radius: 50%; pointer-events: none; z-index: 9998;
-      left: 0; top: 0;
-      transition: width .15s, height .15s, border-color .15s;
-      will-change: transform;
-    }
 
     /* ===== PARTICLE CANVAS ===== */
     #v-bg-canvas {
@@ -1441,24 +1421,6 @@
       position: relative;
       display: flex; align-items: center; justify-content: center;
     }
-    #v-sphere-canvas {
-      display: block; width: 100%; max-width: 500px;
-      position: relative; z-index: 2;
-    }
-    .sphere-glow {
-      position: absolute; width: 60%; padding-top: 60%;
-      top: 50%; left: 50%; transform: translate(-50%,-50%);
-      background: radial-gradient(circle,rgba(59,130,246,.15),rgba(6,182,212,.08) 40%,transparent 70%);
-      border-radius: 50%; pointer-events: none; z-index: 1;
-      animation: v-glow-pulse 4s ease infinite;
-    }
-    .sphere-orbit {
-      position: absolute; border-radius: 50%;
-      border: 1px solid rgba(59,130,246,.1);
-      animation: v-orbit-spin 9s linear infinite;
-    }
-    .sphere-orbit:nth-child(1) { width:110%; padding-top:110%; top:50%; left:50%; transform:translate(-50%,-50%) rotateX(60deg); }
-    .sphere-orbit:nth-child(2) { width:130%; padding-top:130%; top:50%; left:50%; transform:translate(-50%,-50%) rotateX(60deg); animation-direction:reverse; animation-duration:13s; border-color:rgba(6,182,212,.07); }
     @keyframes v-glow-pulse { 0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} }
     @keyframes v-orbit-spin  { to{transform:translate(-50%,-50%) rotateX(60deg) rotate(360deg)} }
 
@@ -1483,10 +1445,6 @@
       pointer-events: none; z-index: 0;
       animation: v-cube-float 22s linear infinite;
     }
-    .f-cube.c1 { width:70px; height:70px; top:18%; left:5%;  --hs:35px; animation-duration:22s; }
-    .f-cube.c2 { width:45px; height:45px; top:65%; left:2%;  --hs:22px; animation-duration:17s; animation-delay:-5s; }
-    .f-cube.c3 { width:85px; height:85px; top:22%; right:4%; --hs:42px; animation-duration:26s; animation-delay:-11s; }
-    .f-cube.c4 { width:50px; height:50px; top:68%; right:7%; --hs:25px; animation-duration:19s; animation-delay:-4s; }
     .cf {
       position: absolute; width:100%; height:100%;
       border: 1px solid rgba(59,130,246,.18);
@@ -2320,7 +2278,6 @@
       opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease;
     }
-    #google-mock-overlay.open { opacity: 1; pointer-events: all; }
 
     /* Outer wrapper mimics the Google popup shadow box */
     .google-mock-card {
@@ -2334,7 +2291,6 @@
       overflow: hidden;
       font-family: 'Google Sans', 'Plus Jakarta Sans', sans-serif;
     }
-    #google-mock-overlay.open .google-mock-card { transform: none; }
 
     /* ---- TOP BAR ---- */
     .gac-topbar {
@@ -2342,125 +2298,15 @@
       padding: 0.9rem 1.2rem 0.9rem 1.4rem;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .gac-topbar-left { display: flex; align-items: center; gap: 0.6rem; }
-    .gac-topbar-left span { font-size: 0.88rem; font-weight: 500; color: #e8eaed; }
-    .gac-close-btn {
-      background: none; border: none; cursor: pointer;
-      color: #9aa0a6; font-size: 1.3rem; line-height: 1;
-      padding: 4px; border-radius: 50%;
-      transition: background 0.15s;
-      display: flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px;
-    }
-    .gac-close-btn:hover { background: rgba(255,255,255,0.08); color: #e8eaed; }
 
     /* ---- STEP 0: ACCOUNT CHOOSER ---- */
     #google-step-0 { padding: 1.2rem 0 0.8rem; }
-    .gac-heading { padding: 0 1.4rem 0.2rem; }
-    .gac-heading h2 { font-size: 1.35rem; font-weight: 400; color: #e8eaed; margin: 0 0 0.2rem; }
-    .gac-heading p { font-size: 0.8rem; color: #9aa0a6; margin: 0; }
-    .gac-heading p a { color: #8ab4f8; text-decoration: none; }
-    .gac-heading p a:hover { text-decoration: underline; }
-
-    .gac-accounts { margin-top: 0.8rem; }
-    .gac-account-row {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 0.75rem 1.4rem; cursor: pointer;
-      transition: background 0.15s;
-      position: relative;
-    }
-    .gac-account-row:hover { background: rgba(255,255,255,0.06); }
-    .gac-account-row:active { background: rgba(255,255,255,0.1); }
-    .gac-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; font-weight: 600; color: white;
-      flex-shrink: 0; overflow: hidden;
-      background: #5f6368;
-    }
-    .gac-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .gac-account-info { flex: 1; min-width: 0; }
-    .gac-account-name { font-size: 0.9rem; font-weight: 500; color: #e8eaed; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gac-account-email { font-size: 0.78rem; color: #9aa0a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gac-account-badge {
-      font-size: 0.7rem; color: #9aa0a6; white-space: nowrap; flex-shrink: 0;
-    }
-    .gac-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 0.4rem 0; }
-    .gac-other-row {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 0.75rem 1.4rem; cursor: pointer;
-      transition: background 0.15s; color: #9aa0a6;
-    }
-    .gac-other-row:hover { background: rgba(255,255,255,0.06); color: #e8eaed; }
-    .gac-other-row svg { flex-shrink: 0; }
-    .gac-other-row span { font-size: 0.88rem; }
-
-    .gac-footer {
-      padding: 0.8rem 1.4rem 1rem;
-      font-size: 0.72rem; color: #9aa0a6;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      line-height: 1.6; margin-top: 0.4rem;
-    }
-    .gac-footer a { color: #8ab4f8; text-decoration: none; }
-    .gac-footer a:hover { text-decoration: underline; }
 
     /* ---- STEP 1: EMAIL INPUT ---- */
     #google-step-1 { padding: 1.5rem 1.8rem 1.5rem; }
-    .gac-logo-center {
-      display: flex; align-items: center; gap: 0.55rem;
-      margin-bottom: 1.5rem;
-    }
-    .gac-logo-center span { font-size: 1.1rem; font-weight: 600; color: #e8eaed; }
 
     /* ---- STEP 2: PASSWORD ---- */
     #google-step-2 { padding: 1.5rem 1.8rem 1.5rem; }
-
-    .gac-title { font-size: 1.5rem; font-weight: 400; color: #e8eaed; margin-bottom: 0.35rem; letter-spacing: -0.2px; }
-    .gac-sub { font-size: 0.83rem; color: #9aa0a6; margin-bottom: 1.4rem; line-height: 1.55; }
-
-    .gac-account-chip {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 100px; padding: 0.3rem 0.7rem 0.3rem 0.45rem;
-      font-size: 0.78rem; color: #9aa0a6; margin-bottom: 1.2rem;
-      cursor: pointer; transition: background 0.15s;
-    }
-    .gac-account-chip:hover { background: rgba(255,255,255,0.09); }
-    .gac-account-chip .chip-avatar {
-      width: 22px; height: 22px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.65rem; font-weight: 600; color: white; flex-shrink: 0;
-    }
-
-    .gac-input-wrap { position: relative; margin-bottom: 0.6rem; }
-    .gac-input {
-      width: 100%; background: transparent;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 4px; padding: 1rem 1rem 0.4rem;
-      color: #e8eaed;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem; outline: none;
-      transition: border-color 0.18s;
-    }
-    .gac-input:focus { border-color: #8ab4f8; border-width: 2px; }
-    .gac-input-label {
-      position: absolute; left: 1rem; top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.88rem; color: #9aa0a6;
-      pointer-events: none; transition: all 0.15s ease;
-    }
-    .gac-input:focus ~ .gac-input-label,
-    .gac-input:not(:placeholder-shown) ~ .gac-input-label {
-      top: 0.45rem; transform: none; font-size: 0.68rem; color: #8ab4f8;
-    }
-    .gac-input:not(:focus):not(:placeholder-shown) ~ .gac-input-label { color: #9aa0a6; }
-    .gac-pw-toggle {
-      position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
-      background: none; border: none; cursor: pointer; color: #9aa0a6;
-      display: flex; align-items: center; padding: 4px;
-      transition: color 0.15s;
-    }
-    .gac-pw-toggle:hover { color: #e8eaed; }
     .pw-toggle, .gac-pw-toggle, .ai-modal-close, .gac-close-btn, .ef-kapat { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
 
     .ai-modal-close {
@@ -2478,32 +2324,6 @@
       border-color: rgba(239,68,68,0.35);
     }
     .danger-text { color: #f87171; }
-
-    .gac-error {
-      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
-      color: #f28b82; border-radius: 6px; padding: 0.5rem 0.8rem;
-      font-size: 0.78rem; margin-bottom: 0.8rem; display: none;
-    }
-    .gac-error.show { display: block; }
-
-    .gac-hint { font-size: 0.72rem; color: #9aa0a6; margin-bottom: 1.6rem; line-height: 1.5; }
-
-    .gac-actions {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 0.8rem;
-    }
-    .gac-link { color: #8ab4f8; font-size: 0.82rem; font-weight: 500; text-decoration: none; cursor: pointer; background: none; border: none; font-family: inherit; }
-    .gac-link:hover { text-decoration: underline; }
-    .gac-next-btn {
-      background: #8ab4f8; color: #202124;
-      border: none; border-radius: 4px;
-      padding: 0.65rem 1.5rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      transition: background 0.15s, box-shadow 0.15s;
-    }
-    .gac-next-btn:hover { background: #aecbfa; box-shadow: 0 2px 10px rgba(138,180,248,0.35); }
-    .gac-next-btn:active { background: #8ab4f8; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
