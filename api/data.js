@@ -1,8 +1,49 @@
 // Quantro — Zero-Trust Parameterized Data API (/api/data)
 // Strict table/column allowlists + server-derived identity + 100% parameterized $1..$N SQL.
+// Nationwide Scale: Public SELECTs support GET + Vercel Edge CDN (s-maxage=30, SWR=300).
 import { query } from './_lib/db.js';
 import { getAuthUser } from './_lib/auth.js';
 import { TABLE_POLICIES } from './_lib/policies.js';
+
+// Per-instance sliding-window rate limiter for write mutations (anti-spam guard)
+const writeBuckets = new Map();
+function checkWriteRateLimit(req) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
+  const now = Date.now();
+  const win = 60_000;
+  let list = writeBuckets.get(ip);
+  if (!list) { list = []; writeBuckets.set(ip, list); }
+  while (list.length && now - list[0] > win) list.shift();
+  if (list.length >= 60) return false;
+  list.push(now);
+  if (writeBuckets.size > 2000) {
+    const oldestKey = writeBuckets.keys().next().value;
+    writeBuckets.delete(oldestKey);
+  }
+  return true;
+}
+
+function parseQueryPayload(req) {
+  if (req.method === 'GET') {
+    const q = req.query || {};
+    let filters = [];
+    let order = null;
+    try { if (q.filters) filters = JSON.parse(String(q.filters)); } catch { filters = []; }
+    try { if (q.order) order = JSON.parse(String(q.order)); } catch { order = null; }
+    const limit = q.limit ? parseInt(String(q.limit), 10) : null;
+    return {
+      table: String(q.table || ''),
+      op: 'select',
+      filters,
+      order,
+      limit: Number.isFinite(limit) ? limit : null,
+      payload: null,
+      single: q.single === '1' || q.single === 'true',
+      head: q.head === '1' || q.head === 'true',
+    };
+  }
+  return req.body || {};
+}
 
 function assertCol(policy, col) {
   if (!policy.columns.includes(col)) {
@@ -35,26 +76,31 @@ function buildFilterClauses(policy, filters, params) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Sadece POST desteklenir.' });
+  if (req.method !== 'POST' && req.method !== 'GET') {
+    res.setHeader('Allow', 'GET, POST');
+    return res.status(405).json({ error: 'Sadece GET veya POST desteklenir.' });
   }
 
   try {
     const { table, op, filters = [], order = null, limit = null, payload = null, single = false, head = false } =
-      req.body || {};
+      parseQueryPayload(req);
 
     const policy = TABLE_POLICIES[table];
     if (!policy) {
       return res.status(400).json({ error: 'Geçersiz tablo adı.' });
     }
 
-    const user = getAuthUser(req);
+    const isPublicEdgeCacheable = req.method === 'GET' && op === 'select' && policy.publicRead && !policy.scopeRead;
+    const user = isPublicEdgeCacheable ? null : getAuthUser(req);
 
     // ==================== SELECT ====================
     if (op === 'select') {
       if (!policy.publicRead && !user) {
         return res.status(401).json({ error: 'Bu veriyi görüntülemek için giriş yapmalısınız.' });
+      }
+      if (isPublicEdgeCacheable) {
+        res.setHeader('Cache-Control', 'public, max-age=10, s-maxage=30, stale-while-revalidate=300');
+        res.setHeader('CDN-Cache-Control', 'public, s-maxage=30, stale-while-revalidate=300');
       }
       const params = [];
       const whereParts = [];
@@ -88,6 +134,10 @@ export default async function handler(req, res) {
       const result = await query(sql, params);
       const data = single ? result.rows[0] || null : result.rows;
       return res.status(200).json({ data, count: result.rowCount });
+    }
+
+    if (!checkWriteRateLimit(req)) {
+      return res.status(429).json({ error: 'Çok fazla istek gönderildi. Lütfen kısa bir süre sonra tekrar deneyin.' });
     }
 
     // ==================== INSERT ====================

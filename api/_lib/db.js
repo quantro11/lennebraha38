@@ -25,9 +25,10 @@ export function getPool() {
     pool = new Pool({
       connectionString,
       ssl: isLocal ? false : { rejectUnauthorized: false },
-      max: 10,
-      idleTimeoutMillis: 20_000,
-      connectionTimeoutMillis: 10_000,
+      max: 3,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 8_000,
+      statement_timeout: 8_000,
     });
   }
   return pool;
@@ -49,8 +50,8 @@ export async function ensureSchema() {
         await p.query(schemaSql);
         await p.query(seedSql);
       } else {
-        const ilanCount = await p.query('SELECT COUNT(*)::int AS c FROM public.ilanlar');
-        if ((ilanCount.rows[0]?.c || 0) === 0) {
+        const hasIlan = await p.query('SELECT 1 FROM public.ilanlar LIMIT 1');
+        if (hasIlan.rowCount === 0) {
           const seedSql = fs.readFileSync(path.join(dbDir, '002_seed.sql'), 'utf8');
           await p.query(seedSql);
         }

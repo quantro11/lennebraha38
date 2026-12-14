@@ -319,3 +319,10 @@ CREATE TABLE IF NOT EXISTS public.ilan_basvurulari (
   tarih TIMESTAMPTZ DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS ilan_basvurulari_ilan_idx ON public.ilan_basvurulari (ilan_id);
+
+-- High-scale sort & browse indexes for nationwide read traffic
+CREATE INDEX IF NOT EXISTS ilanlar_created_desc_idx ON public.ilanlar (olusturulma_tarihi DESC);
+CREATE INDEX IF NOT EXISTS profiller_created_desc_idx ON public.profiller (olusturulma_tarihi DESC);
+CREATE INDEX IF NOT EXISTS forum_konulari_tarih_desc_idx ON public.forum_konulari (tarih DESC);
+CREATE INDEX IF NOT EXISTS projeler_guncelleme_desc_idx ON public.projeler (guncelleme DESC);
+CREATE INDEX IF NOT EXISTS mentorlar_onayli_tarih_idx ON public.mentorlar (onayli, tarih DESC);

@@ -6,10 +6,34 @@
   const authListeners = new Set();
   let cachedSession = null;
 
+  // Strictly public read tables eligible for Vercel Edge CDN GET caching
+  const PUBLIC_EDGE_TABLES = new Set([
+    'kategoriler',
+    'ilanlar',
+    'profiller',
+    'forum_konulari',
+    'forum_cevaplari',
+    'mentorlar',
+    'projeler',
+    'etkinlikler',
+    'xp_toplam',
+    'rozetler',
+    'ekipler',
+  ]);
+  const readCache = new Map();
+  const inflightGets = new Map();
+  const READ_CACHE_TTL_MS = 15_000;
+
+  function invalidateReadCache() {
+    readCache.clear();
+  }
+
   async function apiFetch(url, options = {}) {
+    const isGet = (options.method || 'GET').toUpperCase() === 'GET';
+    const headers = isGet ? { ...(options.headers || {}) } : { 'Content-Type': 'application/json', ...(options.headers || {}) };
     const res = await fetch(url, {
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      headers,
       ...options,
     });
     let body = {};
@@ -117,6 +141,34 @@
     }
 
     then(resolve, reject) {
+      if (this._op === 'select' && PUBLIC_EDGE_TABLES.has(this._table)) {
+        const qs = new URLSearchParams();
+        qs.set('table', this._table);
+        if (this._filters.length) qs.set('filters', JSON.stringify(this._filters));
+        if (this._order) qs.set('order', JSON.stringify(this._order));
+        if (this._limit) qs.set('limit', String(this._limit));
+        if (this._single) qs.set('single', '1');
+        if (this._head) qs.set('head', '1');
+        const url = `/api/data?${qs.toString()}`;
+
+        const cached = readCache.get(url);
+        if (cached && Date.now() - cached.ts < READ_CACHE_TTL_MS) {
+          return Promise.resolve(cached.res).then(resolve, reject);
+        }
+        if (inflightGets.has(url)) {
+          return inflightGets.get(url).then(resolve, reject);
+        }
+        const p = apiFetch(url, { method: 'GET' })
+          .then((r) => {
+            if (!r.error) readCache.set(url, { ts: Date.now(), res: r });
+            return r;
+          })
+          .finally(() => inflightGets.delete(url));
+        inflightGets.set(url, p);
+        return p.then(resolve, reject);
+      }
+
+      if (this._op !== 'select') invalidateReadCache();
       return apiFetch('/api/data', {
         method: 'POST',
         body: JSON.stringify({
