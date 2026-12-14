@@ -1296,9 +1296,23 @@ async function initApp() {
       toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    /* ---- CARD TILT (disabled for crisp flat UI) ---- */
-    function tiltCard() {}
-    function resetTilt() {}
+    /* ---- CARD TILT ---- */
+    function tiltCard(e, card) {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const cx = r.width / 2;
+      const cy = r.height / 2;
+      const rx = ((y - cy) / cy) * 8;
+      const ry = ((x - cx) / cx) * -8;
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
+      card.style.setProperty('--mx', `${(x / r.width) * 100}%`);
+      card.style.setProperty('--my', `${(y / r.height) * 100}%`);
+    }
+
+    function resetTilt(card) {
+      card.style.transform = '';
+    }
 
     /* ---- İLAN FILTER ---- */
     let activeIlanFilters = new Set();
