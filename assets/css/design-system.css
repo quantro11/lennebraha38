@@ -626,5 +626,151 @@ footer a { color: var(--text-dim) !important; }
 footer a:hover { color: #ffffff !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer-pill, .beam-btn-wrap::before, .marquee-track { animation: none !important; }
+  .shimmer-pill, .beam-btn-wrap::before, .marquee-track, .marquee-track-rev { animation: none !important; }
 }
+
+/* ============================================================================
+   10/10 21ST.DEV POLISH: Specular Border Spotlight, Scroll Progress,
+   Keynote Top Beam, Dual-Direction Marquee & Smooth Card Entrance
+   ============================================================================ */
+
+/* Razor-thin 2px top scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), #10b981);
+  z-index: 2000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Active link indicator in top navbar */
+.nav-primary-links a.nav-active {
+  color: #ffffff !important;
+  position: relative;
+}
+.nav-primary-links a.nav-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: translateX(-50%);
+}
+
+/* Subtle studio keynote top beam behind hero headline */
+.hero-keynote-beam {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, 95vw);
+  height: 360px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 25%,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(16, 185, 129, 0.06) 40%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  z-index: 0;
+}
+
+/* Dual-direction reverse marquee row */
+.marquee-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.marquee-track-rev {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marqueeScrollRev 40s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track-rev {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScrollRev {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-chip-role {
+  background: rgba(16, 185, 129, 0.04);
+  border-color: rgba(16, 185, 129, 0.16);
+  color: #d4d4d8;
+}
+
+/* Mouse-Tracking 1px Specular Border Highlight on Spotlight Cards */
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 255, 255, 0.55),
+    rgba(16, 185, 129, 0.45) 38%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Live pulse badge inside metrics strip */
+.metric-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--signal);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.metric-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+/* Crisp subtle divider glow between hero and workspace */
+.section-divider-glow {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 35%,
+    rgba(16, 185, 129, 0.35) 50%,
+    rgba(255, 255, 255, 0.18) 65%,
+    transparent 100%
+  );
+}
+

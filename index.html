@@ -214,9 +214,11 @@
       </div>
     </div>
   </div>
+  <div id="scroll-progress" aria-hidden="true"></div>
   <!-- ===== 21ST.DEV SPOTLIGHT HERO ===== -->
   <header class="hero hero-21" id="hero-21">
     <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-keynote-beam" aria-hidden="true"></div>
     <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
 
     <div class="container">
@@ -247,54 +249,78 @@
         </div>
       </div>
 
-      <!-- 21ST.DEV INFINITE KINETIC MARQUEE -->
-      <div class="marquee-wrap" aria-label="Yarışma kategorileri">
-        <div class="marquee-track">
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Teknofest İHA</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Model Roket</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Gömülü Sistemler</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Web Güvenliği</a>
-          <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Elektrikli Araç</a>
-          <!-- Duplicate for seamless infinite loop -->
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Teknofest İHA</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Model Roket</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Gömülü Sistemler</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Web Güvenliği</a>
-          <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Elektrikli Araç</a>
+      <!-- 21ST.DEV DUAL-DIRECTION KINETIC MARQUEE -->
+      <div class="marquee-wrap" aria-label="Yarışma kategorileri ve roller">
+        <div class="marquee-stack">
+          <div class="marquee-track">
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Teknofest İHA</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Model Roket</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Gömülü Sistemler</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Web Güvenliği</a>
+            <a href="/yarismalar" class="marquee-chip"><span class="marquee-dot"></span>Elektrikli Araç</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Teknofest İHA</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2209-A</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>ACM-ICPC Algoritma</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Attack &amp; Defense CTF</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Model Roket</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Otonom Araç &amp; YZ</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Gömülü Sistemler</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>TÜBİTAK 2204-A</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Web Güvenliği</a>
+            <a href="/yarismalar" class="marquee-chip" aria-hidden="true"><span class="marquee-dot"></span>Elektrikli Araç</a>
+          </div>
+          <div class="marquee-track-rev">
+            <a href="/profiller" class="marquee-chip marquee-chip-role">Python &amp; Makine Öğrenmesi</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">ROS2 &amp; Otonomi</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">STM32 / PCB Tasarım</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">Full-Stack Web</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">CAD &amp; Aviyonik</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">Tersine Mühendislik</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">C++ / Algoritma</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role">UI / UX Tasarım</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">Python &amp; Makine Öğrenmesi</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">ROS2 &amp; Otonomi</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">STM32 / PCB Tasarım</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">Full-Stack Web</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">CAD &amp; Aviyonik</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">Tersine Mühendislik</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">C++ / Algoritma</a>
+            <a href="/profiller" class="marquee-chip marquee-chip-role" aria-hidden="true">UI / UX Tasarım</a>
+          </div>
         </div>
       </div>
 
       <!-- LIVE METRICS STRIP -->
       <div class="live-metrics-bar reveal" style="max-width:960px;margin-left:auto;margin-right:auto;">
         <div class="metric-cell">
+          <span class="metric-live-tag"><span class="metric-live-dot"></span>Canlı</span>
           <span class="metric-val" id="m-kategoriler">14</span>
           <span class="metric-lbl">Yarışma Kategorisi</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val" id="m-ilanlar">—</span>
+          <span class="metric-live-tag">İlanlar</span>
+          <span class="metric-val" id="m-ilanlar">0</span>
           <span class="metric-lbl">Aktif İlan</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val" id="m-profiller">—</span>
+          <span class="metric-live-tag">Topluluk</span>
+          <span class="metric-val" id="m-profiller">0</span>
           <span class="metric-lbl">Yarışmacı Profili</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val" id="m-forum">—</span>
+          <span class="metric-live-tag">Forum</span>
+          <span class="metric-val" id="m-forum">0</span>
           <span class="metric-lbl">Forum Tartışması</span>
         </div>
       </div>
     </div>
   </header>
+  <div class="section-divider-glow" aria-hidden="true"></div>
 
   <!-- ===== 21ST.DEV SPOTLIGHT BENTO SHOWCASE ===== -->
   <section id="topluluk" style="padding:5rem 0;">
@@ -918,6 +944,13 @@ const _esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/<
       card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
     });
   });
+  const bar = document.getElementById('scroll-progress');
+  if (bar) {
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+    }, { passive: true });
+  }
 })();
 
 const HERO_TRACKS = {
@@ -1013,11 +1046,24 @@ async function liveMetricsYukle() {
   const [kat, ilan, prof, forum] = await Promise.all([
     say('kategoriler'), say('ilanlar'), say('profiller'), say('forum_konulari')
   ]);
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-  set('m-kategoriler', kat || 14);
-  set('m-ilanlar', ilan);
-  set('m-profiller', prof);
-  set('m-forum', forum);
+  const animateNum = (id, target) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const end = Number(target) || 0;
+    const start = performance.now();
+    const dur = 600;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(end * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  animateNum('m-kategoriler', kat || 14);
+  animateNum('m-ilanlar', ilan);
+  animateNum('m-profiller', prof);
+  animateNum('m-forum', forum);
 }
 
 async function liderlikOnizlemeYukle() {
