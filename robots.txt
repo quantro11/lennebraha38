@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://quantro.vercel.app/sitemap.xml
+Sitemap: https://quantroabs.vercel.app/sitemap.xml
