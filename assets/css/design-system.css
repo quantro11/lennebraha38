@@ -306,13 +306,16 @@ header.hero.hero-21 > .container {
   -webkit-text-fill-color: transparent !important;
 }
 
-.hero-21-sub {
+header.hero.hero-21 .hero-21-sub {
   font-size: clamp(0.96rem, 1.45vw, 1.14rem) !important;
   line-height: 1.68 !important;
   color: var(--text-dim) !important;
-  max-width: 600px !important;
+  max-width: 620px !important;
   width: 100% !important;
-  margin: 0 auto 2.2rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 2.2rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   text-align: center !important;
   opacity: 1 !important;
   transform: none !important;
