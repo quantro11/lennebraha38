@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Teknofest, TÜBİTAK, ICPC ve Kaggle için takımını kur, mentörünü seç, görevlerini yönet ve projeni büyüt.">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#0A0908">
   <title>Quantro · Türkiye Yarışma ve Takım Kurma Platformu</title>
   <link rel="canonical" href="https://quantroabs.vercel.app/">
   <meta property="og:type" content="website">
@@ -79,7 +79,7 @@
     <div class="auth-panel-right">
       <div class="auth-card">
         <div class="auth-logo">
-          <img src="logo.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
+          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
         </div>
         <p class="auth-subtitle">Hesabınıza giriş yapın veya yeni hesap oluşturun</p>
 
@@ -151,7 +151,7 @@
     <div class="container">
       <div class="nav-content">
         <a href="/" class="logo" aria-label="Quantro Ana Sayfa" style="display:flex;align-items:center;gap:0;">
-          <img class="theme-logo" src="logo.png" alt="Quantro" style="height:32px;width:auto;">
+          <img class="theme-logo" src="logo-beyaz.png" alt="Quantro" style="height:32px;width:auto;">
         </a>
         <div class="nav-actions">
           <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
@@ -909,10 +909,11 @@ function renderBackgroundPaths() {
   host.appendChild(buildLayer(-1));
 }
 
-// 2. Render staggered spring letter-by-letter hero headline
+// 2. Render staggered spring letter-by-letter hero headline (self-contained, zero external deps)
 function renderSpringHeadline() {
   const h1 = document.getElementById('bp-title');
   if (!h1) return;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const lines = [
     { words: ['Yarışma', 'Ekibini', 'Kur,'], serif: false },
     { words: ['Projeni', 'Yönet.'], serif: true }
@@ -923,7 +924,7 @@ function renderSpringHeadline() {
       const wi = wordCounter++;
       const letters = Array.from(word).map((ch, li) => {
         const delay = (wi * 0.09 + li * 0.028).toFixed(3);
-        return `<span class="bp-letter" style="--d:${delay}s">${escapeHtml(ch)}</span>`;
+        return `<span class="bp-letter" style="--d:${delay}s">${esc(ch)}</span>`;
       }).join('');
       return `<span class="bp-word ${line.serif ? 'bp-word-serif' : ''}">${letters}</span>`;
     }).join('');
@@ -995,6 +996,7 @@ const MINI_TASKS = [
 ];
 
 function renderMiniKanban() {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   for (let c = 0; c < 3; c++) {
     const list = MINI_TASKS.filter((t) => t.col === c);
     const box = document.getElementById('mk-col-' + c);
@@ -1002,7 +1004,7 @@ function renderMiniKanban() {
     if (cnt) cnt.textContent = String(list.length);
     if (!box) continue;
     box.innerHTML = list.map((t) =>
-      '<button type="button" class="mk-task ' + (c === 2 ? 'mk-task-done' : '') + '" onclick="advanceMiniTask(' + t.id + ')">' + escapeHtml(t.title) + '</button>'
+      '<button type="button" class="mk-task ' + (c === 2 ? 'mk-task-done' : '') + '" onclick="advanceMiniTask(' + t.id + ')">' + esc(t.title) + '</button>'
     ).join('');
   }
 }
@@ -1042,10 +1044,14 @@ async function liderlikOnizlemeYukle() {
 async function onizlemeKullaniciId() {
   try { const s = (await supabase.auth.getSession()).data.session; window._qtUserId = s?.user?.id; } catch (e) {}
 }
+// Run visual renders IMMEDIATELY on script execution (never wait for async auth!)
+(function bootHeroVisuals() {
+  try { renderBackgroundPaths(); } catch (e) { console.warn('[bp]', e); }
+  try { renderSpringHeadline(); } catch (e) { console.warn('[headline]', e); }
+  try { renderMiniKanban(); } catch (e) { console.warn('[kanban]', e); }
+})();
+
 initPage = async function() {
-  renderBackgroundPaths();
-  renderSpringHeadline();
-  renderMiniKanban();
   onizlemeKullaniciId();
   liderlikOnizlemeYukle();
   liveMetricsYukle();

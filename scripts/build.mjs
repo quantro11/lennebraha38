@@ -124,7 +124,7 @@ function renderHead(meta) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escAttr(meta.description)}">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#0A0908">
   <title>${escAttr(meta.title)}</title>
   <link rel="canonical" href="${escAttr(canonical)}">
   <meta property="og:type" content="website">
