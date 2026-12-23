@@ -2,15 +2,34 @@
 version: "DESIGN.md 1.0"
 name: Quantro Corporate Light Design System
 basedOn:
+  - "VoltAgent/awesome-design-md — design-md/mckinsey/DESIGN.md"
   - "VoltAgent/awesome-design-md — design-md/anthropic/DESIGN.md"
-  - "VoltAgent/awesome-design-md — design-md/vercel/DESIGN.md"
   - "VoltAgent/awesome-design-md — design-md/ramp/DESIGN.md"
 description: >
-  An institutional, light-first corporate design system for Quantro — built on warm gallery ivory
-  (#FAF9F5) and crisp pure-white (#FFFFFF) elevated surfaces, razor-sharp warm stone hairlines (#E4E2D9),
-  authoritative charcoal ink (#141413), editorial sans + serif headline contrast (Plus Jakarta Sans +
-  Instrument Serif), a restrained deep forest green status accent (#0F6E52), and a grounded near-black
-  institutional footer band (#141413). Zero neon, zero dark spotlights, zero rotating beams, zero blue/purple AI slop.
+  A bespoke Swiss-editorial corporate design system for Quantro — warm alabaster paper (#F9F8F4),
+  crisp pure-white surfaces (#FFFFFF), flush 1px architectural hairlines (#DCD9CF), razor-sharp
+  2-4px corners (zero bubbly SaaS cards), optical editorial serif headlines (Newsreader), crisp
+  neo-grotesque UI (DM Sans), tabular IBM Plex Mono indices, and a restrained deep pine accent (#0D5C46).
+  Zero AI-slop pills, zero marquees, zero icon-in-box bento grids, zero glows.
+
+typography:
+  display:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(2.75rem, 5.2vw, 4.5rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.62
+  label-mono:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "11.5px"
+    fontWeight: 500
+    letterSpacing: "0.08em"
+    textTransform: uppercase
 
 colors:
   canvas: "#faf9f5"
