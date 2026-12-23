@@ -315,6 +315,257 @@ header.hero.hero-stage {
   mask-image: radial-gradient(ellipse 80% 72% at 50% 35%, #000 35%, transparent 100%);
 }
 
+/* Flowing Architectural Bezier Ribbons (Stripe Light / BackgroundPaths kinetic craft) */
+.hero-flow-svg {
+  position: absolute;
+  inset: -4% -6%;
+  width: 112%;
+  height: 108%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.flow-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 260 980;
+  animation: flowGlide var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.flow-path-base {
+  fill: none;
+  stroke: rgba(20, 20, 19, 0.055);
+  stroke-width: 1;
+}
+
+@keyframes flowGlide {
+  0% { stroke-dashoffset: 1240; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Interactive Auto-Cycling Team Switcher inside Hero Product Window */
+.pw-switcher {
+  display: flex;
+  gap: 0.35rem;
+  background: var(--bg-surface);
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.pw-sw-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.38rem 0.5rem;
+  border-radius: 6px;
+  transition: all 0.16s ease;
+}
+
+.pw-sw-btn:hover { color: #141413; }
+.pw-sw-btn.active {
+  background: #ffffff;
+  color: #141413;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.pw-progress-track {
+  height: 2px;
+  width: 100%;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+.pw-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0b5345, #9a6b2f);
+  animation: pwCycle 4.8s linear infinite;
+}
+
+@keyframes pwCycle {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Dual-Direction Light Editorial Kinetic Ribbon (Akanlı Şerit) */
+.kinetic-band {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 1.05rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.kinetic-band::before,
+.kinetic-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+.kinetic-band::before { left: 0; background: linear-gradient(90deg, #ffffff, transparent); }
+.kinetic-band::after { right: 0; background: linear-gradient(270deg, #ffffff, transparent); }
+
+.kinetic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.kinetic-track {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: max-content;
+  animation: kScrollL 34s linear infinite;
+}
+
+.kinetic-track-rev {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: max-content;
+  animation: kScrollR 42s linear infinite;
+}
+
+.kinetic-band:hover .kinetic-track,
+.kinetic-band:hover .kinetic-track-rev {
+  animation-play-state: paused;
+}
+
+@keyframes kScrollL {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes kScrollR {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.k-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: #141413;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.k-pill:hover {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+  color: var(--signal);
+  transform: translateY(-1px);
+}
+
+.k-pill-mono {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: #ffffff;
+}
+
+.k-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+/* Tactile Light-Mode Specular Sheen on Hover */
+.tactile-card,
+.product-window {
+  position: relative;
+  overflow: hidden;
+}
+
+.tactile-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(11, 83, 69, 0.065),
+    rgba(154, 107, 47, 0.03) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.22s ease;
+}
+
+.tactile-card:hover::before {
+  opacity: 1;
+}
+
+.tactile-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Flowing Kinetic Connector Rail across 3-Step Process Band */
+.process-flow-container {
+  position: relative;
+}
+
+.process-rail {
+  position: absolute;
+  top: 2.35rem;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.process-rail::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #0b5345, #9a6b2f, transparent);
+  animation: railFlow 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes railFlow {
+  0% { left: -30%; }
+  100% { left: 100%; }
+}
+
+.ed-process-col {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 820px) {
+  .process-rail { display: none; }
+}
+
 header.hero.hero-stage > .container {
   position: relative;
   z-index: 2;

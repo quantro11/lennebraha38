@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=a864ccaa">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=edb435e2">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -258,9 +258,29 @@
   <main id="main-content">
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ===== ELEVATED PRODUCT STAGE HERO (APPROVED BRIEF v2026) ===== -->
+  <!-- ===== ELEVATED PRODUCT STAGE HERO (KINETIC ARCHITECTURAL LUXURY) ===== -->
   <header class="hero hero-stage" id="hero-stage">
     <div class="hero-dot-paper" aria-hidden="true"></div>
+    <svg class="hero-flow-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0B5345" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#0B5345" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#9A6B2F" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="flowGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9A6B2F" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#9A6B2F" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#0B5345" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="flow-path-base" d="M-100 130 C 240 40, 520 260, 880 140 C 1060 80, 1200 120, 1320 90"/>
+      <path class="flow-path-base" d="M-100 280 C 260 190, 560 410, 910 270 C 1090 200, 1210 250, 1320 220"/>
+      <path class="flow-path-base" d="M-100 440 C 280 350, 580 540, 940 410 C 1100 350, 1220 390, 1320 360"/>
+      <path class="flow-path" d="M-100 130 C 240 40, 520 260, 880 140 C 1060 80, 1200 120, 1320 90" stroke="url(#flowGrad1)" stroke-width="1.6" style="--dur:15s;--delay:0s;"/>
+      <path class="flow-path" d="M-100 280 C 260 190, 560 410, 910 270 C 1090 200, 1210 250, 1320 220" stroke="url(#flowGrad2)" stroke-width="1.4" style="--dur:19s;--delay:-5s;"/>
+      <path class="flow-path" d="M-100 440 C 280 350, 580 540, 940 410 C 1100 350, 1220 390, 1320 360" stroke="url(#flowGrad1)" stroke-width="1.5" style="--dur:22s;--delay:-10s;"/>
+    </svg>
 
     <div class="container">
       <div class="stage-hero-grid">
@@ -297,19 +317,26 @@
             <span class="pw-status">2026 Aktif</span>
           </div>
           <div class="pw-body">
+            <div class="pw-switcher" role="tablist" aria-label="Öne çıkan ekipler">
+              <button type="button" class="pw-sw-btn active" onclick="setStageTeam(0, true)">Teknofest İHA</button>
+              <button type="button" class="pw-sw-btn" onclick="setStageTeam(1, true)">TÜBİTAK 2209</button>
+              <button type="button" class="pw-sw-btn" onclick="setStageTeam(2, true)">ACM-ICPC</button>
+            </div>
+
             <div class="pw-featured-team">
               <div class="pw-team-top">
-                <span class="pw-team-tag">Teknofest · Savaşan İHA</span>
-                <span class="pw-team-badge">2 Pozisyon Açık</span>
+                <span class="pw-team-tag" id="pw-tag">Teknofest · Savaşan İHA</span>
+                <span class="pw-team-badge" id="pw-badge">2 Pozisyon Açık</span>
               </div>
-              <div class="pw-team-title">Otonom Kilitlenme &amp; Aviyonik Ekibi</div>
-              <div class="pw-team-sub">Sabit kanatlı İHA görüntü işleme ve telemetri modülü için ROS2, OpenCV ve STM32 deneyimi olan takım arkadaşları.</div>
-              <div class="pw-role-row">
+              <div class="pw-team-title" id="pw-title">Otonom Kilitlenme &amp; Aviyonik Ekibi</div>
+              <div class="pw-team-sub" id="pw-sub">Sabit kanatlı İHA görüntü işleme ve telemetri modülü için ROS2, OpenCV ve STM32 deneyimi olan takım arkadaşları.</div>
+              <div class="pw-role-row" id="pw-roles">
                 <span class="pw-role-chip">ROS2</span>
                 <span class="pw-role-chip">YOLOv8</span>
                 <span class="pw-role-chip">STM32 / PCB</span>
                 <span class="pw-role-chip">Ankara</span>
               </div>
+              <div class="pw-progress-track"><div class="pw-progress-fill" id="pw-progress"></div></div>
             </div>
 
             <div class="pw-mini-grid">
@@ -327,6 +354,48 @@
       </div>
     </div>
   </header>
+
+  <!-- ===== DUAL-DIRECTION LIGHT EDITORIAL KINETIC RIBBON ===== -->
+  <div class="kinetic-band" aria-label="Aktif yarışma kulvarları ve mühendislik rolleri">
+    <div class="kinetic-stack">
+      <div class="kinetic-track">
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Teknofest İHA</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>TÜBİTAK 2209-A</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>ACM-ICPC Algoritma</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Attack &amp; Defense CTF</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Model Roket</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Otonom Araç &amp; YZ</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Gömülü Sistemler</a>
+        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Elektrikli Araç</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Teknofest İHA</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>TÜBİTAK 2209-A</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>ACM-ICPC Algoritma</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Attack &amp; Defense CTF</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Model Roket</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Otonom Araç &amp; YZ</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Gömülü Sistemler</a>
+        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Elektrikli Araç</a>
+      </div>
+      <div class="kinetic-track-rev">
+        <a href="/profiller" class="k-pill k-pill-mono">Python · PyTorch</a>
+        <a href="/profiller" class="k-pill k-pill-mono">ROS2 · Otonomi</a>
+        <a href="/profiller" class="k-pill k-pill-mono">STM32 · KiCad PCB</a>
+        <a href="/profiller" class="k-pill k-pill-mono">Full-Stack TypeScript</a>
+        <a href="/profiller" class="k-pill k-pill-mono">CAD · Aviyonik</a>
+        <a href="/profiller" class="k-pill k-pill-mono">Reverse Engineering</a>
+        <a href="/profiller" class="k-pill k-pill-mono">C++ · Graf Teorisi</a>
+        <a href="/profiller" class="k-pill k-pill-mono">Ürün Tasarımı</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Python · PyTorch</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">ROS2 · Otonomi</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">STM32 · KiCad PCB</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Full-Stack TypeScript</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">CAD · Aviyonik</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Reverse Engineering</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">C++ · Graf Teorisi</a>
+        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Ürün Tasarımı</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== ARCHITECTURAL NUMBER TICKER STRIP ===== -->
   <section class="ticker-strip-wrap" aria-label="Canlı platform verileri">
@@ -527,7 +596,9 @@
         <p>Dağınık sohbet grupları olmadan, doğrulanabilir mühendislik profilleriyle doğrudan eşleş.</p>
       </div>
 
-      <div class="ed-process-grid">
+      <div class="process-flow-container">
+        <div class="process-rail" aria-hidden="true"></div>
+        <div class="ed-process-grid">
         <div class="ed-process-col">
           <span class="ed-process-num">ADIM 01 · PROFİL</span>
           <h3>Rolünü ve yetkinliklerini tanımla</h3>
@@ -543,6 +614,7 @@
           <h3>Kanban ve mentorlukla finale çık</h3>
           <p>Görev panosunda sprintleri yönet, deneyimli mentorlardan teknik inceleme al ve yarışma sonunda doğrulanabilir sertifikanı kazan.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -937,12 +1009,67 @@ const _esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/<
 
 (function initScrollProgress() {
   const bar = document.getElementById('scroll-progress');
-  if (!bar) return;
-  window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
-  }, { passive: true });
+  if (bar) {
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+    }, { passive: true });
+  }
+  document.querySelectorAll('.tactile-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    });
+  });
 })();
+
+const STAGE_TEAMS = [
+  {
+    tag: 'Teknofest · Savaşan İHA',
+    badge: '2 Pozisyon Açık',
+    title: 'Otonom Kilitlenme & Aviyonik Ekibi',
+    sub: 'Sabit kanatlı İHA görüntü işleme ve telemetri modülü için ROS2, OpenCV ve STM32 deneyimi olan takım arkadaşları.',
+    roles: ['ROS2', 'YOLOv8', 'STM32 / PCB', 'Ankara']
+  },
+  {
+    tag: 'TÜBİTAK 2209-A · Medikal YZ',
+    badge: '1 Pozisyon Açık',
+    title: 'MR Kesitlerinde Erken Anomali Tespiti',
+    sub: 'Akademik danışman onaylı derin öğrenme araştırma projemiz için PyTorch ve medikal görüntüleme deneyimli lisans öğrencisi.',
+    roles: ['PyTorch', 'Python', 'DICOM', 'İstanbul']
+  },
+  {
+    tag: 'ACM-ICPC · Bölgesel 2026',
+    badge: '3. Üye Aranıyor',
+    title: 'C++ Algoritma & Dinamik Programlama',
+    sub: 'Haftada 2 kez Codeforces Div.1/Div.2 sanal yarışma çözen takımımıza graf teorisi ve ileri veri yapıları güçlü üye.',
+    roles: ['C++ / STL', 'Codeforces', 'Graf Teorisi', 'Online']
+  }
+];
+let _stageIdx = 0;
+let _stageTimer = null;
+
+function setStageTeam(idx, manual) {
+  _stageIdx = idx % STAGE_TEAMS.length;
+  const t = STAGE_TEAMS[_stageIdx];
+  const tagEl = document.getElementById('pw-tag');
+  if (!tagEl) return;
+  tagEl.textContent = t.tag;
+  document.getElementById('pw-badge').textContent = t.badge;
+  document.getElementById('pw-title').textContent = t.title;
+  document.getElementById('pw-sub').textContent = t.sub;
+  document.getElementById('pw-roles').innerHTML = t.roles.map((r) => '<span class="pw-role-chip">' + _esc(r) + '</span>').join('');
+  document.querySelectorAll('.pw-sw-btn').forEach((b, i) => b.classList.toggle('active', i === _stageIdx));
+  const fill = document.getElementById('pw-progress');
+  if (fill) { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; }
+  if (manual && _stageTimer) {
+    clearInterval(_stageTimer);
+    _stageTimer = setInterval(() => setStageTeam((_stageIdx + 1) % STAGE_TEAMS.length, false), 4800);
+  }
+}
+window.setStageTeam = setStageTeam;
+_stageTimer = setInterval(() => setStageTeam((_stageIdx + 1) % STAGE_TEAMS.length, false), 4800);
 
 const HERO_TRACKS = {
   teknofest: {
