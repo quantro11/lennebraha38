@@ -27,17 +27,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=f058a7ea">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=e413c47a">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
-  <!-- ===== AUTH OVERLAY (MODAL) ===== -->
-  <div id="auth-overlay" role="dialog" aria-modal="true" aria-label="Giriş Yap veya Kayıt Ol">
-    <button type="button" class="auth-close-btn" onclick="closeAuthModal()" aria-label="Giriş penceresini kapat">✕</button>
+  <!-- ===== AUTH OVERLAY (LUXURY SPLIT MODAL) ===== -->
+  <div id="auth-overlay" role="dialog" aria-modal="true" aria-label="Giriş Yap veya Kayıt Ol" onclick="if(event.target===this) closeAuthModal()">
+    <div class="auth-modal-shell">
+      <button type="button" class="auth-close-btn" onclick="closeAuthModal()" aria-label="Giriş penceresini kapat">✕</button>
 
-    <div class="auth-panel-left">
+      <div class="auth-panel-left">
       <div class="auth-left-top">
         <div class="auth-left-logo">
           <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
@@ -148,6 +149,7 @@
           <button class="auth-btn" onclick="doRegister()">Hesap Oluştur</button>
         </div>
       </div>
+    </div>
     </div>
   </div>
 
