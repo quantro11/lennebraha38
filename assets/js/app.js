@@ -540,11 +540,9 @@ if (new URLSearchParams(location.search).has('debug')) {
 }
 
 // ===== TEMA =====
-// Sadece dark mod — tema degistirme butonlari kaldirildi
+// Kurumsal aydınlık tema — her yüzey kendi logosunu (logo.png / logo-beyaz.png) kullanır
 localStorage.removeItem('quantro-theme');
-document.documentElement.setAttribute('data-theme', 'dark');
-const logos = document.querySelectorAll('.theme-logo');
-logos.forEach(img => { img.src = 'logo-beyaz.png'; });
+document.documentElement.setAttribute('data-theme', 'light');
 
 // ===== VIZYON MODULU — XP / Rozet / Eslesme / DM / Forum / Proje / Mentor / Oylama / Sertifika =====
 function qtId(ad) { return ad.toLowerCase().replace(/[^a-z0-9çğıöşü]+/g, '-').replace(/^-+|-+$/g, ''); }
