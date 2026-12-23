@@ -6,29 +6,33 @@ basedOn:
   - "VoltAgent/awesome-design-md — design-md/anthropic/DESIGN.md"
   - "VoltAgent/awesome-design-md — design-md/ramp/DESIGN.md"
 description: >
-  A bespoke Swiss-editorial corporate design system for Quantro — warm alabaster paper (#F9F8F4),
-  crisp pure-white surfaces (#FFFFFF), flush 1px architectural hairlines (#DCD9CF), razor-sharp
-  2-4px corners (zero bubbly SaaS cards), optical editorial serif headlines (Newsreader), crisp
-  neo-grotesque UI (DM Sans), tabular IBM Plex Mono indices, and a restrained deep pine accent (#0D5C46).
-  Zero AI-slop pills, zero marquees, zero icon-in-box bento grids, zero glows.
+  Quantro Tactile Architectural Luxury Design System — warm pearl canvas (#F6F5F0), pure paper
+  elevated cards (#FFFFFF) with 3-layer studio shadow physics + 1px inset specular edge, recessed
+  stone wells (#ECEAE2), deep obsidian ink (#141413), British racing green institutional accent
+  (#0B5345), warm bronze highlight (#9A6B2F) for #1 honors, and Geist + italic Instrument Serif +
+  Geist Mono typography. Zero AI slop, zero neon, zero flat emptiness.
 
 typography:
   display:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "clamp(2.75rem, 5.2vw, 4.5rem)"
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(2.55rem, 4.9vw, 4.15rem)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.036em"
+  display-editorial:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontStyle: italic
     fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: "-0.025em"
   body:
-    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.62
   label-mono:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "11.5px"
     fontWeight: 500
-    letterSpacing: "0.08em"
+    letterSpacing: "0.07em"
     textTransform: uppercase
 
 colors:
