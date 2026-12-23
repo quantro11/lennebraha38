@@ -101,10 +101,20 @@ a, button, [role='button'], select, input[type='submit'] {
   outline-offset: 2px !important;
 }
 
-h1, h2, h3, h4 {
+h1, h2 {
   font-family: 'Audiowide', 'Exo 2', -apple-system, sans-serif !important;
   font-weight: 400 !important;
   letter-spacing: -0.01em !important;
+  color: var(--text-main) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+h3, h4 {
+  font-family: 'Exo 2', -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.018em !important;
   color: var(--text-main) !important;
   background: none !important;
   -webkit-background-clip: initial !important;
@@ -1461,4 +1471,146 @@ main#main-content {
 /* Smooth Track Panel content transition */
 #hero-track-panel {
   transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* ============================================================================
+   SUBPAGE LIGHT-MODE CONTRAST POLISH (Kanban, Calendar, Forum, Competitions, DM)
+   ============================================================================ */
+
+/* Kanban Board (/gorevler) */
+.kanban-col {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+}
+.kanban-col-title {
+  color: #141413 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.col-count {
+  background: #ffffff !important;
+  color: var(--signal) !important;
+  border: 1px solid var(--border) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+}
+.kanban-card,
+.task-card,
+.gorev-kart {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  color: #141413 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.kanban-card:hover,
+.task-card:hover,
+.gorev-kart:hover {
+  border-color: var(--signal) !important;
+}
+
+/* Calendar Widget (/takvim) */
+.cal-3d-widget {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-md) !important;
+  color: #141413 !important;
+}
+.cal-nav-btn {
+  background: var(--bg-deep) !important;
+  border: 1px solid var(--border) !important;
+  color: #141413 !important;
+}
+.cal-nav-btn:hover {
+  border-color: #141413 !important;
+  background: #ffffff !important;
+}
+.cal-day {
+  background: var(--bg-deep) !important;
+  border: 1px solid transparent !important;
+  color: #141413 !important;
+}
+.cal-day:hover {
+  border-color: var(--border-hover) !important;
+  background: #ffffff !important;
+}
+.cal-day.today,
+.cal-day.selected {
+  background: #141413 !important;
+  color: #f6f5f0 !important;
+}
+.cal-event-panel {
+  background: var(--bg-deep) !important;
+  border-top: 1px solid var(--border) !important;
+  color: #141413 !important;
+}
+
+/* Forum Tabs & Replies (/forum) */
+.forum-tablar {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  padding: 0.28rem !important;
+  border-radius: var(--radius-md) !important;
+}
+.forum-tab {
+  color: var(--text-dim) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+}
+.forum-tab:hover { color: #141413 !important; }
+.forum-tab.active {
+  background: #ffffff !important;
+  color: #141413 !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-weight: 600 !important;
+}
+.forum-cevap {
+  background: var(--bg-deep) !important;
+  border: 1px solid var(--border) !important;
+  color: #141413 !important;
+}
+
+/* Competitions & Category Cards (/yarismalar) */
+.kat-card,
+.yarisma-card,
+.basvuru-kart {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  color: #141413 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.kat-item {
+  background: var(--bg-deep) !important;
+  border: 1px solid var(--border) !important;
+  color: #141413 !important;
+}
+.kat-item:hover {
+  border-color: var(--signal) !important;
+  background: #ffffff !important;
+}
+
+/* DM Bubbles & Settings Toggle Switches */
+.dm-msg.other {
+  background: var(--bg-surface) !important;
+  color: #141413 !important;
+  border: 1px solid var(--border) !important;
+}
+.dm-msg.me {
+  background: #141413 !important;
+  color: #f6f5f0 !important;
+}
+.settings-row {
+  border-bottom: 1px solid var(--border) !important;
+}
+.settings-row-label { color: #141413 !important; }
+.settings-row-sub, .settings-section-title { color: var(--text-muted) !important; }
+.settings-toggle {
+  background: #d8d4c8 !important;
+  border: 1px solid var(--border-hover) !important;
+}
+.settings-toggle.on {
+  background: var(--signal) !important;
+  border-color: var(--signal) !important;
 }
