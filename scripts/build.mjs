@@ -161,7 +161,7 @@ function renderHead(meta, hashes, opts = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escAttr(meta.description)}">
   ${opts.noindex ? '<meta name="robots" content="noindex, follow">' : ''}
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#FAF9F5">
   <title>${escAttr(meta.title)}</title>
   <link rel="canonical" href="${escAttr(canonical)}">
   <meta property="og:type" content="website">
