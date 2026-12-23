@@ -86,7 +86,7 @@ html,
 body {
   background: var(--bg-deep) !important;
   color: var(--text-main) !important;
-  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif !important;
   cursor: auto !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -102,7 +102,7 @@ a, button, [role='button'], select, input[type='submit'] {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', 'IBM Plex Sans', -apple-system, sans-serif !important;
+  font-family: 'Chakra Petch', 'Exo 2', -apple-system, sans-serif !important;
   letter-spacing: -0.032em !important;
   color: var(--text-main) !important;
   background: none !important;
@@ -204,7 +204,7 @@ nav#main-nav.scrolled {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   color: var(--text-dim);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Exo 2', sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -609,7 +609,7 @@ header.hero.hero-stage > .container {
 }
 
 .stage-title {
-  font-family: 'Space Grotesk', 'IBM Plex Sans', -apple-system, sans-serif !important;
+  font-family: 'Chakra Petch', 'Exo 2', -apple-system, sans-serif !important;
   font-size: clamp(2.55rem, 4.9vw, 4.25rem) !important;
   font-weight: 700 !important;
   line-height: 1.04 !important;
@@ -623,7 +623,7 @@ header.hero.hero-stage > .container {
 }
 
 .stage-title em {
-  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif !important;
+  font-family: 'Chakra Petch', 'Exo 2', sans-serif !important;
   font-style: normal !important;
   font-weight: 600 !important;
   letter-spacing: -0.038em !important;
@@ -659,7 +659,7 @@ header.hero.hero-stage .stage-lead {
   color: #f6f5f0 !important;
   border: 1px solid #141413;
   box-shadow: 0 2px 4px rgba(20, 20, 19, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Exo 2', sans-serif;
   font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
@@ -677,7 +677,7 @@ header.hero.hero-stage .stage-lead {
   color: #141413 !important;
   border: 1px solid var(--border-hover);
   box-shadow: var(--shadow-sm);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Exo 2', sans-serif;
   font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
@@ -903,7 +903,7 @@ header.hero.hero-stage .stage-lead {
 }
 
 .ed-section-head h2 em {
-  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  font-family: 'Chakra Petch', 'Exo 2', sans-serif;
   font-style: normal;
   font-weight: 600;
   color: var(--signal);
@@ -946,7 +946,7 @@ header.hero.hero-stage .stage-lead {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-dim);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Exo 2', sans-serif;
   font-size: 0.86rem;
   font-weight: 500;
   padding: 0.62rem 0.75rem;
@@ -1168,7 +1168,7 @@ header.hero.hero-stage .stage-lead {
 }
 .ed-closing-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
 .ed-closing-band h2 { color: #f6f5f0 !important; -webkit-text-fill-color: #f6f5f0 !important; font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important; font-weight: 600 !important; line-height: 1.12 !important; max-width: 600px; margin: 0.5rem 0 0.75rem !important; }
-.ed-closing-band h2 em { font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif; font-style: normal; font-weight: 600; color: #7fd4b8; }
+.ed-closing-band h2 em { font-family: 'Chakra Petch', 'Exo 2', sans-serif; font-style: normal; font-weight: 700; color: #7fd4b8; }
 .ed-closing-band p { color: #a9a79f !important; font-size: 0.95rem; line-height: 1.64; max-width: 500px; margin: 0; }
 .ed-closing-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .ed-closing-actions .corp-cta-primary { background: #f6f5f0; color: #141413 !important; border-color: #f6f5f0; }
@@ -1211,7 +1211,7 @@ header.hero.hero-stage .stage-lead {
   border: 1px solid var(--border-hover) !important;
   border-radius: var(--radius-md) !important;
   color: #141413 !important;
-  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-family: 'Exo 2', sans-serif !important;
 }
 .auth-input:focus, .form-control:focus, input:focus, textarea:focus, select:focus {
   border-color: var(--signal) !important;
@@ -1224,7 +1224,7 @@ header.hero.hero-stage .stage-lead {
 .auth-panel-left { background: #141413 !important; border-right: 1px solid #282826 !important; color: #f6f5f0 !important; }
 .auth-panel-left .auth-left-headline, .auth-panel-left .auth-feature-title { color: #f6f5f0 !important; }
 .auth-panel-left .auth-left-desc, .auth-panel-left .auth-feature-sub, .auth-panel-left .auth-left-bottom, .auth-panel-left .auth-left-bottom a { color: #a9a79f !important; }
-.auth-panel-left .auth-left-headline .hl-blue { font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif !important; font-style: normal !important; font-weight: 600 !important; color: #7fd4b8 !important; -webkit-text-fill-color: #7fd4b8 !important; }
+.auth-panel-left .auth-left-headline .hl-blue { font-family: 'Chakra Petch', 'Exo 2', sans-serif !important; font-style: normal !important; font-weight: 700 !important; color: #7fd4b8 !important; -webkit-text-fill-color: #7fd4b8 !important; }
 .auth-panel-left .auth-feature-icon { background: rgba(11, 83, 69, 0.3) !important; border: 1px solid rgba(127, 212, 184, 0.25) !important; color: #7fd4b8 !important; border-radius: var(--radius-md) !important; }
 .auth-panel-right { background: #f6f5f0 !important; }
 .auth-tabs { background: var(--bg-surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-md) !important; }
