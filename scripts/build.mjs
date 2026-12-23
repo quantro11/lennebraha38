@@ -132,14 +132,35 @@ function escAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function renderHead(meta, hashes) {
-  const canonical = `${SITE_URL.replace(/\/$/, '')}${meta.path === '/' ? '/' : meta.path}`;
+function renderHead(meta, hashes, opts = {}) {
+  const baseUrl = SITE_URL.replace(/\/$/, '');
+  const canonical = `${baseUrl}${meta.path === '/' ? '/' : meta.path}`;
+  const ogImage = `${baseUrl}/assets/og-cover.svg`;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Quantro',
+        url: baseUrl,
+        logo: `${baseUrl}/logo-beyaz.png`,
+      },
+      {
+        '@type': 'WebSite',
+        name: 'Quantro',
+        url: baseUrl,
+        inLanguage: 'tr-TR',
+        description: meta.description,
+      },
+    ],
+  });
   return `<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escAttr(meta.description)}">
+  ${opts.noindex ? '<meta name="robots" content="noindex, follow">' : ''}
   <meta name="theme-color" content="#050505">
   <title>${escAttr(meta.title)}</title>
   <link rel="canonical" href="${escAttr(canonical)}">
@@ -149,9 +170,14 @@ function renderHead(meta, hashes) {
   <meta property="og:title" content="${escAttr(meta.title)}">
   <meta property="og:description" content="${escAttr(meta.description)}">
   <meta property="og:url" content="${escAttr(canonical)}">
+  <meta property="og:image" content="${escAttr(ogImage)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escAttr(meta.title)}">
   <meta name="twitter:description" content="${escAttr(meta.description)}">
+  <meta name="twitter:image" content="${escAttr(ogImage)}">
+  <script type="application/ld+json">${jsonLd}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2310B981'%3EQ%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,7 +187,8 @@ function renderHead(meta, hashes) {
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=${hashes.apiClient}"></script>
 </head>
-<body>`;
+<body>
+  <a href="#main-content" class="skip-link">Ana içeriğe geç</a>`;
 }
 
 function build() {
@@ -209,7 +236,9 @@ function build() {
     const outHtml = [
       renderHead(meta, hashes),
       headerTpl.trimEnd(),
+      '  <main id="main-content">',
       mainHtml,
+      '  </main>',
       footerTpl.trimEnd(),
       pageScript,
       `  <script src="assets/js/config.js?v=${hashes.configJs}"></script>`,
@@ -222,6 +251,29 @@ function build() {
     const outPath = path.join(ROOT, `${page}.html`);
     fs.writeFileSync(outPath, outHtml, 'utf8');
     totalBytes += Buffer.byteLength(outHtml, 'utf8');
+  }
+
+  // Build custom 404.html (noindex, excluded from sitemap)
+  const src404 = path.join(ROOT, 'src/pages/404.html');
+  if (fs.existsSync(src404)) {
+    const meta404 = {
+      title: 'Sayfa Bulunamadı (404) · Quantro',
+      description: 'Aradığınız sayfa Quantro üzerinde bulunamadı.',
+      path: '/404',
+    };
+    const body404 = fs.readFileSync(src404, 'utf8').trimEnd();
+    const out404 = [
+      renderHead(meta404, hashes, { noindex: true }),
+      headerTpl.trimEnd(),
+      '  <main id="main-content">',
+      body404,
+      '  </main>',
+      footerTpl.trimEnd(),
+      `  <script src="assets/js/config.js?v=${hashes.configJs}"></script>`,
+      `  <script src="assets/js/app.js?v=${hashes.appJs}"></script>`,
+      '</body></html>\n',
+    ].join('\n');
+    fs.writeFileSync(path.join(ROOT, '404.html'), out404, 'utf8');
   }
 
   // Generate robots.txt

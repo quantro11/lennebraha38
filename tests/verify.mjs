@@ -105,7 +105,7 @@ test('Certificate verification uses public RPC and escapes output', () => {
 });
 
 test('All 14 built HTML pages have unique SEO tags, external assets, and zero PHP leaks', () => {
-  const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+  const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
   assert.equal(htmlFiles.length, 14, `Expected 14 HTML files, got ${htmlFiles.length}`);
 
   const titles = new Set();
@@ -123,6 +123,10 @@ test('All 14 built HTML pages have unique SEO tags, external assets, and zero PH
     assert.ok(/src="assets\/js\/app\.js\?v=[a-f0-9]+"/.test(html), `${file} missing content-hashed app.js`);
     assert.ok(html.includes('rel="canonical"'), `${file} missing canonical link`);
     assert.ok(html.includes('property="og:title"'), `${file} missing og:title`);
+    assert.ok(html.includes('property="og:image"'), `${file} missing og:image`);
+    assert.ok(html.includes('application/ld+json'), `${file} missing JSON-LD structured data`);
+    assert.ok(html.includes('<main id="main-content">'), `${file} missing <main> landmark`);
+    assert.ok(html.includes('class="skip-link"'), `${file} missing WCAG skip-link`);
 
     const titleMatch = html.match(/<title>([^<]+)<\/title>/);
     const descMatch = html.match(/<meta name="description" content="([^"]+)"/);
@@ -223,6 +227,13 @@ test('Edge-cached /api/metrics, GET /api/data caching, and auth/write rate limit
   assert.ok(metricsApi.includes('s-maxage=30'), '/api/metrics must set Edge s-maxage');
   assert.ok(dataApi.includes('s-maxage=30') && dataApi.includes('checkWriteRateLimit'), '/api/data must enable Edge GET caching & write rate limiting');
   assert.ok(authApi.includes('checkAuthRateLimit'), '/api/auth must enforce brute-force rate limiting');
+});
+
+test('Custom branded 404.html and og-cover.svg exist', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-cover.svg')), 'assets/og-cover.svg missing');
+  const html404 = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
+  assert.ok(html404.includes('noindex'), '404.html must be noindex');
+  assert.ok(html404.includes('<main id="main-content">'), '404.html must include <main> landmark');
 });
 
 console.log(`\n${passed} tests passed.`);
