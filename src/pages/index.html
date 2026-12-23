@@ -316,7 +316,7 @@
                 <div class="tc-mentor-av">HÖ</div>
                 <div>
                   <div style="font-size:0.82rem;font-weight:600;color:#141413;">Dr. Hakan Özdemir</div>
-                  <div style="font-family:Geist Mono,monospace;font-size:0.68rem;color:var(--signal);">Aviyonik · PCB · Müsait</div>
+                  <div style="font-family:IBM Plex Mono,monospace;font-size:0.68rem;color:var(--signal);">Aviyonik · PCB · Müsait</div>
                 </div>
               </div>
             </div>
@@ -562,7 +562,7 @@ async function liveMetricsYukle() {
         el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
       } else {
         el.innerHTML = top.map((k, i) =>
-          '<div class="tc-thread-row"><span><b style="font-family:Geist Mono,monospace;margin-right:0.4rem;color:' +
+          '<div class="tc-thread-row"><span><b style="font-family:IBM Plex Mono,monospace;margin-right:0.4rem;color:' +
           (i === 0 ? 'var(--bronze)' : 'var(--text-muted)') + ';">#' + (i + 1) + '</b>' +
           (k.kullanici_id === window._qtUserId ? 'Sen' : _esc(k.isim || String(k.kullanici_id).slice(0, 6))) +
           '</span><span class="tc-thread-meta">' + Number(k.xp) + ' XP</span></div>'
