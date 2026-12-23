@@ -256,7 +256,7 @@ nav#main-nav.scrolled {
 .hamburger:hover { border-color: var(--border-hover) !important; }
 
 .mobile-menu {
-  display: none;
+  display: flex !important;
   position: fixed;
   inset: 0;
   background: rgba(20, 20, 19, 0.36) !important;
@@ -266,8 +266,16 @@ nav#main-nav.scrolled {
   align-items: stretch !important;
   padding: 0 !important;
   gap: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease !important;
 }
-.mobile-menu.open { display: flex !important; opacity: 1 !important; pointer-events: all !important; }
+.mobile-menu.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: all !important;
+}
 .drawer-panel {
   width: min(330px, 90vw);
   height: 100%;
@@ -278,6 +286,12 @@ nav#main-nav.scrolled {
   flex-direction: column;
   padding: 1.4rem;
   overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.mobile-menu.open .drawer-panel {
+  transform: translateX(0);
 }
 .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.9rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
 .drawer-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
@@ -1233,20 +1247,43 @@ header.hero.hero-stage .stage-lead {
 .auth-tab.active { background: #141413 !important; color: #f6f5f0 !important; }
 .auth-close-btn { background: #ffffff !important; color: #141413 !important; border: 1px solid var(--border) !important; }
 
-/* Command Palette Modal (⌘K — Glass Paper) */
+/* Command Palette Modal (⌘K — Smooth Open & Close) */
 .cmd-overlay {
   position: fixed;
   inset: 0;
   z-index: 2600;
   background: rgba(20, 20, 19, 0.42);
   backdrop-filter: blur(6px);
-  display: none;
+  display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: min(14vh, 110px) 1rem 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
 }
-.cmd-overlay.open { display: flex !important; }
-.cmd-dialog { width: 100%; max-width: 560px; background: rgba(255, 255, 255, 0.97); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+.cmd-overlay.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: all !important;
+}
+.cmd-dialog {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(-12px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+.cmd-overlay.open .cmd-dialog {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
 .cmd-input-wrap { display: flex; align-items: center; gap: 0.65rem; padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border); }
 .cmd-input { flex: 1; background: transparent !important; border: none !important; box-shadow: none !important; color: #141413 !important; font-size: 0.95rem !important; padding: 0 !important; }
 .cmd-input:focus { outline: none !important; box-shadow: none !important; }
@@ -1317,4 +1354,111 @@ html.reduce-motion *::after {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
+}
+
+/* ============================================================================
+   FLUID PAGE TRANSITIONS & PANEL / MODAL / DROPDOWN CHOREOGRAPHY
+   ============================================================================ */
+
+/* Native Cross-Document MPA View Transitions (Chrome, Edge, Safari 18+) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vtFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth page content entrance on every browser */
+main#main-content {
+  animation: pageContentIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageContentIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth Navbar User Dropdown Open & Close */
+.nav-user-dropdown {
+  display: block !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(-8px) scale(0.97) !important;
+  transform-origin: top right;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease !important;
+}
+.nav-user-dropdown.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: all !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Smooth Open & Close for Settings, Başvuru, Profil, İlan, Detail & DM Modals */
+#settings-overlay,
+.basvur-overlay,
+.profil-form-overlay,
+#ilan-form-overlay,
+.detail-overlay,
+#dm-overlay {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease !important;
+}
+
+#settings-overlay .settings-card,
+.basvur-overlay .basvur-modal,
+.profil-form-overlay .profil-form-modal,
+#ilan-form-overlay .ilan-form-modal,
+.detail-overlay .detail-modal,
+#dm-overlay .dm-modal {
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+
+#settings-overlay.open .settings-card,
+.basvur-overlay.open .basvur-modal,
+.profil-form-overlay.open .profil-form-modal,
+#ilan-form-overlay.open .ilan-form-modal,
+.detail-overlay.open .detail-modal,
+#dm-overlay.open .dm-modal {
+  transform: translateY(0) scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* Smooth Auth Modal Entrance & Exit */
+#auth-overlay {
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#auth-overlay.hiding {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#auth-overlay .auth-card {
+  animation: modalSpringIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalSpringIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Smooth Track Panel content transition */
+#hero-track-panel {
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
