@@ -1,6 +1,8 @@
 // Quantro — Zero-Trust Authentication Endpoint (/api/auth)
 // Parameterized SQL + scrypt password hashing + HttpOnly SameSite=Lax JWT cookie.
+import crypto from 'node:crypto';
 import { query } from './_lib/db.js';
+import { checkDistributedRateLimit } from './_lib/rate-limit.js';
 import {
   hashPassword,
   verifyPassword,
@@ -13,21 +15,24 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Per-IP brute-force protection for login/register (15 attempts per 5 minutes)
-const authBuckets = new Map();
-function checkAuthRateLimit(req) {
-  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
-  const now = Date.now();
-  const win = 5 * 60_000;
-  let list = authBuckets.get(ip);
-  if (!list) { list = []; authBuckets.set(ip, list); }
-  while (list.length && now - list[0] > win) list.shift();
-  if (list.length >= 15) return false;
-  list.push(now);
-  if (authBuckets.size > 2000) {
-    authBuckets.delete(authBuckets.keys().next().value);
-  }
-  return true;
+async function checkAuthRateLimit(req) {
+  return checkDistributedRateLimit(req, 'auth', 15, 300);
+}
+
+let resetTableEnsured = false;
+async function ensurePasswordResetsTable() {
+  if (resetTableEnsured) return;
+  await query(`
+    CREATE TABLE IF NOT EXISTS public.password_resets (
+      id SERIAL PRIMARY KEY,
+      user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+      token_hash VARCHAR(128) NOT NULL UNIQUE,
+      expires_at TIMESTAMPTZ NOT NULL,
+      used BOOLEAN DEFAULT false,
+      created_at TIMESTAMPTZ DEFAULT now()
+    )
+  `);
+  resetTableEnsured = true;
 }
 
 export default async function handler(req, res) {
@@ -52,7 +57,15 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if ((action === 'register' || action === 'login' || action === 'change-password' || action === 'delete-account') && !checkAuthRateLimit(req)) {
+    if (
+      (action === 'register' ||
+        action === 'login' ||
+        action === 'change-password' ||
+        action === 'delete-account' ||
+        action === 'request-reset' ||
+        action === 'confirm-reset') &&
+      !(await checkAuthRateLimit(req))
+    ) {
       return res.status(429).json({ error: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.' });
     }
 
@@ -166,6 +179,73 @@ export default async function handler(req, res) {
       }
       await query('DELETE FROM public.users WHERE id = $1', [authUser.id]);
       clearSessionCookie(res);
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === 'request-reset') {
+      const email = String(req.body?.email || '').trim().toLowerCase();
+      if (!EMAIL_RE.test(email)) {
+        return res.status(400).json({ error: 'Geçerli bir e-posta adresi girin.' });
+      }
+      await ensurePasswordResetsTable();
+      const found = await query('SELECT id, email, full_name FROM public.users WHERE lower(email) = lower($1) LIMIT 1', [email]);
+      const user = found.rows[0];
+      if (user) {
+        const rawToken = crypto.randomBytes(24).toString('hex');
+        const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+        await query(
+          `INSERT INTO public.password_resets (user_id, token_hash, expires_at)
+           VALUES ($1, $2, now() + interval '15 minutes')`,
+          [user.id, tokenHash]
+        );
+        if (process.env.RESEND_API_KEY) {
+          const siteUrl = (process.env.SITE_URL || 'https://quantroabs.vercel.app').replace(/\/$/, '');
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: process.env.EMAIL_FROM || 'Quantro <onboarding@resend.dev>',
+              to: [user.email],
+              subject: 'Quantro Şifre Sıfırlama Kodu',
+              text: `Merhaba ${user.full_name || ''},\n\nŞifre sıfırlama kodunuz (15 dakika geçerli): ${rawToken}\n\nVeya bağlantı: ${siteUrl}/?reset=${rawToken}`,
+            }),
+          }).catch(() => {});
+        }
+      }
+      // Anti-enumeration: always return generic 200 success
+      return res.status(200).json({
+        ok: true,
+        message: 'E-posta kayıtlıysa şifre sıfırlama talimatları gönderildi.',
+      });
+    }
+
+    if (action === 'confirm-reset') {
+      const rawToken = String(req.body?.token || '').trim();
+      const newPassword = String(req.body?.newPassword || '');
+      if (!rawToken || rawToken.length < 16) {
+        return res.status(400).json({ error: 'Geçersiz sıfırlama kodu.' });
+      }
+      if (newPassword.length < 6 || newPassword.length > 128) {
+        return res.status(400).json({ error: 'Yeni şifre 6 ile 128 karakter arasında olmalıdır.' });
+      }
+      await ensurePasswordResetsTable();
+      const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+      const found = await query(
+        `SELECT id, user_id FROM public.password_resets
+         WHERE token_hash = $1 AND used = false AND expires_at > now()
+         LIMIT 1`,
+        [tokenHash]
+      );
+      const rec = found.rows[0];
+      if (!rec) {
+        return res.status(400).json({ error: 'Sıfırlama kodu geçersiz veya süresi dolmuş.' });
+      }
+      const nextHash = hashPassword(newPassword);
+      await query('UPDATE public.users SET password_hash = $1 WHERE id = $2', [nextHash, rec.user_id]);
+      await query('UPDATE public.password_resets SET used = true WHERE id = $1', [rec.id]);
       return res.status(200).json({ ok: true });
     }
 

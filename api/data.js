@@ -4,23 +4,10 @@
 import { query } from './_lib/db.js';
 import { getAuthUser } from './_lib/auth.js';
 import { TABLE_POLICIES } from './_lib/policies.js';
+import { checkDistributedRateLimit } from './_lib/rate-limit.js';
 
-// Per-instance sliding-window rate limiter for write mutations (anti-spam guard)
-const writeBuckets = new Map();
-function checkWriteRateLimit(req) {
-  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
-  const now = Date.now();
-  const win = 60_000;
-  let list = writeBuckets.get(ip);
-  if (!list) { list = []; writeBuckets.set(ip, list); }
-  while (list.length && now - list[0] > win) list.shift();
-  if (list.length >= 60) return false;
-  list.push(now);
-  if (writeBuckets.size > 2000) {
-    const oldestKey = writeBuckets.keys().next().value;
-    writeBuckets.delete(oldestKey);
-  }
-  return true;
+async function checkWriteRateLimit(req) {
+  return checkDistributedRateLimit(req, 'data-write', 60, 60);
 }
 
 function parseQueryPayload(req) {
@@ -136,7 +123,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ data, count: result.rowCount });
     }
 
-    if (!checkWriteRateLimit(req)) {
+    if (!(await checkWriteRateLimit(req))) {
       return res.status(429).json({ error: 'Çok fazla istek gönderildi. Lütfen kısa bir süre sonra tekrar deneyin.' });
     }
 

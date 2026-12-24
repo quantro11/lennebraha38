@@ -2855,7 +2855,58 @@ let calMonth  = new Date().getMonth();
         document.getElementById('tab-register').classList.toggle('active', tab === 'register');
         document.getElementById('auth-login-form').style.display = tab === 'login' ? 'flex' : 'none';
         document.getElementById('auth-register-form').style.display = tab === 'register' ? 'flex' : 'none';
+        const rf = document.getElementById('auth-reset-form');
+        if (rf) rf.style.display = 'none';
         document.getElementById('auth-error').classList.remove('show');
+      };
+
+      window.openResetForm = function() {
+        document.getElementById('auth-login-form').style.display = 'none';
+        document.getElementById('auth-register-form').style.display = 'none';
+        const rf = document.getElementById('auth-reset-form');
+        if (rf) rf.style.display = 'flex';
+        document.getElementById('auth-error').classList.remove('show');
+      };
+
+      window.doRequestReset = async function() {
+        const email = (document.getElementById('reset-email')?.value || '').trim();
+        if (!email) { showAuthError('Lütfen kayıtlı e-posta adresinizi girin.'); return; }
+        try {
+          const res = await fetch('/api/auth?action=request-reset', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'request-reset', email }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) { showAuthError(body.error || 'İşlem başarısız.'); return; }
+          showToast(body.message || 'Şifre sıfırlama talebi alındı.');
+        } catch {
+          showAuthError('Bağlantı hatası. Lütfen tekrar deneyin.');
+        }
+      };
+
+      window.doConfirmReset = async function() {
+        const token = (document.getElementById('reset-token')?.value || '').trim();
+        const newPassword = (document.getElementById('reset-new-pw')?.value || '').trim();
+        if (!token || newPassword.length < 6) {
+          showAuthError('Geçerli bir sıfırlama kodu ve en az 6 karakterli yeni şifre girin.');
+          return;
+        }
+        try {
+          const res = await fetch('/api/auth?action=confirm-reset', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'confirm-reset', token, newPassword }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) { showAuthError(body.error || 'Sıfırlama başarısız.'); return; }
+          showToast('Şifreniz güncellendi. Yeni şifrenizle giriş yapabilirsiniz.');
+          window.switchAuthTab('login');
+        } catch {
+          showAuthError('Bağlantı hatası. Lütfen tekrar deneyin.');
+        }
       };
 
       // Legacy localStorage doLogin/doRegister removed — handled by Supabase Auth in overrideAuthFunctions()

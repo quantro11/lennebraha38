@@ -326,3 +326,22 @@ CREATE INDEX IF NOT EXISTS profiller_created_desc_idx ON public.profiller (olust
 CREATE INDEX IF NOT EXISTS forum_konulari_tarih_desc_idx ON public.forum_konulari (tarih DESC);
 CREATE INDEX IF NOT EXISTS projeler_guncelleme_desc_idx ON public.projeler (guncelleme DESC);
 CREATE INDEX IF NOT EXISTS mentorlar_onayli_tarih_idx ON public.mentorlar (onayli, tarih DESC);
+
+-- 21. DISTRIBUTED SERVERLESS RATE LIMITS (Shared across all Vercel instances)
+CREATE TABLE IF NOT EXISTS public.rate_limits (
+  bucket_key VARCHAR(160) PRIMARY KEY,
+  hits INTEGER NOT NULL DEFAULT 1,
+  reset_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_limits_reset_idx ON public.rate_limits (reset_at);
+
+-- 22. PASSWORD RESET TOKENS (SHA-256 hashed, 15-minute expiry, single-use)
+CREATE TABLE IF NOT EXISTS public.password_resets (
+  id SERIAL PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  token_hash VARCHAR(128) NOT NULL UNIQUE,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS password_resets_user_idx ON public.password_resets (user_id);

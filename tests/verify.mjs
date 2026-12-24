@@ -240,4 +240,22 @@ test('Custom branded 404.html, KVKK gizlilik.html, change-password API and og-co
   assert.ok(authApi.includes("action === 'delete-account'"), 'api/auth.js missing delete-account endpoint');
 });
 
+test('Distributed PostgreSQL rate limiter is wired across api/auth.js and api/data.js', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'api/_lib/rate-limit.js')), 'api/_lib/rate-limit.js missing');
+  const rl = fs.readFileSync(path.join(ROOT, 'api/_lib/rate-limit.js'), 'utf8');
+  const authApi = fs.readFileSync(path.join(ROOT, 'api/auth.js'), 'utf8');
+  const dataApi = fs.readFileSync(path.join(ROOT, 'api/data.js'), 'utf8');
+  assert.ok(rl.includes('public.rate_limits'), 'rate-limit.js must use PostgreSQL rate_limits table');
+  assert.ok(authApi.includes('checkDistributedRateLimit'), 'api/auth.js must use distributed rate limiter');
+  assert.ok(dataApi.includes('checkDistributedRateLimit'), 'api/data.js must use distributed rate limiter');
+});
+
+test('Password reset (request-reset + confirm-reset) API and UI are wired cleanly', () => {
+  const authApi = fs.readFileSync(path.join(ROOT, 'api/auth.js'), 'utf8');
+  const headerHtml = fs.readFileSync(path.join(ROOT, 'src/partials/header.html'), 'utf8');
+  assert.ok(authApi.includes("action === 'request-reset'"), 'api/auth.js missing request-reset');
+  assert.ok(authApi.includes("action === 'confirm-reset'"), 'api/auth.js missing confirm-reset');
+  assert.ok(headerHtml.includes('auth-reset-form') && headerHtml.includes('doRequestReset()'), 'header.html missing password reset UI');
+});
+
 console.log(`\n${passed} tests passed.`);
