@@ -136,6 +136,13 @@ initPage = async function() {
   if (typeof loadProfiller === "function") await loadProfiller();
   if (typeof overrideProfilFunctions === "function") overrideProfilFunctions();
   try {
+    const pid = new URLSearchParams(location.search).get('p');
+    if (pid) {
+      const targetCard = document.querySelector(`.profil-card[data-id="${CSS.escape(pid)}"]`);
+      if (targetCard && typeof openProfilDetail === 'function') openProfilDetail(targetCard);
+    }
+  } catch (e) {}
+  try {
     const s = (await supabase.auth.getSession()).data.session;
     if (s) {
       const { data } = await supabase.from('profiller').select('id').eq('user_id', s.user.id).limit(1);

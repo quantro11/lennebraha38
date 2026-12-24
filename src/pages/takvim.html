@@ -8,8 +8,43 @@
       <div class="reveal" style="display:flex;justify-content:flex-end;margin-bottom:1.2rem;">
         <button class="btn btn-primary" onclick="takvimExportICS()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Takvimi İndir (.ics)
+          Tüm Takvimi İndir (.ics)
         </button>
+      </div>
+
+      <div class="countdown-grid" aria-label="Yaklaşan yarışma son tarihleri">
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">Teknofest · Ön Başvuru</div>
+            <div class="cd-title">Teknofest Takım Başvuruları</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-02-20T23:59:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('Teknofest Takım Son Başvuru', '20270220', 'Teknofest yarışma takım ön başvuru son günü — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">TÜBİTAK 2209-A</div>
+            <div class="cd-title">Üniversite Araştırma Çağrısı</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-04-15T17:30:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('TÜBİTAK 2209-A Son Başvuru', '20270415', 'TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">ACM-ICPC · Türkiye</div>
+            <div class="cd-title">Bölgesel Algoritma Ön Eleme</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-03-18T18:00:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('ACM-ICPC Bölgesel Ön Eleme', '20270318', 'ACM-ICPC 3 kişilik algoritma takım kaydı — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">Ulusal Siber CTF</div>
+            <div class="cd-title">Attack &amp; Defense Finali</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-05-10T10:00:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('Ulusal Siber CTF Finali', '20270510', 'Attack & Defense CTF takım yarışması — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
       </div>
       <div class="calendar-wrap reveal">
 

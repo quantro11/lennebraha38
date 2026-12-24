@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=e413c47a">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=5203cebf">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -265,6 +265,43 @@
         <h2>Popüler Yarışmalar</h2>
         <p>Alanınıza uygun yarışmayı bulun ve takımınızı şimdi oluşturun</p>
       </div>
+
+      <!-- Canlı Son Başvuru Geri Sayımı & .ics Takvim İndirme -->
+      <div class="countdown-grid" aria-label="Yaklaşan yarışma son tarihleri">
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">Teknofest 2027 · Ön Başvuru</div>
+            <div class="cd-title">Teknofest Takım Başvuruları</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-02-20T23:59:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('Teknofest Takım Son Başvuru', '20270220', 'Teknofest yarışma takım ön başvuru son günü — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">TÜBİTAK 2209-A</div>
+            <div class="cd-title">Üniversite Araştırma Çağrısı</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-04-15T17:30:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('TÜBİTAK 2209-A Son Başvuru', '20270415', 'TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">ACM-ICPC · Türkiye</div>
+            <div class="cd-title">Bölgesel Algoritma Ön Eleme</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-03-18T18:00:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('ACM-ICPC Bölgesel Ön Eleme', '20270318', 'ACM-ICPC 3 kişilik algoritma takım kaydı — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+        <div class="countdown-card">
+          <div>
+            <div class="cd-tag">Ulusal Siber CTF</div>
+            <div class="cd-title">Attack &amp; Defense Finali</div>
+          </div>
+          <div class="cd-time" data-countdown="2027-05-10T10:00:00+03:00">Hesaplanıyor...</div>
+          <button type="button" class="cd-ics-btn" onclick="downloadSingleICS('Ulusal Siber CTF Finali', '20270510', 'Attack & Defense CTF takım yarışması — Quantro')">Takvime Ekle (.ics)</button>
+        </div>
+      </div>
+
       <div class="cards-grid reveal">
 
         <div class="card-3d" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
@@ -990,5 +1027,5 @@ initPage = async function() { if (typeof loadKategoriler === "function") await l
 initVizyonPage = async function() { if (typeof basvuruYukle === "function") basvuruYukle(); };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=4c9afe6f"></script>
+  <script src="assets/js/app.js?v=8459710d"></script>
 </body></html>

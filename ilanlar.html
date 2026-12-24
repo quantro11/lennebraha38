@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=e413c47a">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=5203cebf">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -274,7 +274,28 @@
         </button>
       </div>
 
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;margin-top:2rem;" class="reveal filter-btns">
+      <!-- Akıllı Yetenek Eşleştirici -->
+      <div class="match-bar" aria-label="Akıllı ekip eşleştirici">
+        <div class="match-bar-top">
+          <span class="match-bar-title">Akıllı Ekip Eşleştirici · % Uyumluluk Skoru</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);" id="match-status-text">Becerilerini seç veya yaz, ilanlar uyumluluğa göre sıralansın</span>
+        </div>
+        <div class="match-input-row">
+          <input type="text" id="ilan-match-input" placeholder="Örn: Python, ROS2, STM32, C++, CTF, PyTorch" oninput="applyIlanSkillMatch(this.value)">
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyIlanSkillMatch(document.getElementById('ilan-match-input').value, true)">Bana En Uygun Sırala</button>
+        </div>
+        <div class="match-chips">
+          <button type="button" class="match-chip" onclick="toggleMatchChip('Python', this)">Python</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('ROS2', this)">ROS2</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('STM32', this)">STM32</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('PyTorch', this)">PyTorch</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('C++', this)">C++</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('CTF', this)">CTF</button>
+          <button type="button" class="match-chip" onclick="toggleMatchChip('KiCad', this)">KiCad</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;margin-top:1.5rem;" class="reveal filter-btns">
         <button class="btn btn-primary btn-sm" data-tag="all" onclick="filterIlanlar('all',this)">Tümü</button>
         <button class="btn btn-ghost btn-sm" data-tag="yeni" onclick="filterIlanlar('yeni',this)">Yeni</button>
         <button class="btn btn-ghost btn-sm" data-tag="acik" onclick="filterIlanlar('acik',this)">Açık</button>
@@ -876,5 +897,5 @@ initPage = async function() {
 initVizyonPage = async function() { if (typeof ilanBasvurularim === "function") ilanBasvurularim(); };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=4c9afe6f"></script>
+  <script src="assets/js/app.js?v=8459710d"></script>
 </body></html>

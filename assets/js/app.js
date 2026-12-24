@@ -2524,6 +2524,10 @@ let calMonth  = new Date().getMonth();
                 <div><div class="chip-label">Alan</div><div class="chip-val">${escapeHtml(alanLabel)}</div></div>
               </div>` : ''}
             </div>
+            ${card.dataset.id ? `<button class="idm-apply-btn" id="pdm-share-link" onclick="copyProfilShareLink(this.dataset.pid)" data-pid="${escapeHtml(card.dataset.id)}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Profil Linkini Kopyala
+            </button>` : ''}
             ${iletisim ? `<button class="idm-apply-btn" id="pdm-contact-copy" onclick="copyContactInfo(this.dataset.info)" data-info="${escapeHtml(iletisim)}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               İletişimi Kopyala
@@ -3009,6 +3013,144 @@ let calMonth  = new Date().getMonth();
           a.setAttribute('aria-current', 'page');
         }
       });
+    })();
+
+    /* ════════════════════════════════════════════════════════
+       AKILLI EKİP EŞLEŞTİRME SKORU (% UYUMLULUK — /ilanlar)
+    ════════════════════════════════════════════════════════ */
+    window.toggleMatchChip = function(skill, btn) {
+      const inp = document.getElementById('ilan-match-input');
+      if (!inp) return;
+      const list = inp.value.split(',').map((s) => s.trim()).filter(Boolean);
+      const existsIdx = list.findIndex((s) => s.toLowerCase() === skill.toLowerCase());
+      if (existsIdx >= 0) {
+        list.splice(existsIdx, 1);
+        if (btn) btn.classList.remove('active');
+      } else {
+        list.push(skill);
+        if (btn) btn.classList.add('active');
+      }
+      inp.value = list.join(', ');
+      window.applyIlanSkillMatch(inp.value, true);
+    };
+
+    window.applyIlanSkillMatch = function(rawSkills, shouldSort) {
+      const grid = document.getElementById('ilanlar-grid');
+      if (!grid) return;
+      const skills = String(rawSkills || '')
+        .split(/[,;]+/)
+        .map((s) => s.trim().toLocaleLowerCase('tr'))
+        .filter((s) => s.length >= 2);
+      const cards = Array.from(grid.querySelectorAll('.ilan-card'));
+      const statusEl = document.getElementById('match-status-text');
+
+      if (!skills.length) {
+        cards.forEach((c) => {
+          const old = c.querySelector('.match-pill');
+          if (old) old.remove();
+          c.dataset.matchScore = '0';
+        });
+        if (statusEl) statusEl.textContent = 'Becerilerini seç veya yaz, ilanlar uyumluluğa göre sıralansın';
+        return;
+      }
+
+      let matchedCount = 0;
+      cards.forEach((c) => {
+        const hay = ((c.dataset.etiketler || '') + ' ' + (c.dataset.baslik || '') + ' ' + (c.dataset.aciklama || '') + ' ' + (c.dataset.tags || '')).toLocaleLowerCase('tr');
+        let hits = 0;
+        skills.forEach((sk) => { if (hay.includes(sk)) hits++; });
+        const score = hits > 0 ? Math.min(98, Math.round(45 + (hits / skills.length) * 53)) : 0;
+        c.dataset.matchScore = String(score);
+        let pill = c.querySelector('.match-pill');
+        if (score > 0) {
+          matchedCount++;
+          if (!pill) {
+            pill = document.createElement('div');
+            pill.className = 'match-pill';
+            c.insertBefore(pill, c.firstChild);
+          }
+          pill.className = 'match-pill' + (score >= 75 ? ' high' : '');
+          pill.textContent = `%${score} Uyumlu`;
+        } else if (pill) {
+          pill.remove();
+        }
+      });
+
+      if (shouldSort) {
+        cards
+          .sort((a, b) => Number(b.dataset.matchScore || 0) - Number(a.dataset.matchScore || 0))
+          .forEach((c) => grid.appendChild(c));
+      }
+      if (statusEl) {
+        statusEl.textContent = matchedCount > 0
+          ? `${matchedCount} ilan becerilerinle eşleşti ve uyumluluğa göre sıralandı`
+          : 'Bu becerilerle doğrudan eşleşen ilan bulunamadı — farklı etiketler deneyebilirsin';
+      }
+    };
+
+    /* ════════════════════════════════════════════════════════
+       PAYLAŞILABİLİR PROFİL LİNKİ (/profiller?p=ID)
+    ════════════════════════════════════════════════════════ */
+    window.copyProfilShareLink = function(pid) {
+      const url = `${location.origin}/profiller?p=${encodeURIComponent(pid)}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Profil bağlantısı panoya kopyalandı.');
+      }).catch(() => {
+        showToast(url);
+      });
+    };
+
+    /* ════════════════════════════════════════════════════════
+       CANLI GERİ SAYIM & TEK TIK .ICS TAKVİM İNDİRME
+    ════════════════════════════════════════════════════════ */
+    window.downloadSingleICS = function(title, ymd, desc) {
+      const cleanDate = String(ymd || '20270220').replace(/[^0-9]/g, '').slice(0, 8);
+      const uid = `quantro-${cleanDate}-${Math.random().toString(36).slice(2, 8)}@quantro.tr`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Quantro//Competition Calendar//TR',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTART;VALUE=DATE:${cleanDate}`,
+        `DTEND;VALUE=DATE:${cleanDate}`,
+        `SUMMARY:${String(title || 'Quantro Yarışma').replace(/\r?\n/g, ' ')}`,
+        `DESCRIPTION:${String(desc || 'Quantro yarışma hatırlatıcısı').replace(/\r?\n/g, ' ')}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${String(title || 'quantro-etkinlik').toLowerCase().replace(/[^a-z0-9çğıöşü]+/gi, '-')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Takvim dosyası (.ics) indirildi.');
+    };
+
+    (function initCountdowns() {
+      const nodes = document.querySelectorAll('[data-countdown]');
+      if (!nodes.length) return;
+      const tick = () => {
+        const now = Date.now();
+        nodes.forEach((el) => {
+          const target = Date.parse(el.getAttribute('data-countdown') || '');
+          if (!Number.isFinite(target)) return;
+          const diff = target - now;
+          if (diff <= 0) {
+            el.textContent = 'Süre Doldu';
+            return;
+          }
+          const d = Math.floor(diff / 86_400_000);
+          const h = Math.floor((diff % 86_400_000) / 3_600_000);
+          const m = Math.floor((diff % 3_600_000) / 60_000);
+          el.textContent = `${d}g : ${String(h).padStart(2, '0')}s : ${String(m).padStart(2, '0')}dk`;
+        });
+      };
+      tick();
+      setInterval(tick, 30_000);
     })();
 
     /* ════════════════════════════════════════════════════════
