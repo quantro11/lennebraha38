@@ -178,6 +178,7 @@ function renderHead(meta, hashes, opts = {}) {
   <meta name="keywords" content="Quantro ABS, quantroabs, Quantro, Teknofest takım kurma, TÜBİTAK 2209-A, ACM-ICPC, CTF, yarışma ekibi, mühendislik yarışmaları">
   ${opts.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
   <meta name="theme-color" content="#FAF9F5">
+  <meta name="google-site-verification" content="6kVae3BCWZqzRghV6XfTETawe0JeVPFZ7KcPkiu6sIQ">
   <title>${escAttr(meta.title)}</title>
   <link rel="canonical" href="${escAttr(canonical)}">
   <meta property="og:type" content="website">
