@@ -25,6 +25,15 @@
           <button class="btn btn-primary btn-sm" onclick="openModal('gorev-form-modal')">+ Yeni Görev</button>
         </div>
       </div>
+
+      <!-- Tek Tık Yarışma Şablonları -->
+      <div class="tpl-bar" aria-label="Hazır yarışma görev şablonları">
+        <span class="tpl-label">Hazır Yarışma Şablonu Yükle:</span>
+        <button type="button" class="match-chip" onclick="loadKanbanTemplate('teknofest')">Teknofest ÖTR (6 Görev)</button>
+        <button type="button" class="match-chip" onclick="loadKanbanTemplate('tubitak')">TÜBİTAK 2209-A (6 Görev)</button>
+        <button type="button" class="match-chip" onclick="loadKanbanTemplate('icpc')">ACM-ICPC / CTF Sprint (5 Görev)</button>
+      </div>
+
       <div class="kanban-board">
         <div class="kanban-col" data-durum="yapilacak" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropGorev(event)">
           <div class="kanban-col-title">Yapılacak <span class="col-count" id="count-yapilacak">0</span></div>

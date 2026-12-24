@@ -2091,3 +2091,194 @@ main#main-content {
   background: var(--signal-soft);
   color: var(--signal);
 }
+
+/* Kanban Template Strip & Saved Listing Button */
+.tpl-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.tpl-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 0.25rem;
+}
+.save-ilan-btn.saved {
+  background: var(--bronze-soft) !important;
+  border-color: var(--bronze-border) !important;
+  color: var(--bronze) !important;
+}
+
+/* Printable Corporate Certificate Card (/dogrula) */
+.cert-frame {
+  background: #ffffff !important;
+  border: 2px solid #141413 !important;
+  outline: 1px solid var(--bronze-border);
+  outline-offset: -8px;
+  border-radius: var(--radius-xl) !important;
+  padding: 2.5rem 2.25rem !important;
+  box-shadow: var(--shadow-stage) !important;
+  text-align: center !important;
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+}
+.cert-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.cert-brand {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.cert-seal {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--signal);
+  background: var(--signal-soft);
+  border: 1px solid var(--signal-border);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+.cert-title {
+  font-family: 'Audiowide', 'Exo 2', sans-serif !important;
+  font-size: clamp(1.3rem, 3vw, 1.85rem) !important;
+  font-weight: 400 !important;
+  margin-bottom: 0.65rem !important;
+  color: #141413 !important;
+}
+.cert-recipient {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #141413;
+  margin-bottom: 0.25rem;
+}
+.cert-rank {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--bronze);
+  margin-bottom: 1.5rem;
+}
+.cert-meta-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.cert-actions { margin-top: 1.5rem; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  #printable-cert, #printable-cert * { visibility: visible !important; }
+  #printable-cert { position: fixed; inset: 1.5cm; margin: 0; box-shadow: none !important; }
+  .no-print { display: none !important; }
+}
+
+/* Navbar Notification Center */
+.nav-notif-wrap { position: relative; }
+.nav-notif-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.nav-notif-btn:hover { border-color: var(--border-hover); color: #141413; }
+.nav-notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bronze);
+  border: 1.5px solid #ffffff;
+}
+.nav-notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, 88vw);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 1200;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+  overflow: hidden;
+}
+.nav-notif-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+.notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-deep);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+.notif-close { border: none; background: transparent; color: var(--text-muted); font-size: 0.85rem; padding: 2px 4px; }
+.notif-list { display: flex; flex-direction: column; }
+.notif-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.14s ease;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--bg-deep); }
+.notif-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; font-weight: 600; color: var(--signal); text-transform: uppercase; }
+.notif-text { font-size: 0.82rem; color: #141413; line-height: 1.45; }

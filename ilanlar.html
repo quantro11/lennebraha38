@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=5203cebf">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=ad4ffd21">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -173,6 +173,28 @@
             <span class="nav-cmd-label">Ara</span>
             <kbd class="nav-cmd-kbd">⌘K</kbd>
           </button>
+          <div class="nav-notif-wrap" id="nav-notif-wrap">
+            <button type="button" class="nav-notif-btn" id="nav-notif-btn" onclick="toggleNotifDropdown()" aria-label="Bildirim Merkezi" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="nav-notif-dot" id="nav-notif-dot" style="display:none;"></span>
+            </button>
+            <div class="nav-notif-dropdown" id="nav-notif-dropdown" role="region" aria-label="Bildirimler">
+              <div class="notif-head">
+                <span>Bildirim Merkezi</span>
+                <button type="button" class="notif-close" onclick="closeNotifDropdown()" aria-label="Bildirimleri kapat">✕</button>
+              </div>
+              <div class="notif-list" id="notif-list">
+                <a href="/yarismalar" class="notif-item">
+                  <span class="notif-tag">Yarışma Takvimi</span>
+                  <span class="notif-text">Teknofest &amp; TÜBİTAK 2209-A geri sayımları aktif.</span>
+                </a>
+                <a href="/ilanlar" class="notif-item">
+                  <span class="notif-tag">Akıllı Eşleştirme</span>
+                  <span class="notif-text">Becerilerini seçerek uyumlu takım ilanlarını sırala.</span>
+                </a>
+              </div>
+            </div>
+          </div>
           <button type="button" class="btn btn-primary btn-sm" id="nav-login-btn" onclick="openAuthModal('login')" style="display:none;">Giriş Yap</button>
           <div class="nav-user-wrap" id="nav-user-wrap" style="display:none;">
             <div class="nav-user-badge" id="nav-user-badge" role="button" tabindex="0" aria-label="Profil Menüsü" onclick="toggleUserDropdown()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserDropdown()">
@@ -301,6 +323,7 @@
         <button class="btn btn-ghost btn-sm" data-tag="acik" onclick="filterIlanlar('acik',this)">Açık</button>
         <button class="btn btn-ghost btn-sm" data-tag="yakin" onclick="filterIlanlar('yakin',this)">Son Gün</button>
         <button class="btn btn-ghost btn-sm" data-tag="online" onclick="filterIlanlar('online',this)">Online</button>
+        <button class="btn btn-ghost btn-sm" data-tag="saved" onclick="filterIlanlar('saved',this)">Kaydedilenler</button>
       </div>
 
       <div class="ilanlar-grid reveal" id="ilanlar-grid">
@@ -897,5 +920,5 @@ initPage = async function() {
 initVizyonPage = async function() { if (typeof ilanBasvurularim === "function") ilanBasvurularim(); };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=8459710d"></script>
+  <script src="assets/js/app.js?v=4f7a1cfa"></script>
 </body></html>

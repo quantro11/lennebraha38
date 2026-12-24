@@ -186,14 +186,18 @@ function createIlanCardElement(ilan, currentUserEmail) {
   card.setAttribute('onmouseleave', 'resetTilt(this)');
   card.setAttribute('onclick', 'openIlanDetail(this)');
   const tags = (ilan.etiketler || '').split(',').filter(Boolean).map(t => '<span class="ilan-tag">'+escapeHtml(t.trim())+'</span>').join('');
+  const isSaved = typeof getSavedIlanIds === 'function' && getSavedIlanIds().has(String(ilan.id));
   card.innerHTML = '<div class="ilan-badge '+badgeClass+'">'+escapeHtml(ilan.durum||'Açık')+'</div>'+
     '<div class="ilan-tip-emoji">'+escapeHtml(tipEmoji)+'</div>'+
     '<h3 class="ilan-card-title">'+escapeHtml(ilan.baslik||'Başlıksız')+'</h3>'+
     '<p class="ilan-card-desc">'+escapeHtml((ilan.aciklama||'').substring(0,150))+((ilan.aciklama||'').length>150?'...':'')+'</p>'+
     '<div class="ilan-card-tags">'+tags+'</div>'+
-    '<div class="ilan-card-meta"><span>📍 '+escapeHtml(sehir)+'</span><span>👥 '+escapeHtml(ilan.kisi||'1 Kişi')+'</span></div>'+
-    (isOwner ? '<button class="btn btn-ghost btn-sm" style="color:#f87171;border-color:rgba(239,68,68,0.2);margin-top:0.3rem" onclick="event.stopPropagation();deleteIlanCard(this)" title="İlanı sil"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>Sil</button>'
-      : '<button class="btn btn-ghost btn-sm" style="margin-top:0.3rem" data-ilan-adi="'+escapeHtml(ilan.baslik||'')+'" onclick="event.stopPropagation();handleBasvur(this, this.dataset.ilanAdi)" title="Bu ilana başvur">Başvur →</button>');
+    '<div class="ilan-card-meta"><span>'+escapeHtml(sehir)+'</span><span>'+escapeHtml(ilan.kisi||'1 Kişi')+'</span></div>'+
+    '<div style="display:flex;gap:0.45rem;align-items:center;margin-top:0.4rem;">'+
+    (isOwner ? '<button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="event.stopPropagation();deleteIlanCard(this)" title="İlanı sil"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>Sil</button>'
+      : '<button class="btn btn-ghost btn-sm" data-ilan-adi="'+escapeHtml(ilan.baslik||'')+'" onclick="event.stopPropagation();handleBasvur(this, this.dataset.ilanAdi)" title="Bu ilana başvur">Başvur →</button>')+
+    '<button type="button" class="btn btn-ghost btn-sm save-ilan-btn'+(isSaved?' saved':'')+'" data-id="'+escapeHtml(String(ilan.id))+'" onclick="event.stopPropagation();toggleSaveIlan(this.dataset.id, this)" aria-label="İlanı kaydet">'+(isSaved?'Kaydedildi':'Kaydet')+'</button>'+
+    '</div>';
   return card;
 }
 
@@ -1031,18 +1035,27 @@ async function sertifikaDogrula(token) {
     const { data: rows, error } = await supabase.rpc('sertifika_dogrula', { p_token: String(token || '').trim() });
     if (error) throw error;
     const data = Array.isArray(rows) ? rows[0] : rows;
-    if (!data) { alan.innerHTML = '<div class="sertifika-sonuc hatali">❌ Sertifika bulunamadı. Token geçersiz.</div>'; return; }
+    if (!data) { alan.innerHTML = '<div class="sertifika-sonuc hatali">Sertifika bulunamadı. Doğrulama kodu geçersiz.</div>'; return; }
     alan.innerHTML = `
-      <div class="sertifika-sonuc gecerli">
-        <div class="sertifika-ikon">🏅</div>
-        <h3>${escapeHtml(data.baslik)}</h3>
-        <p>${escapeHtml(data.kullanici_ad)} — ${escapeHtml(data.derece)}</p>
-        <p class="sertifika-meta">Tarih: ${new Date(data.tarih).toLocaleDateString('tr-TR')} · Token: ${escapeHtml(token)}</p>
-        <div class="sertifika-muhur">✅ DOĞRULANDI</div>
+      <div class="cert-frame sertifika-sonuc gecerli" id="printable-cert">
+        <div class="cert-top-row">
+          <span class="cert-brand">QUANTRO · RESMİ BAŞARI BELGESİ</span>
+          <span class="cert-seal">DOĞRULANDI</span>
+        </div>
+        <h3 class="cert-title">${escapeHtml(data.baslik)}</h3>
+        <p class="cert-recipient">${escapeHtml(data.kullanici_ad)}</p>
+        <p class="cert-rank">${escapeHtml(data.derece)}</p>
+        <div class="cert-meta-row">
+          <span>Düzenleme Tarihi: ${new Date(data.tarih).toLocaleDateString('tr-TR')}</span>
+          <span>Doğrulama Kodu: ${escapeHtml(token)}</span>
+        </div>
+        <div class="cert-actions no-print">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Belgeyi Yazdır / PDF Kaydet</button>
+        </div>
       </div>`;
   } catch (e) {
     console.warn('[sertifikaDogrula]', e?.message || e);
-    alan.innerHTML = '<div class="sertifika-sonuc hatali">❌ Doğrulama hatası.</div>';
+    alan.innerHTML = '<div class="sertifika-sonuc hatali">Doğrulama sırasında bir hata oluştu.</div>';
   }
 }
 window.sertifikaDogrula = sertifikaDogrula;
@@ -1335,10 +1348,11 @@ async function initApp() {
 
     function renderIlanlarWithLimit() {
       const cards = Array.from(document.querySelectorAll('.ilan-card'));
+      const savedIds = typeof getSavedIlanIds === 'function' ? getSavedIlanIds() : new Set();
       const matched = cards.filter(card => {
         if (activeIlanFilters.size === 0) return true;
-        const tags = card.dataset.tags || '';
-        return [...activeIlanFilters].every(f => tags.includes(f));
+        const tags = (card.dataset.tags || '').toLowerCase();
+        return [...activeIlanFilters].every(f => f === 'saved' ? savedIds.has(String(card.dataset.id)) : tags.includes(f));
       });
 
       cards.forEach(card => card.style.display = 'none');
@@ -3152,6 +3166,144 @@ let calMonth  = new Date().getMonth();
       tick();
       setInterval(tick, 30_000);
     })();
+
+    /* ════════════════════════════════════════════════════════
+       İLAN KAYDETME / FAVORİLERİM (localStorage)
+    ════════════════════════════════════════════════════════ */
+    function getSavedIlanIds() {
+      try { return new Set(JSON.parse(localStorage.getItem('quantro-saved-ilanlar') || '[]').map(String)); }
+      catch { return new Set(); }
+    }
+    window.getSavedIlanIds = getSavedIlanIds;
+
+    window.toggleSaveIlan = function(id, btn) {
+      const set = getSavedIlanIds();
+      const key = String(id);
+      if (set.has(key)) {
+        set.delete(key);
+        if (btn) { btn.classList.remove('saved'); btn.textContent = 'Kaydet'; }
+        showToast('İlan kaydedilenlerden çıkarıldı.');
+      } else {
+        set.add(key);
+        if (btn) { btn.classList.add('saved'); btn.textContent = 'Kaydedildi'; }
+        showToast('İlan kaydedilenlere eklendi.');
+      }
+      try { localStorage.setItem('quantro-saved-ilanlar', JSON.stringify([...set])); } catch (e) {}
+      if (typeof activeIlanFilters !== 'undefined' && activeIlanFilters.has('saved') && typeof renderIlanlarWithLimit === 'function') {
+        renderIlanlarWithLimit();
+      }
+    };
+
+    /* ════════════════════════════════════════════════════════
+       TEK TIK KANBAN YARIŞMA ŞABLONU YÜKLEME (/gorevler)
+    ════════════════════════════════════════════════════════ */
+    const KANBAN_TEMPLATES = {
+      teknofest: [
+        { baslik: 'Sistem Mimarisi & Görev Senaryosu Diyagramı', durum: 'yapilacak', oncelik: 'yuksek', etiketler: 'ÖTR,Mimari' },
+        { baslik: 'Ağırlık, Güç ve Uçuş Süresi Bütçesi Tablosu', durum: 'yapilacak', oncelik: 'yuksek', etiketler: 'ÖTR,Aviyonik' },
+        { baslik: 'Uçuş Kontrol & Telemetri Haberleşme Testi', durum: 'devam', oncelik: 'yuksek', etiketler: 'Donanım,STM32' },
+        { baslik: 'Risk Analizi ve Acil Durum (Failsafe) Matrisi', durum: 'yapilacak', oncelik: 'orta', etiketler: 'ÖTR,Güvenlik' },
+        { baslik: 'Görüntü İşleme / Otonomi Algoritma Benchmark', durum: 'devam', oncelik: 'orta', etiketler: 'Yazılım,ROS2' },
+        { baslik: 'Ön Tasarım Raporu (ÖTR) PDF Son Kontrolü', durum: 'kontrol', oncelik: 'yuksek', etiketler: 'Teslimat' },
+      ],
+      tubitak: [
+        { baslik: 'Literatür Taraması ve Özgün Değer Özeti', durum: 'yapilacak', oncelik: 'yuksek', etiketler: '2209-A,Akademik' },
+        { baslik: 'Yöntem, Veri Seti ve Deney Düzeneği Tasarımı', durum: 'devam', oncelik: 'yuksek', etiketler: 'Araştırma' },
+        { baslik: 'Akademik Danışman Onay & Geri Bildirim Görüşmesi', durum: 'yapilacak', oncelik: 'orta', etiketler: 'Danışman' },
+        { baslik: 'İş-Zaman Çizelgesi ve Bütçe Kalemleri', durum: 'yapilacak', oncelik: 'orta', etiketler: 'Planlama' },
+        { baslik: 'İlk Prototip / Model Doğrulama Metrikleri', durum: 'devam', oncelik: 'yuksek', etiketler: 'Prototip' },
+        { baslik: 'TÜBİTAK Başvuru Formu Son İnceleme', durum: 'kontrol', oncelik: 'yuksek', etiketler: 'Teslimat' },
+      ],
+      icpc: [
+        { baslik: 'Haftalık Codeforces Div.2 Sanal Takım Yarışması', durum: 'devam', oncelik: 'yuksek', etiketler: 'Pratik,ICPC' },
+        { baslik: 'Graf Teorisi & Dinamik Programlama Şablon Defteri', durum: 'yapilacak', oncelik: 'yuksek', etiketler: 'C++,Kütüphane' },
+        { baslik: 'CTF Web & Reverse Engineering Ortak Lab Ortamı', durum: 'yapilacak', oncelik: 'orta', etiketler: 'CTF,Linux' },
+        { baslik: 'Hata Ayıklama ve Hızlı Problem Dağılım Provası', durum: 'yapilacak', oncelik: 'orta', etiketler: 'Strateji' },
+        { baslik: 'Takım Kaydı & Kuralların Son Kontrolü', durum: 'kontrol', oncelik: 'yuksek', etiketler: 'Kayıt' },
+      ],
+    };
+
+    window.loadKanbanTemplate = async function(key) {
+      const list = KANBAN_TEMPLATES[key];
+      if (!list) return;
+      const s = (await supabase.auth.getSession()).data.session;
+      if (!s) {
+        showToast('Şablon görevleri panona eklemek için giriş yapmalısın.');
+        if (typeof openAuthModal === 'function') openAuthModal('login');
+        return;
+      }
+      const ekipSel = document.getElementById('gorev-ekip-filter');
+      const ekipId = ekipSel && ekipSel.value ? parseInt(ekipSel.value, 10) : null;
+      let added = 0;
+      for (const item of list) {
+        const payload = {
+          baslik: item.baslik,
+          durum: item.durum,
+          oncelik: item.oncelik,
+          etiketler: item.etiketler,
+          ...(ekipId ? { ekip_id: ekipId } : {}),
+        };
+        const { error } = await supabase.from('gorevler').insert(payload);
+        if (!error) added++;
+      }
+      showToast(`${added} şablon görevi Kanban panona eklendi.`);
+      if (typeof loadGorevler === 'function') await loadGorevler();
+    };
+
+    /* ════════════════════════════════════════════════════════
+       ÜST MENÜ BİLDİRİM MERKEZİ
+    ════════════════════════════════════════════════════════ */
+    window.toggleNotifDropdown = function() {
+      const dd = document.getElementById('nav-notif-dropdown');
+      const btn = document.getElementById('nav-notif-btn');
+      if (!dd) return;
+      const isOpen = dd.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) loadNotifications();
+    };
+    window.closeNotifDropdown = function() {
+      const dd = document.getElementById('nav-notif-dropdown');
+      const btn = document.getElementById('nav-notif-btn');
+      if (dd) dd.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    };
+    async function loadNotifications() {
+      const list = document.getElementById('notif-list');
+      const dot = document.getElementById('nav-notif-dot');
+      if (!list) return;
+      try {
+        const s = (await supabase.auth.getSession()).data.session;
+        let itemsHtml = '';
+        let unreadCount = 0;
+        if (s?.user?.email) {
+          const { data: dms } = await supabase.from('dm_mesajlari').select('*').eq('okundu', false).limit(5);
+          const unreadDms = Array.isArray(dms) ? dms.filter((m) => String(m.alici_email || '').toLowerCase() === s.user.email.toLowerCase()) : [];
+          unreadCount = unreadDms.length;
+          if (unreadCount > 0) {
+            itemsHtml += `<button type="button" class="notif-item" onclick="closeNotifDropdown();openDmModal('','')">
+              <span class="notif-tag" style="color:var(--bronze);">${unreadCount} Okunmamış Mesaj</span>
+              <span class="notif-text">Gelen kutunda yanıt bekleyen yeni mesajların var.</span>
+            </button>`;
+          }
+        }
+        itemsHtml += `
+          <a href="/yarismalar" class="notif-item" onclick="closeNotifDropdown()">
+            <span class="notif-tag">Yarışma Takvimi</span>
+            <span class="notif-text">Teknofest, TÜBİTAK 2209-A ve ICPC geri sayımları aktif.</span>
+          </a>
+          <a href="/ilanlar" class="notif-item" onclick="closeNotifDropdown()">
+            <span class="notif-tag">Akıllı Eşleştirme</span>
+            <span class="notif-text">Becerilerine göre % uyumluluk skoruyla ilanları sırala.</span>
+          </a>`;
+        list.innerHTML = itemsHtml;
+        if (dot) dot.style.display = unreadCount > 0 ? 'block' : 'none';
+      } catch (e) {}
+    }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('nav-notif-wrap');
+      if (wrap && !wrap.contains(e.target)) window.closeNotifDropdown();
+    });
+    setTimeout(loadNotifications, 1500);
 
     /* ════════════════════════════════════════════════════════
        21ST.DEV COMMAND PALETTE (⌘K / Ctrl+K) + LIVE DATA
