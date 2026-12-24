@@ -2933,14 +2933,78 @@ let calMonth  = new Date().getMonth();
     uygulaAyarlar();
 
     /* ════════════════════════════════════════════════════════
-       21ST.DEV COMMAND PALETTE (⌘K / Ctrl+K)
+       ŞİFRE DEĞİŞTİRME (/api/auth?action=change-password)
+    ════════════════════════════════════════════════════════ */
+    window.doChangePassword = async function() {
+      const curEl = document.getElementById('pw-current');
+      const newEl = document.getElementById('pw-new');
+      const currentPassword = (curEl?.value || '').trim();
+      const newPassword = (newEl?.value || '').trim();
+      if (!currentPassword || !newPassword) {
+        showToast('Mevcut şifre ve yeni şifrenizi girin.');
+        return;
+      }
+      if (newPassword.length < 6) {
+        showToast('Yeni şifre en az 6 karakter olmalıdır.');
+        return;
+      }
+      try {
+        const res = await fetch('/api/auth?action=change-password', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'change-password', currentPassword, newPassword }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(body.error || 'Şifre güncellenemedi.');
+          return;
+        }
+        if (curEl) curEl.value = '';
+        if (newEl) newEl.value = '';
+        showToast('Şifreniz güvenle güncellendi.');
+      } catch (e) {
+        showToast('Bağlantı hatası. Lütfen tekrar deneyin.');
+      }
+    };
+
+    /* ════════════════════════════════════════════════════════
+       21ST.DEV COMMAND PALETTE (⌘K / Ctrl+K) + LIVE DATA
     ════════════════════════════════════════════════════════ */
     let _cmdIdx = 0;
+    let _cmdLiveLoaded = false;
+    async function loadCmdLiveItems() {
+      if (_cmdLiveLoaded) return;
+      _cmdLiveLoaded = true;
+      const list = document.getElementById('cmd-list');
+      if (!list) return;
+      try {
+        const res = await fetch('/api/data?table=ilanlar&limit=8', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const body = await res.json();
+        const rows = Array.isArray(body.data) ? body.data : [];
+        rows.forEach((il) => {
+          const a = document.createElement('a');
+          a.href = '/ilanlar';
+          a.className = 'cmd-item';
+          a.setAttribute('data-cmd', `${il.baslik || ''} ${il.kategori || ''} ${il.sehir || ''} ${il.etiketler || ''}`);
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = String(il.baslik || 'Aktif İlan').slice(0, 56);
+          const hintSpan = document.createElement('span');
+          hintSpan.className = 'cmd-item-hint';
+          hintSpan.textContent = 'İlan · ' + (il.sehir || 'Online');
+          a.appendChild(titleSpan);
+          a.appendChild(hintSpan);
+          list.appendChild(a);
+        });
+      } catch (e) {}
+    }
     function openCmdPalette() {
       const overlay = document.getElementById('cmd-overlay');
       const input = document.getElementById('cmd-input');
       if (!overlay) return;
       overlay.classList.add('open');
+      loadCmdLiveItems();
       if (input) {
         input.value = '';
         filterCmdPalette('');

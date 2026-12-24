@@ -12,7 +12,7 @@
           <button class="btn btn-primary btn-sm" onclick="openModal('ekip-form-modal')">+ Yeni Ekip</button>
         </div>
       </div>
-      <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem;">Ekiplerin yalnızca sana ve üyelerine görünür. Üyelerini ✉️ e-posta davetiyle ekleyebilirsin.</p>
+      <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem;">Ekiplerin yalnızca sana ve üyelerine görünür. Üyelerini e-posta davetiyle ekleyebilirsin.</p>
       <div class="ekip-grid" id="ekip-grid"></div>
 
       <!-- Kanban Board -->
@@ -105,29 +105,29 @@
   <div id="ekip-davet-modal" style="position:fixed;inset:0;z-index:5000;background:rgba(5,5,8,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;">
     <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;max-width:460px;width:90%;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
-        <h3 style="font-size:1.1rem;font-weight:800;">✉️ Üye Davet Et</h3>
+        <h3 style="font-size:1.1rem;font-weight:800;">Üye Davet Et</h3>
         <button onclick="closeModal('ekip-davet-modal')" aria-label="Kapat" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1.2rem;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="davet-form">
         <input type="email" id="davet-email" class="form-control" placeholder="Üyenin e-posta adresi" style="margin-bottom:0.8rem;width:100%;">
         <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1.2rem;">
-          ✅ Davet linki oluşturulur, <strong>Gmail ile Gönder</strong>'e bastığında Gmail'in açılır (adres ve mesaj dolu).<br>
-          🔗 Üye linke tıklayıp aynı e-postayla giriş yaparsa ekibe katılır.<br>
-          📱 Gmail açılmıyorsa linki <strong>Kopyala</strong> ile alıp elle gönderebilirsin.
+          Davet linki oluşturulur, <strong>Gmail ile Gönder</strong>'e bastığında Gmail'in açılır (adres ve mesaj dolu).<br>
+          Üye linke tıklayıp aynı e-postayla giriş yaparsa ekibe katılır.<br>
+          Gmail açılmıyorsa linki <strong>Kopyala</strong> ile alıp elle gönderebilirsin.
         </p>
         <button class="btn btn-primary" style="width:100%;" onclick="sendDavet()">Daveti Oluştur</button>
       </div>
       <div id="davet-sonuc" style="display:none;text-align:center;">
-        <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+        <div style="font-size:2rem;margin-bottom:0.5rem;"></div>
         <h4 style="font-weight:800;margin-bottom:0.4rem;">Davet oluşturuldu!</h4>
         <p style="font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:0.6rem;" id="davet-durum-msg"></p>
         <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:0.8rem;">Bu linki üyene gönder — sadece davet ettiğin e-posta ile çalışır:</p>
         <div style="display:flex;gap:0.5rem;margin-bottom:0.8rem;">
           <input type="text" id="davet-link" readonly style="flex:1;padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-surface);color:var(--text);font-size:0.75rem;">
-          <button class="btn btn-primary btn-sm" onclick="kopyalaDavetLinki()" style="white-space:nowrap;">📋 Kopyala</button>
+          <button class="btn btn-primary btn-sm" onclick="kopyalaDavetLinki()" style="white-space:nowrap;">Kopyala</button>
         </div>
         <div style="display:flex;gap:0.5rem;">
-          <button class="btn btn-primary" style="flex:1;" onclick="gmailIleGonder()">📧 Gmail ile Gönder</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="gmailIleGonder()">Gmail ile Gönder</button>
           <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="yeniDavet()">+ Yeni Davet</button>
         </div>
       </div>
@@ -139,7 +139,7 @@
     <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;max-width:440px;width:90%;">
       <div id="davet-kabul-content"></div>
       <div style="display:flex;gap:0.8rem;margin-top:1.2rem;">
-        <button class="btn btn-primary" style="flex:1;" onclick="acceptDavet()">Kabul Et 🎉</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="acceptDavet()">Kabul Et </button>
         <button class="btn btn-ghost" style="flex:1;" onclick="declineDavet()">Reddet</button>
       </div>
     </div>

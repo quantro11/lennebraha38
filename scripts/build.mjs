@@ -122,6 +122,13 @@ const PAGE_META = {
     path: '/iletisim',
     priority: '0.6',
   },
+  gizlilik: {
+    title: 'Gizlilik Politikası, KVKK ve Kullanım Şartları · Quantro',
+    description:
+      'Quantro KVKK aydınlatma metni, kişisel veri güvenliği mimarisi, gizlilik politikası ve topluluk kullanım şartları.',
+    path: '/gizlilik',
+    priority: '0.5',
+  },
 };
 
 function escAttr(str) {

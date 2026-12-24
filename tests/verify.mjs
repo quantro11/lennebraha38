@@ -104,9 +104,9 @@ test('Certificate verification uses public RPC and escapes output', () => {
   assert.ok(appJs.includes('${escapeHtml(data.baslik)}'), 'Certificate title must be HTML-escaped');
 });
 
-test('All 14 built HTML pages have unique SEO tags, external assets, and zero PHP leaks', () => {
+test('All 15 built HTML pages have unique SEO tags, external assets, and zero PHP leaks', () => {
   const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
-  assert.equal(htmlFiles.length, 14, `Expected 14 HTML files, got ${htmlFiles.length}`);
+  assert.equal(htmlFiles.length, 15, `Expected 15 HTML files, got ${htmlFiles.length}`);
 
   const titles = new Set();
   const descriptions = new Set();
@@ -136,8 +136,8 @@ test('All 14 built HTML pages have unique SEO tags, external assets, and zero PH
     descriptions.add(descMatch[1]);
   }
 
-  assert.equal(titles.size, 14, 'All 14 pages must have unique <title> tags');
-  assert.equal(descriptions.size, 14, 'All 14 pages must have unique meta descriptions');
+  assert.equal(titles.size, 15, 'All 15 pages must have unique <title> tags');
+  assert.equal(descriptions.size, 15, 'All 15 pages must have unique meta descriptions');
 });
 
 test('SQL migrations are consolidated and every table has RLS enabled', () => {
@@ -229,11 +229,14 @@ test('Edge-cached /api/metrics, GET /api/data caching, and auth/write rate limit
   assert.ok(authApi.includes('checkAuthRateLimit'), '/api/auth must enforce brute-force rate limiting');
 });
 
-test('Custom branded 404.html and og-cover.svg exist', () => {
+test('Custom branded 404.html, KVKK gizlilik.html, change-password API and og-cover.svg exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-cover.svg')), 'assets/og-cover.svg missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'gizlilik.html')), 'gizlilik.html missing');
   const html404 = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
   assert.ok(html404.includes('noindex'), '404.html must be noindex');
   assert.ok(html404.includes('<main id="main-content">'), '404.html must include <main> landmark');
+  const authApi = fs.readFileSync(path.join(ROOT, 'api/auth.js'), 'utf8');
+  assert.ok(authApi.includes("action === 'change-password'"), 'api/auth.js missing change-password endpoint');
 });
 
 console.log(`\n${passed} tests passed.`);

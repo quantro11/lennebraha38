@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if ((action === 'register' || action === 'login') && !checkAuthRateLimit(req)) {
+    if ((action === 'register' || action === 'login' || action === 'change-password') && !checkAuthRateLimit(req)) {
       return res.status(429).json({ error: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.' });
     }
 
@@ -129,6 +129,34 @@ export default async function handler(req, res) {
         user: formatSessionUser(user),
         session: { user: formatSessionUser(user) },
       });
+    }
+
+    if (action === 'change-password') {
+      const authUser = getAuthUser(req);
+      if (!authUser) {
+        return res.status(401).json({ error: 'Şifre değiştirmek için giriş yapmalısınız.' });
+      }
+      const currentPassword = String(req.body?.currentPassword || '');
+      const newPassword = String(req.body?.newPassword || '');
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({ error: 'Mevcut şifre ve yeni şifre gereklidir.' });
+      }
+      if (newPassword.length < 6 || newPassword.length > 128) {
+        return res.status(400).json({ error: 'Yeni şifre 6 ile 128 karakter arasında olmalıdır.' });
+      }
+      if (currentPassword === newPassword) {
+        return res.status(400).json({ error: 'Yeni şifre mevcut şifrenizden farklı olmalıdır.' });
+      }
+
+      const found = await query('SELECT id, password_hash FROM public.users WHERE id = $1 LIMIT 1', [authUser.id]);
+      const row = found.rows[0];
+      if (!row || !verifyPassword(currentPassword, row.password_hash)) {
+        return res.status(401).json({ error: 'Mevcut şifreniz hatalı.' });
+      }
+
+      const nextHash = hashPassword(newPassword);
+      await query('UPDATE public.users SET password_hash = $1 WHERE id = $2', [nextHash, authUser.id]);
+      return res.status(200).json({ ok: true });
     }
 
     return res.status(400).json({ error: 'Geçersiz kimlik doğrulama işlemi.' });

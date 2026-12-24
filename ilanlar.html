@@ -78,7 +78,7 @@
         </div>
       </div>
       <div class="auth-left-bottom">
-        © 2026 Quantro · <a href="/sss">SSS</a> · <a href="/iletisim">İletişim</a>
+        © 2026 Quantro · <a href="/gizlilik">Gizlilik &amp; KVKK</a> · <a href="/sss">SSS</a> · <a href="/iletisim">İletişim</a>
       </div>
     </div>
 
@@ -334,7 +334,7 @@
     <div class="ilan-form-modal">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.6rem;">
         <div>
-          <h3>📋 İlan Ekle</h3>
+          <h3>İlan Ekle</h3>
           <p class="modal-subtitle">Aradığın takım üyesini veya proje ortağını yayınla</p>
         </div>
         <button class="ai-modal-close" onclick="closeIlanForm()" style="margin-top:0.2rem;" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -342,9 +342,9 @@
 
       <!-- Tür seçici tabs -->
       <div style="display:flex;gap:0.5rem;margin-bottom:1.8rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:0.4rem;">
-        <button id="ilan-tab-takim" onclick="setIlanTab('takim')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:var(--primary);color:white;transition:all 0.2s;">👥 Takım Üyesi</button>
-        <button id="ilan-tab-mentor" onclick="setIlanTab('mentor')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">🎓 Mentör</button>
-        <button id="ilan-tab-ortak" onclick="setIlanTab('ortak')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">🤝 Proje Ortağı</button>
+        <button id="ilan-tab-takim" onclick="setIlanTab('takim')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:var(--primary);color:white;transition:all 0.2s;">Takım Üyesi</button>
+        <button id="ilan-tab-mentor" onclick="setIlanTab('mentor')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">Mentör</button>
+        <button id="ilan-tab-ortak" onclick="setIlanTab('ortak')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">Proje Ortağı</button>
       </div>
 
       <div class="form-group">
@@ -356,9 +356,9 @@
         <div class="form-group">
           <label class="form-label">Durum</label>
           <select class="form-control" id="if-kategori">
-            <option value="yeni">🟦 Yeni</option>
-            <option value="acik">🟢 Açık</option>
-            <option value="yakin">🟡 Son Gün</option>
+            <option value="yeni">Yeni</option>
+            <option value="acik">Açık</option>
+            <option value="yakin">Son Gün</option>
           </select>
         </div>
         <div class="form-group">
@@ -473,7 +473,7 @@
 
       <!-- AI Yardımcı Bar -->
       <div class="ai-suggest-bar" onclick="fillIlanWithAI()" style="margin-bottom:1.2rem;">
-        <span class="ai-icon">✨</span>
+        <span class="ai-icon"></span>
         <div class="ai-suggest-bar-text"><strong>AI Asistan</strong> — Projeyi kısaca anlat, açıklamayı otomatik oluşturalım</div>
         <span class="ai-suggest-bar-cta">Dene →</span>
       </div>
@@ -483,9 +483,9 @@
         İlanı Yayınla
       </button>
       <div class="contact-footnote" style="margin-top:0.9rem;">
-        <span>📋 İlan anında yayınlanır</span>
-        <span>✅ Tamamen ücretsiz</span>
-        <span>🔒 Veriler güvende</span>
+        <span>İlan anında yayınlanır</span>
+        <span>Tamamen ücretsiz</span>
+        <span>Veriler güvende</span>
       </div>
     </div>
   </div>
@@ -525,11 +525,12 @@
             <a href="/dogrula">Sertifika Doğrula</a>
             <a href="/sss">Sık Sorulanlar</a>
             <a href="/iletisim">İletişim</a>
+            <a href="/gizlilik">Gizlilik &amp; KVKK</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Quantro. Tüm hakları saklıdır.</span>
+        <span>2026 Quantro. Tüm hakları saklıdır.</span>
         <span style="display:flex;align-items:center;gap:0.45rem;">
           <span class="metric-live-dot" style="width:6px;height:6px;"></span>
           Tüm sistemler çalışıyor
@@ -583,6 +584,14 @@
             <div class="settings-row-sub">Kayan şerit ve ışık animasyonlarını durdur</div>
           </div>
           <button class="settings-toggle" id="reduced-motion-toggle" onclick="toggleAyar('reduced-motion-toggle')" aria-label="Hareketi Azalt"></button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Güvenlik · Şifre Değiştir</div>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;padding:0.4rem 0;">
+          <input type="password" class="form-control" id="pw-current" placeholder="Mevcut şifreniz" autocomplete="current-password">
+          <input type="password" class="form-control" id="pw-new" placeholder="Yeni şifre (en az 6 karakter)" autocomplete="new-password">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="doChangePassword()" style="align-self:flex-start;">Şifreyi Güncelle</button>
         </div>
       </div>
       <div class="settings-section">
@@ -831,11 +840,11 @@
   <div class="vz-overlay" id="dm-modal" onclick="if(event.target===this)closeDmModal()">
     <div class="vz-modal" style="max-width:520px;">
       <div class="vz-modal-head">
-        <h3>💬 Mesajlar</h3>
+        <h3>Mesajlar</h3>
         <button class="ai-modal-close" onclick="closeDmModal()" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="dm-tablar" style="display:flex;gap:.4rem;margin-bottom:1rem;">
-        <button class="dm-tab active" id="dm-tab-gelen" onclick="dmTab('gelen')">✉️ Gelen</button>
+        <button class="dm-tab active" id="dm-tab-gelen" onclick="dmTab('gelen')">Gelen</button>
         <button class="dm-tab" id="dm-tab-yeni" onclick="dmTab('yeni')">➤ Yeni Mesaj</button>
       </div>
       <div id="dm-gelen-kutusu">
@@ -867,5 +876,5 @@ initPage = async function() {
 initVizyonPage = async function() { if (typeof ilanBasvurularim === "function") ilanBasvurularim(); };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=b16f944b"></script>
+  <script src="assets/js/app.js?v=ac1ff1e1"></script>
 </body></html>

@@ -78,7 +78,7 @@
         </div>
       </div>
       <div class="auth-left-bottom">
-        © 2026 Quantro · <a href="/sss">SSS</a> · <a href="/iletisim">İletişim</a>
+        © 2026 Quantro · <a href="/gizlilik">Gizlilik &amp; KVKK</a> · <a href="/sss">SSS</a> · <a href="/iletisim">İletişim</a>
       </div>
     </div>
 
@@ -312,11 +312,12 @@
             <a href="/dogrula">Sertifika Doğrula</a>
             <a href="/sss">Sık Sorulanlar</a>
             <a href="/iletisim">İletişim</a>
+            <a href="/gizlilik">Gizlilik &amp; KVKK</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Quantro. Tüm hakları saklıdır.</span>
+        <span>2026 Quantro. Tüm hakları saklıdır.</span>
         <span style="display:flex;align-items:center;gap:0.45rem;">
           <span class="metric-live-dot" style="width:6px;height:6px;"></span>
           Tüm sistemler çalışıyor
@@ -370,6 +371,14 @@
             <div class="settings-row-sub">Kayan şerit ve ışık animasyonlarını durdur</div>
           </div>
           <button class="settings-toggle" id="reduced-motion-toggle" onclick="toggleAyar('reduced-motion-toggle')" aria-label="Hareketi Azalt"></button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Güvenlik · Şifre Değiştir</div>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;padding:0.4rem 0;">
+          <input type="password" class="form-control" id="pw-current" placeholder="Mevcut şifreniz" autocomplete="current-password">
+          <input type="password" class="form-control" id="pw-new" placeholder="Yeni şifre (en az 6 karakter)" autocomplete="new-password">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="doChangePassword()" style="align-self:flex-start;">Şifreyi Güncelle</button>
         </div>
       </div>
       <div class="settings-section">
@@ -618,11 +627,11 @@
   <div class="vz-overlay" id="dm-modal" onclick="if(event.target===this)closeDmModal()">
     <div class="vz-modal" style="max-width:520px;">
       <div class="vz-modal-head">
-        <h3>💬 Mesajlar</h3>
+        <h3>Mesajlar</h3>
         <button class="ai-modal-close" onclick="closeDmModal()" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="dm-tablar" style="display:flex;gap:.4rem;margin-bottom:1rem;">
-        <button class="dm-tab active" id="dm-tab-gelen" onclick="dmTab('gelen')">✉️ Gelen</button>
+        <button class="dm-tab active" id="dm-tab-gelen" onclick="dmTab('gelen')">Gelen</button>
         <button class="dm-tab" id="dm-tab-yeni" onclick="dmTab('yeni')">➤ Yeni Mesaj</button>
       </div>
       <div id="dm-gelen-kutusu">
@@ -662,5 +671,5 @@ initPage = async function() {
 };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=b16f944b"></script>
+  <script src="assets/js/app.js?v=ac1ff1e1"></script>
 </body></html>

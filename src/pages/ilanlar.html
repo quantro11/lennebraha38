@@ -74,7 +74,7 @@
     <div class="ilan-form-modal">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.6rem;">
         <div>
-          <h3>📋 İlan Ekle</h3>
+          <h3>İlan Ekle</h3>
           <p class="modal-subtitle">Aradığın takım üyesini veya proje ortağını yayınla</p>
         </div>
         <button class="ai-modal-close" onclick="closeIlanForm()" style="margin-top:0.2rem;" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -82,9 +82,9 @@
 
       <!-- Tür seçici tabs -->
       <div style="display:flex;gap:0.5rem;margin-bottom:1.8rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:0.4rem;">
-        <button id="ilan-tab-takim" onclick="setIlanTab('takim')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:var(--primary);color:white;transition:all 0.2s;">👥 Takım Üyesi</button>
-        <button id="ilan-tab-mentor" onclick="setIlanTab('mentor')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">🎓 Mentör</button>
-        <button id="ilan-tab-ortak" onclick="setIlanTab('ortak')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">🤝 Proje Ortağı</button>
+        <button id="ilan-tab-takim" onclick="setIlanTab('takim')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:var(--primary);color:white;transition:all 0.2s;">Takım Üyesi</button>
+        <button id="ilan-tab-mentor" onclick="setIlanTab('mentor')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">Mentör</button>
+        <button id="ilan-tab-ortak" onclick="setIlanTab('ortak')" style="flex:1;padding:0.55rem;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;background:transparent;color:var(--text-dim);transition:all 0.2s;">Proje Ortağı</button>
       </div>
 
       <div class="form-group">
@@ -96,9 +96,9 @@
         <div class="form-group">
           <label class="form-label">Durum</label>
           <select class="form-control" id="if-kategori">
-            <option value="yeni">🟦 Yeni</option>
-            <option value="acik">🟢 Açık</option>
-            <option value="yakin">🟡 Son Gün</option>
+            <option value="yeni">Yeni</option>
+            <option value="acik">Açık</option>
+            <option value="yakin">Son Gün</option>
           </select>
         </div>
         <div class="form-group">
@@ -213,7 +213,7 @@
 
       <!-- AI Yardımcı Bar -->
       <div class="ai-suggest-bar" onclick="fillIlanWithAI()" style="margin-bottom:1.2rem;">
-        <span class="ai-icon">✨</span>
+        <span class="ai-icon"></span>
         <div class="ai-suggest-bar-text"><strong>AI Asistan</strong> — Projeyi kısaca anlat, açıklamayı otomatik oluşturalım</div>
         <span class="ai-suggest-bar-cta">Dene →</span>
       </div>
@@ -223,9 +223,9 @@
         İlanı Yayınla
       </button>
       <div class="contact-footnote" style="margin-top:0.9rem;">
-        <span>📋 İlan anında yayınlanır</span>
-        <span>✅ Tamamen ücretsiz</span>
-        <span>🔒 Veriler güvende</span>
+        <span>İlan anında yayınlanır</span>
+        <span>Tamamen ücretsiz</span>
+        <span>Veriler güvende</span>
       </div>
     </div>
   </div>
