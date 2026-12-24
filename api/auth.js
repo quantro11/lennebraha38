@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if ((action === 'register' || action === 'login' || action === 'change-password') && !checkAuthRateLimit(req)) {
+    if ((action === 'register' || action === 'login' || action === 'change-password' || action === 'delete-account') && !checkAuthRateLimit(req)) {
       return res.status(429).json({ error: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.' });
     }
 
@@ -156,6 +156,16 @@ export default async function handler(req, res) {
 
       const nextHash = hashPassword(newPassword);
       await query('UPDATE public.users SET password_hash = $1 WHERE id = $2', [nextHash, authUser.id]);
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === 'delete-account') {
+      const authUser = getAuthUser(req);
+      if (!authUser) {
+        return res.status(401).json({ error: 'Hesap silmek için giriş yapmalısınız.' });
+      }
+      await query('DELETE FROM public.users WHERE id = $1', [authUser.id]);
+      clearSessionCookie(res);
       return res.status(200).json({ ok: true });
     }
 

@@ -237,6 +237,7 @@ test('Custom branded 404.html, KVKK gizlilik.html, change-password API and og-co
   assert.ok(html404.includes('<main id="main-content">'), '404.html must include <main> landmark');
   const authApi = fs.readFileSync(path.join(ROOT, 'api/auth.js'), 'utf8');
   assert.ok(authApi.includes("action === 'change-password'"), 'api/auth.js missing change-password endpoint');
+  assert.ok(authApi.includes("action === 'delete-account'"), 'api/auth.js missing delete-account endpoint');
 });
 
 console.log(`\n${passed} tests passed.`);

@@ -421,7 +421,7 @@
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-dim);flex-shrink:0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </div>
-        <div class="settings-row" style="cursor:pointer;" onclick="closeSettingsModal();if(confirm('Hesabı silmek istediğinden emin misin? Bu işlem geri alınamaz!')) { doLogout(); location.reload(); }">
+        <div class="settings-row" style="cursor:pointer;" onclick="doDeleteAccount()">
           <div>
             <div class="settings-row-label danger-text">Hesabı Sil</div>
             <div class="settings-row-sub">Tüm verilerini kalıcı olarak sil</div>
@@ -691,5 +691,5 @@ initPage = async function() {
 };
 </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
-  <script src="assets/js/app.js?v=ac1ff1e1"></script>
+  <script src="assets/js/app.js?v=4c9afe6f"></script>
 </body></html>

@@ -2969,6 +2969,49 @@ let calMonth  = new Date().getMonth();
     };
 
     /* ════════════════════════════════════════════════════════
+       HESAP SİLME (KVKK — /api/auth?action=delete-account)
+    ════════════════════════════════════════════════════════ */
+    window.doDeleteAccount = async function() {
+      if (!confirm('Hesabını ve tüm ilişkili verilerini kalıcı olarak silmek istediğinden emin misin? Bu işlem geri alınamaz.')) return;
+      try {
+        const res = await fetch('/api/auth?action=delete-account', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete-account' }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(body.error || 'Hesap silinemedi. Lütfen tekrar giriş yapıp deneyin.');
+          return;
+        }
+        closeSettingsModal();
+        showToast('Hesabınız ve ilişkili verileriniz kalıcı olarak silindi.');
+        setTimeout(() => { location.href = '/'; }, 900);
+      } catch (e) {
+        showToast('Bağlantı hatası. Lütfen tekrar deneyin.');
+      }
+    };
+
+    /* ════════════════════════════════════════════════════════
+       OTOMATİK AKTİF SAYFA VURGUSU (.nav-active)
+    ════════════════════════════════════════════════════════ */
+    (function highlightActiveNav() {
+      const norm = (p) => {
+        let s = String(p || '/').replace(/\.html$/i, '').replace(/\/+$/, '');
+        return s === '' || s === '/index' ? '/' : s;
+      };
+      const cur = norm(location.pathname);
+      document.querySelectorAll('.nav-primary-links a, .drawer-links a').forEach((a) => {
+        const href = norm(a.getAttribute('href'));
+        if (href === cur) {
+          a.classList.add('nav-active');
+          a.setAttribute('aria-current', 'page');
+        }
+      });
+    })();
+
+    /* ════════════════════════════════════════════════════════
        21ST.DEV COMMAND PALETTE (⌘K / Ctrl+K) + LIVE DATA
     ════════════════════════════════════════════════════════ */
     let _cmdIdx = 0;
