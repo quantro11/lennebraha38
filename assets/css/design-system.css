@@ -1650,11 +1650,13 @@ body > section:first-of-type:not(.ed-band):not(.ed-closing-band):not(.ticker-str
 }
 
 @media (max-width: 520px) {
-  .nav-actions { gap: 0.4rem !important; }
-  .nav-cmd-btn { padding: 0 0.52rem !important; }
+  .nav-actions { gap: 0.35rem !important; }
+  .nav-cmd-btn { padding: 0 0.48rem !important; height: 34px !important; }
   .nav-cmd-kbd { display: none !important; }
-  .nav-user-badge { padding: 0.25rem 0.5rem !important; gap: 0.35rem !important; }
-  #nav-user-name { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.78rem; }
+  .nav-notif-btn { width: 34px !important; height: 34px !important; }
+  .hamburger { width: 36px !important; height: 36px !important; }
+  .nav-user-badge { padding: 0.22rem 0.45rem !important; gap: 0.3rem !important; }
+  #nav-user-name { max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.76rem; }
   header.hero.hero-stage { padding: 6.25rem 0 3.25rem !important; }
   .pw-mini-grid { grid-template-columns: 1fr; }
 }

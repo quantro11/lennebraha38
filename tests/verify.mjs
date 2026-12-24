@@ -179,7 +179,7 @@ test('Auth bootstrap runs after Part 2 and legacy doLogin/doRegister mocks canno
   assert.ok(!part2.includes('window.doRegister ='), 'Part 2 must not overwrite window.doRegister');
 });
 
-test('All inline button handlers across all 14 HTML pages resolve to defined functions', () => {
+test('All inline button handlers across all 15 HTML pages + 404 resolve to defined functions', () => {
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   const tbJs = fs.readFileSync(path.join(ROOT, 'assets/js/task-board.js'), 'utf8');
   const collectFuncs = (src) => {

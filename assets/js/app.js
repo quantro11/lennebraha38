@@ -1362,7 +1362,7 @@ async function initApp() {
       if (emptyMsg) {
         if (matched.length === 0 && activeIlanFilters.size > 0) {
           emptyMsg.style.display = 'block';
-          emptyMsg.innerHTML = '<div class="empty-icon">🔍</div><h4>Eşleşen ilan yok</h4><p>Seçili filtrelerle eşleşen ilan bulunamadı.</p><button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="resetIlanFilter()">Filtreleri Temizle</button>';
+          emptyMsg.innerHTML = '<div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h4>Eşleşen ilan yok</h4><p>Seçili filtrelerle eşleşen ilan bulunamadı.</p><button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="resetIlanFilter()">Filtreleri Temizle</button>';
         } else if (matched.length > 0) {
           emptyMsg.style.display = 'none';
         }
@@ -2519,22 +2519,22 @@ let calMonth  = new Date().getMonth();
               <div class="pdm-available-badge" style="background:${durumRenk}22;color:${durumRenk};border:1px solid ${durumRenk}44">${durum}</div>
             </div>
             <div class="pdm-bio">${escapeHtml(bio) || '<span style="color:var(--text-dim);font-style:italic;">Biyografi eklenmemiş.</span>'}</div>
-            ${ariyorum ? `<div class="profil-ariyor" style="margin-top:.7rem;"><span>🧲</span>${escapeHtml(ariyorum)}</div>` : ''}
+            ${ariyorum ? `<div class="profil-ariyor" style="margin-top:.7rem;">${escapeHtml(ariyorum)}</div>` : ''}
             ${skills.length ? `
-            <div class="pdm-section-title">Beceriler & Uzmanlıklar</div>
+            <div class="pdm-section-title">Beceriler &amp; Uzmanlıklar</div>
             <div class="pdm-skills">${skillHTML}</div>` : ''}
             <div class="pdm-section-title">Detaylar</div>
             <div class="pdm-info-grid">
               <div class="pdm-info-chip">
-                <div class="chip-icon">📍</div>
+                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
                 <div><div class="chip-label">Şehir</div><div class="chip-val">${escapeHtml(sehirRaw.replace('📍','').trim()) || '—'}</div></div>
               </div>
               <div class="pdm-info-chip">
-                <div class="chip-icon">⏰</div>
+                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                 <div><div class="chip-label">Haftalık Süre</div><div class="chip-val">${escapeHtml(saat) || '—'}</div></div>
               </div>
               ${alanLabel ? `<div class="pdm-info-chip" style="grid-column:1/-1;">
-                <div class="chip-icon">🎯</div>
+                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
                 <div><div class="chip-label">Alan</div><div class="chip-val">${escapeHtml(alanLabel)}</div></div>
               </div>` : ''}
             </div>
