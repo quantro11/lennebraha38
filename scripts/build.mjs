@@ -25,9 +25,9 @@ function minifyCss(css) {
 
 const PAGE_META = {
   index: {
-    title: 'Quantro · Türkiye Yarışma ve Takım Kurma Platformu',
+    title: 'Quantro ABS · Türkiye Yarışma ve Takım Kurma Platformu',
     description:
-      "Teknofest, TÜBİTAK, ICPC ve Kaggle için takımını kur, mentörünü seç, görevlerini yönet ve projeni büyüt.",
+      'Quantro ABS — Teknofest, TÜBİTAK, ACM-ICPC ve CTF için takımını kur, mentorunu seç, Kanban panosunda ilerle ve projeni büyüt.',
     path: '/',
     priority: '1.0',
   },
@@ -148,16 +148,24 @@ function renderHead(meta, hashes, opts = {}) {
     '@graph': [
       {
         '@type': 'Organization',
-        name: 'Quantro',
+        name: 'Quantro ABS',
+        alternateName: ['Quantro', 'Quantro ABS', 'quantroabs', 'ABS Yarışma Platformu'],
         url: baseUrl,
-        logo: `${baseUrl}/logo-beyaz.png`,
+        logo: `${baseUrl}/logo.png`,
+        sameAs: ['https://github.com/quantro11/lennebraha38'],
       },
       {
         '@type': 'WebSite',
-        name: 'Quantro',
+        name: 'Quantro ABS',
+        alternateName: ['Quantro', 'quantroabs'],
         url: baseUrl,
         inLanguage: 'tr-TR',
         description: meta.description,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${baseUrl}/ilanlar?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
       },
     ],
   });
@@ -167,13 +175,14 @@ function renderHead(meta, hashes, opts = {}) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escAttr(meta.description)}">
-  ${opts.noindex ? '<meta name="robots" content="noindex, follow">' : ''}
+  <meta name="keywords" content="Quantro ABS, quantroabs, Quantro, Teknofest takım kurma, TÜBİTAK 2209-A, ACM-ICPC, CTF, yarışma ekibi, mühendislik yarışmaları">
+  ${opts.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
   <meta name="theme-color" content="#FAF9F5">
   <title>${escAttr(meta.title)}</title>
   <link rel="canonical" href="${escAttr(canonical)}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:site_name" content="Quantro">
+  <meta property="og:site_name" content="Quantro ABS">
   <meta property="og:title" content="${escAttr(meta.title)}">
   <meta property="og:description" content="${escAttr(meta.description)}">
   <meta property="og:url" content="${escAttr(canonical)}">
