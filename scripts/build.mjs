@@ -225,6 +225,7 @@ function build() {
     apiClient: assetVer('assets/js/api-client.js'),
     configJs: assetVer('assets/js/config.js'),
     appJs: assetVer('assets/js/app.js'),
+    motionJs: assetVer('assets/js/apple-motion.js'),
   };
   const trMonths = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const now = new Date();
@@ -262,6 +263,7 @@ function build() {
       pageScript,
       `  <script src="assets/js/config.js?v=${hashes.configJs}"></script>`,
       `  <script src="assets/js/app.js?v=${hashes.appJs}"></script>`,
+      `  <script src="assets/js/apple-motion.js?v=${hashes.motionJs}" defer></script>`,
       '</body></html>\n',
     ]
       .filter(Boolean)
@@ -290,6 +292,7 @@ function build() {
       footerTpl.trimEnd(),
       `  <script src="assets/js/config.js?v=${hashes.configJs}"></script>`,
       `  <script src="assets/js/app.js?v=${hashes.appJs}"></script>`,
+      `  <script src="assets/js/apple-motion.js?v=${hashes.motionJs}" defer></script>`,
       '</body></html>\n',
     ].join('\n');
     fs.writeFileSync(path.join(ROOT, '404.html'), out404, 'utf8');

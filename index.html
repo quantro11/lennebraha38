@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/css/quantro.min.css?v=1b2f5f2e" as="style">
+  <link rel="preload" href="assets/css/quantro.min.css?v=6114107f" as="style">
   <link rel="preload" href="assets/js/app.js?v=1905b8eb" as="script">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=1b2f5f2e">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=6114107f">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -302,77 +302,91 @@
   <main id="main-content">
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ===== APPLE.COM EDGE-TO-EDGE ALTERNATING SHOWCASE STACK ===== -->
+  <!-- ===== APPLE.COM EDGE-TO-EDGE INTERACTIVE SHOWCASE STACK ===== -->
   <div class="apple-stack">
 
-    <!-- HERO TILE 1: FULL-BLEED APPLE PARCHMENT (#F5F5F7) -->
+    <!-- HERO TILE 1: FULL-BLEED APPLE PARCHMENT (#F5F5F7) + SPRING-PHYSICS DOT FIELD -->
     <header class="apple-hero-tile" id="hero-apple">
-      <div class="apple-eyebrow">Türkiye Yarışma ve Mühendislik Ağı · 2026</div>
-      <h1 class="apple-hero-title">Quantro ABS</h1>
-      <p class="apple-hero-sub">Yarışma ekibini kur. Projeni birlikte büyüt.</p>
-      <p class="apple-hero-note">Teknofest, TÜBİTAK, ACM-ICPC ve CTF kulvarları için tek çalışma alanı.</p>
-      <div class="apple-cta-row">
-        <a href="/ilanlar" class="apple-pill-primary">Aktif İlanları Keşfet</a>
-        <button type="button" class="apple-pill-outline" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
+      <canvas class="apple-interactive-canvas" data-theme="light" aria-hidden="true"></canvas>
+      <div class="apple-tile-inner">
+        <div class="apple-eyebrow">Türkiye Yarışma ve Mühendislik Ağı · 2026</div>
+        <h1 class="apple-hero-title">Quantro ABS</h1>
+        <p class="apple-hero-sub">Yarışma ekibini kur. Projeni birlikte büyüt.</p>
+        <p class="apple-hero-note">Teknofest, TÜBİTAK, ACM-ICPC ve CTF kulvarları için tek çalışma alanı.</p>
+        <div class="apple-cta-row">
+          <a href="/ilanlar" class="apple-pill-primary">Aktif İlanları Keşfet</a>
+          <button type="button" class="apple-pill-outline" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
+        </div>
       </div>
     </header>
 
-    <!-- HERO TILE 2: FULL-BLEED OBSIDIAN BLACK (#000000) -->
+    <!-- HERO TILE 2: FULL-BLEED OBSIDIAN BLACK (#000000) + LUMINOUS DOT FIELD -->
     <section class="apple-hero-tile apple-dark" id="kulvarlar" aria-label="Teknofest ve TÜBİTAK">
-      <div class="apple-eyebrow">2026 Sezonu</div>
-      <h2 class="apple-hero-title">Teknofest &amp; TÜBİTAK</h2>
-      <p class="apple-hero-sub">Doğru mühendislik rolleri. Tek platformda.</p>
-      <p class="apple-hero-note">Gömülü sistemler, yapay zeka, aviyonik, CAD ve algoritma ekipleri seni bekliyor.</p>
-      <div class="apple-cta-row">
-        <a href="/yarismalar" class="apple-pill-primary">Yarışmaları İncele</a>
-        <a href="/ilanlar" class="apple-pill-outline">İlanlara Göz At</a>
+      <canvas class="apple-interactive-canvas" data-theme="dark" aria-hidden="true"></canvas>
+      <div class="apple-tile-inner">
+        <div class="apple-eyebrow">2026 Sezonu</div>
+        <h2 class="apple-hero-title">Teknofest &amp; TÜBİTAK</h2>
+        <p class="apple-hero-sub">Doğru mühendislik rolleri. Tek platformda.</p>
+        <p class="apple-hero-note">Gömülü sistemler, yapay zeka, aviyonik, CAD ve algoritma ekipleri seni bekliyor.</p>
+        <div class="apple-cta-row">
+          <a href="/yarismalar" class="apple-pill-primary">Yarışmaları İncele</a>
+          <a href="/ilanlar" class="apple-pill-outline">İlanlara Göz At</a>
+        </div>
       </div>
     </section>
 
-    <!-- 2×2 APPLE PROMO TILE GRID (12px WHITE GUTTERS) -->
+    <!-- 2×2 APPLE PROMO TILE GRID (12px WHITE GUTTERS + SPECULAR SHEEN) -->
     <section class="apple-promo-grid" id="topluluk" aria-label="Platform modülleri">
       <!-- Tile 1: Light -->
       <div class="apple-promo-tile">
-        <h2 class="apple-promo-title">Takım İlanları</h2>
-        <p class="apple-promo-sub">Rolüne, şehrine ve yetenek setine göre açık ekipleri bul.</p>
-        <div class="apple-cta-row">
-          <a href="/ilanlar" class="apple-pill-primary">İlanları Gör</a>
-          <a href="/profiller" class="apple-pill-outline">Profiller</a>
+        <div class="apple-tile-inner">
+          <h2 class="apple-promo-title">Takım İlanları</h2>
+          <p class="apple-promo-sub">Rolüne, şehrine ve yetenek setine göre açık ekipleri bul.</p>
+          <div class="apple-cta-row">
+            <a href="/ilanlar" class="apple-pill-primary">İlanları Gör</a>
+            <a href="/profiller" class="apple-pill-outline">Profiller</a>
+          </div>
         </div>
       </div>
 
       <!-- Tile 2: Dark -->
       <div class="apple-promo-tile apple-dark">
-        <h2 class="apple-promo-title">Ekipler &amp; Kanban</h2>
-        <p class="apple-promo-sub">ÖTR ve KTR teslimlerini tek görev panosunda yönet.</p>
-        <div class="apple-cta-row">
-          <a href="/gorevler" class="apple-pill-primary">Panoyu Aç</a>
-          <a href="/takvim" class="apple-pill-outline">Takvim</a>
+        <div class="apple-tile-inner">
+          <h2 class="apple-promo-title">Ekipler &amp; Kanban</h2>
+          <p class="apple-promo-sub">ÖTR ve KTR teslimlerini tek görev panosunda yönet.</p>
+          <div class="apple-cta-row">
+            <a href="/gorevler" class="apple-pill-primary">Panoyu Aç</a>
+            <a href="/takvim" class="apple-pill-outline">Takvim</a>
+          </div>
         </div>
       </div>
 
       <!-- Tile 3: Dark -->
       <div class="apple-promo-tile apple-dark-alt">
-        <h2 class="apple-promo-title">Mentorluk Ağı</h2>
-        <p class="apple-promo-sub">Önceki sezon finalistlerinden teknik tasarım incelemesi al.</p>
-        <div class="apple-cta-row">
-          <a href="/mentorlar" class="apple-pill-primary">Mentorları Gör</a>
-          <a href="/forum" class="apple-pill-outline">Forum</a>
+        <div class="apple-tile-inner">
+          <h2 class="apple-promo-title">Mentorluk Ağı</h2>
+          <p class="apple-promo-sub">Önceki sezon finalistlerinden teknik tasarım incelemesi al.</p>
+          <div class="apple-cta-row">
+            <a href="/mentorlar" class="apple-pill-primary">Mentorları Gör</a>
+            <a href="/forum" class="apple-pill-outline">Forum</a>
+          </div>
         </div>
       </div>
 
       <!-- Tile 4: Light -->
       <div class="apple-promo-tile">
-        <h2 class="apple-promo-title">Proje Kuluçkası</h2>
-        <p class="apple-promo-sub">Yarışma sonrası projeni gerçek bir ürüne dönüştür.</p>
-        <div class="apple-cta-row">
-          <a href="/projeler" class="apple-pill-primary">Projeleri İncele</a>
-          <a href="/liderlik" class="apple-pill-outline">Liderlik</a>
+        <div class="apple-tile-inner">
+          <h2 class="apple-promo-title">Proje Kuluçkası</h2>
+          <p class="apple-promo-sub">Yarışma sonrası projeni gerçek bir ürüne dönüştür.</p>
+          <div class="apple-cta-row">
+            <a href="/projeler" class="apple-pill-primary">Projeleri İncele</a>
+            <a href="/liderlik" class="apple-pill-outline">Liderlik</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- APPLE STORE UTILITY GRID (LIVE METRICS) -->
+    <!-- APPLE STORE UTILITY GRID (LIVE METRICS + 3D APPLE CARD TILT) -->
     <section class="apple-store-band" aria-label="Canlı platform verileri">
       <div class="apple-store-head">
         <h2>Quantro Ağı. <span>Canlı platform verileri.</span></h2>
@@ -820,4 +834,5 @@
   </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
   <script src="assets/js/app.js?v=1905b8eb"></script>
+  <script src="assets/js/apple-motion.js?v=7b13ea16" defer></script>
 </body></html>

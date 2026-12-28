@@ -667,3 +667,122 @@ main#main-content { animation: pageFadeIn 0.25s ease both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ============================================================================
+   APPLE-GRADE CURSOR & MOUSE INTERACTION LAYER
+   ============================================================================ */
+#apple-cursor-ring,
+#apple-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#apple-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(29, 29, 31, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+#apple-cursor-ring.visible { opacity: 1; }
+#apple-cursor-ring.hover {
+  border-color: rgba(0, 113, 227, 0.72);
+  background: rgba(0, 113, 227, 0.1);
+}
+#apple-cursor-ring.on-dark {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+}
+#apple-cursor-ring.on-dark.hover {
+  border-color: rgba(41, 151, 255, 0.85);
+  background: rgba(41, 151, 255, 0.14);
+}
+
+#apple-cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0071e3;
+}
+#apple-cursor-dot.visible { opacity: 1; }
+#apple-cursor-dot.on-dark { background: #2997ff; }
+
+/* Interactive Canvas & Specular Sheen on Apple Tiles */
+.apple-hero-tile,
+.apple-promo-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-interactive-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.apple-hero-tile::before,
+.apple-promo-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 113, 227, 0.08), transparent 65%);
+  transition: opacity 0.3s ease;
+}
+.apple-hero-tile.apple-dark::before,
+.apple-promo-tile.apple-dark::before,
+.apple-promo-tile.apple-dark-alt::before {
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(41, 151, 255, 0.16), transparent 65%);
+}
+.apple-hero-tile:hover::before,
+.apple-promo-tile:hover::before {
+  opacity: 1;
+}
+
+.apple-tile-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Magnetic Pill Smooth Spring */
+.apple-pill-primary,
+.apple-pill-outline {
+  will-change: transform;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Apple Card 3D Tilt + Specular Glare */
+.apple-utility-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.apple-utility-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 113, 227, 0.1), transparent 68%);
+  transition: opacity 0.25s ease;
+}
+.apple-utility-card:hover::before { opacity: 1; }
+
