@@ -724,36 +724,158 @@ main#main-content { animation: pageFadeIn 0.25s ease both; }
 }
 
 #apple-cursor-ring {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1.5px solid rgba(29, 29, 31, 0.35);
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  border: 1.5px solid rgba(29, 29, 31, 0.34);
+  background: transparent;
 }
 #apple-cursor-ring.visible { opacity: 1; }
 #apple-cursor-ring.hover {
-  border-color: rgba(0, 113, 227, 0.72);
-  background: rgba(0, 113, 227, 0.1);
+  border-color: rgba(29, 29, 31, 0.7);
+  background: rgba(29, 29, 31, 0.05);
 }
 #apple-cursor-ring.on-dark {
-  border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.44);
+  background: transparent;
 }
 #apple-cursor-ring.on-dark.hover {
-  border-color: rgba(41, 151, 255, 0.85);
-  background: rgba(41, 151, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 #apple-cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: #0071e3;
+  background: #1d1d1f;
 }
 #apple-cursor-dot.visible { opacity: 1; }
-#apple-cursor-dot.on-dark { background: #2997ff; }
+#apple-cursor-dot.on-dark { background: #ffffff; }
+
+/* Premium Monochrome SF-Symbol Style Inline SVG Icons */
+.q-svg-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Iconic Apple.com Announcement Ribbon */
+.apple-ribbon {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8ed;
+  padding: 11px 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: #1d1d1f;
+  line-height: 1.38;
+}
+.apple-ribbon a {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.apple-ribbon a:hover { text-decoration: underline; }
+
+/* Apple.com Floating Hardware/UI Product Showcase Frame inside Hero Tiles */
+.apple-stage-frame {
+  width: min(860px, 100%);
+  margin-top: 44px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  box-shadow: 3px 10px 36px rgba(0, 0, 0, 0.11);
+  overflow: hidden;
+  text-align: left;
+}
+.apple-dark .apple-stage-frame {
+  background: #161617;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.asf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fbfbfd;
+  font-size: 12px;
+  color: #6e6e73;
+}
+.apple-dark .asf-bar {
+  background: #1d1d1f;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  color: #a1a1a6;
+}
+
+.asf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.06);
+}
+.apple-dark .asf-grid { background: rgba(255, 255, 255, 0.08); }
+@media (max-width: 680px) { .asf-grid { grid-template-columns: 1fr; } }
+
+.asf-cell {
+  background: #ffffff;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.apple-dark .asf-cell { background: #161617; }
+
+.asf-k {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6e6e73;
+}
+.apple-dark .asf-k { color: #86868b; }
+
+.asf-v {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: -0.015em;
+}
+.apple-dark .asf-v { color: #f5f5f7; }
+
+.asf-sub {
+  font-size: 13px;
+  color: #6e6e73;
+  line-height: 1.4;
+}
+.apple-dark .asf-sub { color: #a1a1a6; }
+
+/* Apple Promo Tile Minimal Glyph */
+.apple-tile-glyph {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  color: #1d1d1f;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.apple-dark .apple-tile-glyph,
+.apple-dark-alt .apple-tile-glyph { color: #f5f5f7; }
 
 /* Interactive Canvas & Specular Sheen on Apple Tiles */
 .apple-hero-tile,

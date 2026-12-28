@@ -21,10 +21,10 @@ function escapeHtml(str) {
 }
 
 const EKIP_EMOJILER = {
-  'genel': '👥', 'teknofest': '🚀', 'tubitak': '🔬',
-  'yazilim': '💻', 'siber': '🔐', 'tasarim': '🎨'
+  'genel': '', 'teknofest': '', 'tubitak': '',
+  'yazilim': '', 'siber': '', 'tasarim': ''
 };
-const ekipEmoji = (k) => EKIP_EMOJILER[k] || '👥';
+const ekipEmoji = (k) => EKIP_EMOJILER[k] || '';
 
 // ===== EKIP CRUD =====
 async function loadEkipler() {
@@ -63,7 +63,7 @@ function renderEkipList() {
   if (!grid) return;
 
   if (!currentUserEmail) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-dim);padding:2rem;">Görev ve ekip yönetimi için giriş yapmalısın. 👆</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-dim);padding:2rem;">Görev ve ekip yönetimi için giriş yapmalısın. </div>';
     return;
   }
 
@@ -74,16 +74,16 @@ function renderEkipList() {
 
   grid.innerHTML = allEkipler.map(e => {
     const uyeler = allUyeler[e.id] || [];
-    const liderRozeti = isEkipLider(e) ? ' <span class="ekip-lider-badge" title="Takım lideri">👑</span>' : '';
+    const liderRozeti = isEkipLider(e) ? ' <span class="ekip-lider-badge"title="Takım lideri"></span>' : '';
     const uyeCipleri = [
-      `<span class="ekip-uye-chip lider-chip" title="${escapeHtml(e.olusturan_email)}">${escapeHtml((e.olusturan_email || 'Lider').substring(0, 2).toUpperCase())}</span>`,
-      ...uyeler.slice(0, 2).map(u => `<span class="ekip-uye-chip" title="${escapeHtml(u.kullanici_email)}">${escapeHtml(u.kullanici_email.substring(0, 2).toUpperCase())}</span>`)
+      `<span class="ekip-uye-chip lider-chip"title="${escapeHtml(e.olusturan_email)}">${escapeHtml((e.olusturan_email || 'Lider').substring(0, 2).toUpperCase())}</span>`,
+      ...uyeler.slice(0, 2).map(u => `<span class="ekip-uye-chip"title="${escapeHtml(u.kullanici_email)}">${escapeHtml(u.kullanici_email.substring(0, 2).toUpperCase())}</span>`)
     ];
     if (uyeler.length > 2) uyeCipleri.push(`<span class="ekip-uye-chip">+${uyeler.length - 2}</span>`);
     const renk = e.renk || '#7c5cff';
-    const liderIyi = liderRozeti === ' 👑';
+    const liderIyi = liderRozeti === ' ';
     return `
-    <div class="ekip-card" onclick="openEkipDetail(${e.id})" style="border-left:4px solid ${renk};">
+    <div class="ekip-card"onclick="openEkipDetail(${e.id})"style="border-left:4px solid ${renk};">
       <div class="ekip-card-header">
         <span class="ekip-emoji">${ekipEmoji(e.kategori)}</span>
         <span class="ekip-badge">${escapeHtml(e.durum || 'Açık')}</span>
@@ -97,9 +97,9 @@ function renderEkipList() {
       </div>
       <div class="ekip-uye-list">${uyeCipleri.join('')}</div>
       <div style="margin-top:0.8rem;display:flex;gap:0.5rem;">
-        ${isEkipLider(e) ? `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openDavetModal(${e.id})" style="flex:1">✉️ Davet Et</button>` : '<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openEkipDetail(' + e.id + ')" style="flex:1">Detay</button>'}
-        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();filterByEkip(${e.id})" style="flex:1">Görevler</button>
-        ${isEkipLider(e) ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openEkipDuzenle(${e.id})" title="Ekip Düzenle">✏️</button>` : ''}
+        ${isEkipLider(e) ? `<button class="btn btn-primary btn-sm"onclick="event.stopPropagation();openDavetModal(${e.id})"style="flex:1"> Davet Et</button>` : '<button class="btn btn-ghost btn-sm"onclick="event.stopPropagation();openEkipDetail(' + e.id + ')"style="flex:1">Detay</button>'}
+        <button class="btn btn-ghost btn-sm"onclick="event.stopPropagation();filterByEkip(${e.id})"style="flex:1">Görevler</button>
+        ${isEkipLider(e) ? `<button class="btn btn-ghost btn-sm"onclick="event.stopPropagation();openEkipDuzenle(${e.id})"title="Ekip Düzenle"></button>` : ''}
       </div>
     </div>
   `;
@@ -118,7 +118,7 @@ function openEkipDetail(ekipId) {
 
   content.innerHTML = `
     <div class="gd-header">
-      <h3>${ekipEmoji(e.kategori)} ${escapeHtml(e.isim)} ${lider ? '👑' : ''}</h3>
+      <h3>${ekipEmoji(e.kategori)} ${escapeHtml(e.isim)} ${lider ? '' : ''}</h3>
       <span class="ekip-badge">${escapeHtml(e.durum || 'Açık')}</span>
     </div>
     <div class="gd-meta">
@@ -127,31 +127,31 @@ function openEkipDetail(ekipId) {
       <span>${escapeHtml(e.olusturan_email || '')}</span>
     </div>
     <div class="gd-aciklama">${escapeHtml(e.aciklama) || '<em>Açıklama yok</em>'}</div>
-    ${e.slogan ? `<div style="margin-top:0.4rem;font-size:0.85rem;font-weight:700;color:${e.renk || '#7c5cff'};">✨ ${escapeHtml(e.slogan)}</div>` : ''}
+    ${e.slogan ? `<div style="margin-top:0.4rem;font-size:0.85rem;font-weight:700;color:${e.renk || '#7c5cff'};"> ${escapeHtml(e.slogan)}</div>` : ''}
     <div style="margin:1rem 0 0.5rem;font-size:0.8rem;font-weight:700;color:var(--text-dim);">ÜYELER</div>
     <div class="ekip-detay-uyeler">
-      <div class="ekip-detay-uye"><span class="ekip-avatar">👑</span><span style="flex:1">${escapeHtml(e.olusturan_email)}</span><span class="ekip-rol">Lider</span>
-        ${lider && uyeler.length > 0 ? `<button class="btn btn-ghost btn-sm" onclick="lideriDevret(${e.id})" title="Liderliği devret">🔄 Devret</button>` : ''}
+      <div class="ekip-detay-uye"><span class="ekip-avatar"></span><span style="flex:1">${escapeHtml(e.olusturan_email)}</span><span class="ekip-rol">Lider</span>
+        ${lider && uyeler.length > 0 ? `<button class="btn btn-ghost btn-sm"onclick="lideriDevret(${e.id})"title="Liderliği devret"> Devret</button>` : ''}
       </div>
       ${uyeler.map(u => `
         <div class="ekip-detay-uye"><span class="ekip-avatar">${escapeHtml(u.kullanici_email.substring(0, 2).toUpperCase())}</span><span style="flex:1">${escapeHtml(u.kullanici_email)}</span><span class="ekip-rol">Üye</span>
-          ${lider ? `<button class="btn btn-ghost btn-sm" onclick="uyeCikar(${e.id},'${escapeHtml(u.kullanici_email)}')" title="Üyeyi çıkar">✖</button>` : ''}
+          ${lider ? `<button class="btn btn-ghost btn-sm"onclick="uyeCikar(${e.id},'${escapeHtml(u.kullanici_email)}')"title="Üyeyi çıkar">✖</button>` : ''}
         </div>
       `).join('')}
       ${uyeler.length === 0 ? '<div style="color:var(--text-dim);font-size:0.85rem;">Henüz üye yok. Üyeleri davet etmeye başla!</div>' : ''}
     </div>
     <div style="margin:1rem 0 0.5rem;font-size:0.8rem;font-weight:700;color:var(--text-dim);">DUYURULAR</div>
-    <div id="ekip-duyurular-listesi" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.6rem;"><div style="color:var(--text-dim);font-size:0.85rem;">Yükleniyor...</div></div>
-    <div id="duyuru-form" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;${lider ? '' : 'display:none;'}">
-      <input type="text" id="duyuru-baslik" class="form-control" placeholder="Duyuru başlığı">
-      <input type="text" id="duyuru-icerik" class="form-control" placeholder="Duyuru içeriği">
-      <button class="btn btn-ghost btn-sm" onclick="duyuruEkle(${e.id})">📢 Duyuru Paylaş</button>
+    <div id="ekip-duyurular-listesi"style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.6rem;"><div style="color:var(--text-dim);font-size:0.85rem;">Yükleniyor...</div></div>
+    <div id="duyuru-form"style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;${lider ? '' : 'display:none;'}">
+      <input type="text"id="duyuru-baslik"class="form-control"placeholder="Duyuru başlığı">
+      <input type="text"id="duyuru-icerik"class="form-control"placeholder="Duyuru içeriği">
+      <button class="btn btn-ghost btn-sm"onclick="duyuruEkle(${e.id})"> Duyuru Paylaş</button>
     </div>
-    ${lider ? '<div style="margin:1rem 0 0.5rem;font-size:0.8rem;font-weight:700;color:var(--text-dim);" id="davetler-baslik">BEKLEYEN DAVETLER</div><div id="ekip-davetler-listesi" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;"><div style="color:var(--text-dim);font-size:0.85rem;">Yükleniyor...</div></div>' : ''}
-    <div class="gd-actions" style="padding-top:1rem;border-top:1px solid var(--border);">
-      ${lider ? `<button class="btn btn-primary" style="flex:1" onclick="closeModal('ekip-detay-modal');openDavetModal(${e.id})">✉️ Üye Davet Et</button>` : ''}
-      ${lider ? `<button class="btn btn-ghost" style="flex:1" onclick="openEkipDuzenle(${e.id})">✏️ Düzenle</button>` : ''}
-      <button class="btn btn-ghost" style="flex:1" onclick="filterByEkip(${e.id});closeModal('ekip-detay-modal')">Görevleri Gör</button>
+    ${lider ? '<div style="margin:1rem 0 0.5rem;font-size:0.8rem;font-weight:700;color:var(--text-dim);"id="davetler-baslik">BEKLEYEN DAVETLER</div><div id="ekip-davetler-listesi"style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;"><div style="color:var(--text-dim);font-size:0.85rem;">Yükleniyor...</div></div>' : ''}
+    <div class="gd-actions"style="padding-top:1rem;border-top:1px solid var(--border);">
+      ${lider ? `<button class="btn btn-primary"style="flex:1"onclick="closeModal('ekip-detay-modal');openDavetModal(${e.id})"> Üye Davet Et</button>` : ''}
+      ${lider ? `<button class="btn btn-ghost"style="flex:1"onclick="openEkipDuzenle(${e.id})"> Düzenle</button>` : ''}
+      <button class="btn btn-ghost"style="flex:1"onclick="filterByEkip(${e.id});closeModal('ekip-detay-modal')">Görevleri Gör</button>
     </div>
   `;
   modal.classList.add('open');
@@ -181,14 +181,14 @@ async function renderEkipDuyurulari(ekipId) {
   }
   if (!data || !data.length) { liste.innerHTML = '<div style="color:var(--text-dim);font-size:0.85rem;">Henüz duyuru yok.</div>'; return; }
   liste.innerHTML = data.map(d => `
-    <div class="ekip-detay-uye" style="align-items:flex-start;">
-      <span class="ekip-avatar">📢</span>
+    <div class="ekip-detay-uye"style="align-items:flex-start;">
+      <span class="ekip-avatar"></span>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:0.85rem;">${escapeHtml(d.baslik)}</div>
         ${d.icerik ? `<div style="font-size:0.8rem;color:var(--text-dim);word-break:break-word;">${escapeHtml(d.icerik)}</div>` : ''}
         <div style="font-size:0.7rem;color:var(--text-dim);margin-top:0.2rem;">${escapeHtml(d.yazar_email || '')} • ${new Date(d.olusturulma_tarihi).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>
       </div>
-      ${isEkipLider(allEkipler.find(x => x.id === ekipId)) ? `<button class="btn btn-ghost btn-sm" onclick="duyuruSil(${d.id},${ekipId})" title="Duyuruyu sil">✖</button>` : ''}
+      ${isEkipLider(allEkipler.find(x => x.id === ekipId)) ? `<button class="btn btn-ghost btn-sm"onclick="duyuruSil(${d.id},${ekipId})"title="Duyuruyu sil">✖</button>` : ''}
     </div>
   `).join('');
 }
@@ -203,7 +203,7 @@ async function duyuruEkle(ekipId) {
     ekip_id: ekipId, baslik, icerik: icerik || '', yazar_email: session.user.email
   });
   if (error) { console.error(error.message); showToast('Duyuru yayınlanamadı: ' + error.message); return; }
-  showToast('📢 Duyuru paylaşıldı!');
+  showToast('Duyuru paylaşıldı!');
   const b = document.getElementById('duyuru-baslik'); if (b) b.value = '';
   const i = document.getElementById('duyuru-icerik'); if (i) i.value = '';
   renderEkipDuyurulari(ekipId);
@@ -250,7 +250,7 @@ async function lideriDevret(ekipId) {
     kullanici_id: session.user.id, rol: 'üye'
   });
   if (insErr) { console.error(insErr.message); showToast('Devredilemedi: ' + insErr.message); return; }
-  showToast('👑 Liderlik devredildi!');
+  showToast('Liderlik devredildi!');
   await loadEkipler();
   openEkipDetail(ekipId);
 }
@@ -269,21 +269,21 @@ function openEkipDuzenle(ekipId) {
   content.innerHTML = `
     <div class="gd-header">
       <h3>${ekipEmoji(e.kategori)} Ekip Düzenle</h3>
-      <button class="ef-kapat" onclick="closeModal('ekip-detay-modal')" title="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <button class="ef-kapat"onclick="closeModal('ekip-detay-modal')"title="Kapat"><svg width="12"height="12"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"><line x1="18"y1="6"x2="6"y2="18"/><line x1="6"y1="6"x2="18"y2="18"/></svg></button>
     </div>
-    <form class="ef-form" onsubmit="event.preventDefault();kaydetEkipDuzenle(${e.id})">
+    <form class="ef-form"onsubmit="event.preventDefault();kaydetEkipDuzenle(${e.id})">
       <div class="ef-field">
-        <label class="ef-label" for="duzenle-isim">Ekip Adı</label>
-        <input type="text" id="duzenle-isim" class="form-control" value="${escapeHtml(e.isim)}" placeholder="Ekip adı" required>
+        <label class="ef-label"for="duzenle-isim">Ekip Adı</label>
+        <input type="text"id="duzenle-isim"class="form-control"value="${escapeHtml(e.isim)}"placeholder="Ekip adı"required>
       </div>
       <div class="ef-row">
         <div class="ef-field">
-          <label class="ef-label" for="duzenle-kategori">Kategori</label>
-          <select id="duzenle-kategori" class="form-control">${kategoriOptions}</select>
+          <label class="ef-label"for="duzenle-kategori">Kategori</label>
+          <select id="duzenle-kategori"class="form-control">${kategoriOptions}</select>
         </div>
         <div class="ef-field">
-          <label class="ef-label" for="duzenle-durum">Durum</label>
-          <select id="duzenle-durum" class="form-control">
+          <label class="ef-label"for="duzenle-durum">Durum</label>
+          <select id="duzenle-durum"class="form-control">
             <option value="Açık" ${(e.durum || 'Açık') === 'Açık' ? 'selected' : ''}>Açık</option>
             <option value="Kapalı" ${(e.durum || 'Açık') === 'Kapalı' ? 'selected' : ''}>Kapalı</option>
           </select>
@@ -293,26 +293,26 @@ function openEkipDuzenle(ekipId) {
         <div class="ef-field">
           <label class="ef-label">Ekip Rengi</label>
           <div class="ef-renk">
-            <input type="color" id="duzenle-renk" value="${e.renk || '#7c5cff'}" oninput="document.getElementById('duzenle-renk-hex').textContent=this.value">
-            <span class="ef-renk-hex" id="duzenle-renk-hex">${e.renk || '#7c5cff'}</span>
+            <input type="color"id="duzenle-renk"value="${e.renk || '#7c5cff'}"oninput="document.getElementById('duzenle-renk-hex').textContent=this.value">
+            <span class="ef-renk-hex"id="duzenle-renk-hex">${e.renk || '#7c5cff'}</span>
           </div>
         </div>
         <div class="ef-field">
-          <label class="ef-label" for="duzenle-maxuye">Kontenjan (Max Üye)</label>
-          <input type="number" id="duzenle-maxuye" class="form-control" min="1" max="50" value="${e.max_uye || 10}">
+          <label class="ef-label"for="duzenle-maxuye">Kontenjan (Max Üye)</label>
+          <input type="number"id="duzenle-maxuye"class="form-control"min="1"max="50"value="${e.max_uye || 10}">
         </div>
       </div>
       <div class="ef-field">
-        <label class="ef-label" for="duzenle-slogan">Slogan</label>
-        <input type="text" id="duzenle-slogan" class="form-control" value="${escapeHtml(e.slogan || '')}" placeholder="Ekibin sloganı (opsiyonel)">
+        <label class="ef-label"for="duzenle-slogan">Slogan</label>
+        <input type="text"id="duzenle-slogan"class="form-control"value="${escapeHtml(e.slogan || '')}"placeholder="Ekibin sloganı (opsiyonel)">
       </div>
       <div class="ef-field">
-        <label class="ef-label" for="duzenle-aciklama">Açıklama</label>
-        <textarea id="duzenle-aciklama" class="form-control" rows="3" style="min-height:90px;" placeholder="Ekip hakkında kısa açıklama">${escapeHtml(e.aciklama || '')}</textarea>
+        <label class="ef-label"for="duzenle-aciklama">Açıklama</label>
+        <textarea id="duzenle-aciklama"class="form-control"rows="3"style="min-height:90px;"placeholder="Ekip hakkında kısa açıklama">${escapeHtml(e.aciklama || '')}</textarea>
       </div>
       <div class="ef-footer">
-        <button type="submit" class="btn btn-primary" style="flex:1">💾 Kaydet</button>
-        <button type="button" class="btn btn-ghost" style="flex:1" onclick="openEkipDetail(${e.id})">İptal</button>
+        <button type="submit"class="btn btn-primary"style="flex:1"> Kaydet</button>
+        <button type="button"class="btn btn-ghost"style="flex:1"onclick="openEkipDetail(${e.id})">İptal</button>
       </div>
     </form>
   `;
@@ -337,7 +337,7 @@ async function kaydetEkipDuzenle(ekipId) {
   }
   if (error) { console.error(error.message); showToast('Güncellenemedi: ' + error.message); return; }
 
-  showToast('✅ Ekip güncellendi!');
+  showToast('Ekip güncellendi!');
   await loadEkipler();
   openEkipDetail(ekipId);
 }
@@ -356,16 +356,16 @@ async function renderEkipDavetleri(ekipId) {
   if (baslik) baslik.style.display = '';
   liste.innerHTML = bekleyen.map(d => `
     <div class="ekip-detay-uye">
-      <span class="ekip-avatar">✉️</span>
+      <span class="ekip-avatar"></span>
       <span style="flex:1">${escapeHtml(d.email)}</span>
       <span class="ekip-rol">Bekliyor</span>
-      <button class="btn btn-ghost btn-sm" title="Linki kopyala" data-invite-link="${escapeHtml(window.location.origin + window.location.pathname + '?davet=' + encodeURIComponent(d.token))}" onclick="event.stopPropagation();kopyalaDavetLinkiBasit(this.dataset.inviteLink)">📋</button>
+      <button class="btn btn-ghost btn-sm"title="Linki kopyala"data-invite-link="${escapeHtml(window.location.origin + window.location.pathname + '?davet=' + encodeURIComponent(d.token))}"onclick="event.stopPropagation();kopyalaDavetLinkiBasit(this.dataset.inviteLink)"></button>
     </div>
   `).join('');
 }
 
 function kopyalaDavetLinkiBasit(link) {
-  const done = () => showToast('📋 Davet linki kopyalandı!');
+  const done = () => showToast('Davet linki kopyalandı!');
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(link).then(done).catch(() => fallbackCopy(link, done));
   else fallbackCopy(link, done);
 }
@@ -390,7 +390,7 @@ let sonGonderimEmail = null;
 function kopyalaDavetLinki() {
   const link = document.getElementById('davet-link')?.value;
   if (!link) return;
-  const done = () => showToast('📋 Davet linki kopyalandı!');
+  const done = () => showToast('Davet linki kopyalandı!');
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(link).then(done).catch(() => fallbackCopy(link, done));
   } else fallbackCopy(link, done);
@@ -453,9 +453,9 @@ async function sendDavet() {
 
   // Gmail compose baglantisi: butona tiklayinca adres/mesaj dolu sekilde Gmail'e yonlendirir
   davetGmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email)
-    + '&su=' + encodeURIComponent(`[Quantro] "${ekip.isim}" takımına davet edildin 🚀`)
+    + '&su=' + encodeURIComponent(`[Quantro] "${ekip.isim}"takımına davet edildin `)
     + '&body=' + encodeURIComponent(
-        `Merhaba,\n\n"${ekip.isim}" takımına davet edildin!\n\nEkibe katılmak için aşağıdaki linke tıkla:\n${link}\n\nBu link sadece senin e-postan için geçerlidir.\n\n— ${session.user.email}`
+        `Merhaba,\n\n"${ekip.isim}"takımına davet edildin!\n\nEkibe katılmak için aşağıdaki linke tıkla:\n${link}\n\nBu link sadece senin e-postan için geçerlidir.\n\n— ${session.user.email}`
       );
   sonGonderimEmail = email;
 
@@ -501,7 +501,7 @@ async function showDavetKabulModal(token) {
   if (!modal || !content) return;
   content.innerHTML = `
     <div style="text-align:center;padding:0.5rem 0;">
-      <div style="font-size:2.5rem;margin-bottom:0.5rem;">🤝</div>
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;"></div>
       <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.5rem;">${escapeHtml(davet.ekipler?.isim || 'Takım')} takımına davetlisin!</h3>
       <p style="color:var(--text-dim);font-size:0.9rem;">${escapeHtml(davet.davet_eden_email || 'Takım lideri')} seni ekibine davet etti. Kabul ederek ${escapeHtml(davet.ekipler?.isim || '')} panosundaki görevleri görebilirsin.</p>
       <p style="color:var(--text-dim);font-size:0.8rem;margin-top:0.5rem;">Davet: <strong>${escapeHtml(davet.email)}</strong> — giriş yaptığın hesabın e-postasıyla aynı olmalı.</p>
@@ -523,7 +523,7 @@ async function acceptDavet() {
     if (error) throw error;
     pendingDavetToken = null;
     closeModal('davet-kabul-modal');
-    showToast(data === 'zaten_uye' ? 'Zaten bu ekiptesin!' : '🎉 Takıma katıldın!');
+    showToast(data === 'zaten_uye' ? 'Zaten bu ekiptesin!' : 'Takıma katıldın!');
     if (data !== 'zaten_uye') xpEkle('ekip-katil', 30);
     await loadEkipler();
     await loadGorevler(currentEkipFilter);
@@ -627,9 +627,7 @@ function renderKanbanBoard() {
     const countEl = document.getElementById('count-' + durum);
     if (countEl) countEl.textContent = gorevler.length;
     el.innerHTML = gorevler.map(g => `
-      <div class="gorev-card" draggable="true" data-id="${g.id}"
-           ondragstart="dragStart(event)" ondragend="dragEnd(event)"
-           onclick="openGorevDetail(${g.id})">
+      <div class="gorev-card"draggable="true"data-id="${g.id}"ondragstart="dragStart(event)"ondragend="dragEnd(event)"onclick="openGorevDetail(${g.id})">
         <div class="gorev-card-header">
           <span class="gorev-oncelik oncelik-${g.oncelik || 'orta'}">${oncelikEmoji(g.oncelik)} ${oncelikText(g.oncelik)}</span>
           ${g.son_tarih ? `<span class="gorev-tarih">${new Date(g.son_tarih).toLocaleDateString('tr-TR')}</span>` : ''}
@@ -640,7 +638,7 @@ function renderKanbanBoard() {
           <div class="gorev-etiketler">
             ${(g.etiketler || '').split(',').filter(Boolean).map(t => `<span class="gorev-etiket">${escapeHtml(t.trim())}</span>`).join('')}
           </div>
-          ${g.atanan_email ? `<span class="gorev-avatar" title="${escapeHtml(g.atanan_email)}">${escapeHtml(g.atanan_email.substring(0,2).toUpperCase())}</span>` : ''}
+          ${g.atanan_email ? `<span class="gorev-avatar"title="${escapeHtml(g.atanan_email)}">${escapeHtml(g.atanan_email.substring(0,2).toUpperCase())}</span>` : ''}
         </div>
       </div>
     `).join('') + (gorevler.length ? '' : '<div class="gorev-bos">Burada görev yok — sürükle ya da ekle.</div>');
@@ -648,7 +646,7 @@ function renderKanbanBoard() {
   });
 }
 
-function oncelikEmoji(p) { return { acil: '🚨', yuksek: '🔴', orta: '🟡', dusuk: '🟢' }[p] || '🟡'; }
+function oncelikEmoji(p) { return { acil: '', yuksek: '', orta: '', dusuk: '' }[p] || ''; }
 function oncelikText(p) { return { acil: 'Acil', yuksek: 'Yüksek', orta: 'Orta', dusuk: 'Düşük' }[p] || 'Orta'; }
 
 // Drag & Drop
@@ -749,13 +747,13 @@ async function openGorevDetail(id) {
       ${(g.etiketler || '').split(',').filter(Boolean).map(t => `<span class="gorev-etiket">${escapeHtml(t.trim())}</span>`).join('')}
     </div>
     <div class="gd-actions">
-      <select id="gd-durum" onchange="updateGorevDurum(${g.id}, this.value)" class="form-control" style="flex:1">
+      <select id="gd-durum"onchange="updateGorevDurum(${g.id}, this.value)"class="form-control"style="flex:1">
         <option value="yapilacak" ${g.durum==='yapilacak'?'selected':''}>Yapılacak</option>
         <option value="devam" ${g.durum==='devam'?'selected':''}>Devam Ediyor</option>
         <option value="kontrol" ${g.durum==='kontrol'?'selected':''}>Kontrolde</option>
         <option value="tamamlandi" ${g.durum==='tamamlandi'?'selected':''}>Tamamlandı</option>
       </select>
-      <button class="btn btn-ghost btn-sm" style="color:#f87171" onclick="deleteGorev(${g.id});closeModal('gorev-detay-modal')">Sil</button>
+      <button class="btn btn-ghost btn-sm"style="color:#f87171"onclick="deleteGorev(${g.id});closeModal('gorev-detay-modal')">Sil</button>
     </div>
   `;
 

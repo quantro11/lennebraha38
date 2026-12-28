@@ -20,7 +20,7 @@
 <script>
 function dogrulaTokenKontrol() {
   const token = document.getElementById('dogrula-token')?.value?.trim();
-  if (!token) { showToast('⚠️ Token girin!'); return; }
+  if (!token) { showToast(' Token girin!'); return; }
   sertifikaDogrula(token);
 }
 window.dogrulaTokenKontrol = dogrulaTokenKontrol;

@@ -86,7 +86,7 @@ function showAuthFeedback(message, isSuccess) {
     el.classList.add('show');
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-  if (typeof showToast === 'function') showToast((isSuccess ? '✅ ' : '⚠️ ') + message);
+  if (typeof showToast === 'function') showToast((isSuccess ? ' ' : ' ') + message);
 }
 
 function translateAuthError(msg) {
@@ -171,7 +171,7 @@ async function loadIlanlar() {
 function createIlanCardElement(ilan, currentUserEmail) {
   const isOwner = currentUserEmail && ilan.kullanici_email === currentUserEmail;
   const badgeClass = { 'Açık': 'badge-acik', 'Yeni': 'badge-yeni', 'Son Gün': 'badge-yakin' }[ilan.durum] || 'badge-yakin';
-  const tipEmoji = ilan.emoji || { 'takim': '🤝', 'proje': '🚀', 'mentor': '🎓' }[ilan.ilan_tipi] || '📌';
+  const tipEmoji = ilan.emoji || { 'takim': '', 'proje': '', 'mentor': '' }[ilan.ilan_tipi] || '';
   const card = document.createElement('div');
   card.className = 'ilan-card';
   const sehir = sehirLabel(ilan.sehir);
@@ -194,9 +194,9 @@ function createIlanCardElement(ilan, currentUserEmail) {
     '<div class="ilan-card-tags">'+tags+'</div>'+
     '<div class="ilan-card-meta"><span>'+escapeHtml(sehir)+'</span><span>'+escapeHtml(ilan.kisi||'1 Kişi')+'</span></div>'+
     '<div style="display:flex;gap:0.45rem;align-items:center;margin-top:0.4rem;">'+
-    (isOwner ? '<button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="event.stopPropagation();deleteIlanCard(this)" title="İlanı sil"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>Sil</button>'
-      : '<button class="btn btn-ghost btn-sm" data-ilan-adi="'+escapeHtml(ilan.baslik||'')+'" onclick="event.stopPropagation();handleBasvur(this, this.dataset.ilanAdi)" title="Bu ilana başvur">Başvur →</button>')+
-    '<button type="button" class="btn btn-ghost btn-sm save-ilan-btn'+(isSaved?' saved':'')+'" data-id="'+escapeHtml(String(ilan.id))+'" onclick="event.stopPropagation();toggleSaveIlan(this.dataset.id, this)" aria-label="İlanı kaydet">'+(isSaved?'Kaydedildi':'Kaydet')+'</button>'+
+    (isOwner ? '<button class="btn btn-ghost btn-sm"style="color:#991b1b;border-color:#fecaca;"onclick="event.stopPropagation();deleteIlanCard(this)"title="İlanı sil"><svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>Sil</button>'
+      : '<button class="btn btn-ghost btn-sm"data-ilan-adi="'+escapeHtml(ilan.baslik||'')+'"onclick="event.stopPropagation();handleBasvur(this, this.dataset.ilanAdi)"title="Bu ilana başvur">Başvur →</button>')+
+    '<button type="button"class="btn btn-ghost btn-sm save-ilan-btn'+(isSaved?'saved':'')+'"data-id="'+escapeHtml(String(ilan.id))+'"onclick="event.stopPropagation();toggleSaveIlan(this.dataset.id, this)"aria-label="İlanı kaydet">'+(isSaved?'Kaydedildi':'Kaydet')+'</button>'+
     '</div>';
   return card;
 }
@@ -231,7 +231,7 @@ function overrideIlanFunctions() {
     if (!session) { if (typeof showToast==='function') showToast('İlan yayınlamak için önce giriş yapmalısın!'); return; }
     const tipKey = window._ilanTip || 'takim';
     const tipLabel = { 'takim': 'Takım Üyesi', 'mentor': 'Mentör', 'ortak': 'Proje Ortağı' }[tipKey] || 'Takım Üyesi';
-    const tipEmoji = { 'takim': '🤝', 'mentor': '🎓', 'ortak': '🚀' }[tipKey] || '📌';
+    const tipEmoji = { 'takim': '', 'mentor': '', 'ortak': '' }[tipKey] || '';
     const durumLabel = { 'yeni': 'Yeni', 'acik': 'Açık', 'yakin': 'Son Gün' }[kategori] || 'Açık';
     const r = await supabaseCreateIlan({ baslik, aciklama, kategori, sehir, etiketler, kisi, tip: tipLabel, tipEmoji, iletisim, durum: durumLabel });
     if (r) {
@@ -246,7 +246,7 @@ function overrideIlanFunctions() {
     const id = parseInt(card?.dataset?.id);
     if (!id) return;
     const baslik = card.querySelector('.ilan-card-title')?.textContent?.trim() || 'bu ilan';
-    if (!confirm('"'+baslik+'" ilanını silmek istediğine emin misin?')) return;
+    if (!confirm('"'+baslik+'"ilanını silmek istediğine emin misin?')) return;
     if (await supabaseDeleteIlan(id)) {
       card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
       setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('İlan silindi.'); }, 300);
@@ -288,7 +288,7 @@ function createProfilCardElement(p, sonAktif, benEposta) {
   card.dataset.eposta = p.eposta||'';
   card.dataset.ariyorum = p.ariyorum||'';
   card.dataset.avatar = p.avatar_url||''; card.dataset.color = color; card.dataset.initials = initials; card.dataset.id = p.id;
-  const ariyorRozet = p.ariyorum ? '<div class="profil-ariyor" title="Takımda arıyor"><span>🧲</span>'+(p.ariyorum.length > 80 ? p.ariyorum.slice(0,80)+'…' : p.ariyorum)+'</div>' : '';
+  const ariyorRozet = p.ariyorum ? '<div class="profil-ariyor"title="Takımda arıyor"><span></span>'+(p.ariyorum.length > 80 ? p.ariyorum.slice(0,80)+'…' : p.ariyorum)+'</div>' : '';
   let durum = 'Çevrimdışı', durumRenk = '#6b7280';
   if (sonAktif) {
     const fark = (Date.now() - new Date(sonAktif).getTime()) / 1000 / 3600;
@@ -300,18 +300,18 @@ function createProfilCardElement(p, sonAktif, benEposta) {
   const tamamlik = Math.round(alanlar.filter(Boolean).length / alanlar.length * 100);
   const safeAvatar = safeUrl(p.avatar_url);
   card.innerHTML = (safeAvatar
-      ? '<div class="profil-avatar"><img src="'+safeAvatar+'" alt="'+escapeHtml(fullName)+'" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"></div>'
-    : '<div class="profil-avatar" style="background:'+color+';">'+escapeHtml(initials)+'</div>')+
+      ? '<div class="profil-avatar"><img src="'+safeAvatar+'"alt="'+escapeHtml(fullName)+'"style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"></div>'
+    : '<div class="profil-avatar"style="background:'+color+';">'+escapeHtml(initials)+'</div>')+
     '<div class="profil-info"><div class="profil-info-name">'+escapeHtml(fullName)+'</div><div class="profil-info-role">'+escapeHtml(p.universite||'')+'</div></div>'+
-    '<div class="profil-available" style="--dot-color:'+durumRenk+'"><span style="background:'+durumRenk+'"></span>'+escapeHtml(durum)+'</div>'+
+    '<div class="profil-available"style="--dot-color:'+durumRenk+'"><span style="background:'+durumRenk+'"></span>'+escapeHtml(durum)+'</div>'+
     ariyorRozet+
     '<div class="profil-bio">'+escapeHtml(p.bio||'')+'</div><div class="profil-skills">'+skillTags+'</div>'+
-    '<div class="profil-meta"><span>📍 '+escapeHtml(p.sehir||'—')+'</span><span>⏰ '+escapeHtml(p.saat||'—')+'</span></div>'+
-    '<div class="profil-tamamlama" title="Profil tamamlama"><div class="pt-bar"><div style="width:'+tamamlik+'%"></div></div><span>%'+tamamlik+'</span></div>'+
-    '<div class="profil-actions"><button class="btn btn-primary btn-sm" onclick="openProfilDetail(this.closest(\'.profil-card\'))" style="flex:1.4">Profili Gör</button>'+
-    (p.eposta && p.eposta !== benEposta ? '<button class="btn btn-ghost btn-sm" data-dm-email="'+escapeHtml(p.eposta)+'" data-dm-name="'+escapeHtml(fullName)+'" onclick="openDmModal(this.dataset.dmEmail, this.dataset.dmName)" title="Mesaj gönder">Mesaj</button>' : '')+
-    '<button class="btn btn-secondary btn-sm" onclick="editProfilCard(this)">Düzenle</button>'+
-    '<button class="btn btn-ghost btn-sm" onclick="deleteProfilCard(this)" style="color:#f87171;border-color:rgba(239,68,68,0.2)">Sil</button></div>';
+    '<div class="profil-meta"><span> '+escapeHtml(p.sehir||'—')+'</span><span> '+escapeHtml(p.saat||'—')+'</span></div>'+
+    '<div class="profil-tamamlama"title="Profil tamamlama"><div class="pt-bar"><div style="width:'+tamamlik+'%"></div></div><span>%'+tamamlik+'</span></div>'+
+    '<div class="profil-actions"><button class="btn btn-primary btn-sm"onclick="openProfilDetail(this.closest(\'.profil-card\'))"style="flex:1.4">Profili Gör</button>'+
+    (p.eposta && p.eposta !== benEposta ? '<button class="btn btn-ghost btn-sm"data-dm-email="'+escapeHtml(p.eposta)+'"data-dm-name="'+escapeHtml(fullName)+'"onclick="openDmModal(this.dataset.dmEmail, this.dataset.dmName)"title="Mesaj gönder">Mesaj</button>' : '')+
+    '<button class="btn btn-secondary btn-sm"onclick="editProfilCard(this)">Düzenle</button>'+
+    '<button class="btn btn-ghost btn-sm"onclick="deleteProfilCard(this)"style="color:#f87171;border-color:rgba(239,68,68,0.2)">Sil</button></div>';
   return card;
 }
 
@@ -407,14 +407,14 @@ function overrideProfilFunctions() {
       if (!editId) { xpEkle('profil-olustur', 50); rozetVer('profil-tam'); }
       await loadProfiller();
       if (typeof closeProfilForm==='function') closeProfilForm();
-      if (typeof showToast==='function') showToast(''+isim+' profili ' + (editId ? 'güncellendi!' : 'eklendi!'));
+      if (typeof showToast==='function') showToast(''+isim+'profili ' + (editId ? 'güncellendi!' : 'eklendi!'));
     }
   };
   window.deleteProfilCard = async function(btn) {
     const card = btn.closest('.profil-card');
     const id = parseInt(card?.dataset?.id);
     const name = card?.querySelector('.profil-info-name')?.textContent?.trim() || 'bu profil';
-    if (!confirm('"'+name+'" profilini silmek istediğine emin misin?')) return;
+    if (!confirm('"'+name+'"profilini silmek istediğine emin misin?')) return;
     if (id) await supabaseDeleteProfil(id);
     card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
     setTimeout(() => { card.remove(); if (typeof showToast==='function') showToast('Profil silindi.'); }, 300);
@@ -464,7 +464,7 @@ async function loadKategoriler() {
     const kd = {};
     data.forEach(kat => {
       if (!kd[kat.anahtar]) kd[kat.anahtar] = { emoji: kat.emoji, title: kat.baslik, subtitle: kat.alt_baslik||'', url: kat.url||'#', cats: [] };
-      kd[kat.anahtar].cats.push({ e: kat.alt_emoji||'📌', n: kat.isim, d: kat.aciklama||'', t: kat.durum||'Açık', c: kat.renk_sinifi||'' });
+      kd[kat.anahtar].cats.push({ e: kat.alt_emoji||'', n: kat.isim, d: kat.aciklama||'', t: kat.durum||'Açık', c: kat.renk_sinifi||'' });
     });
     window._dynamicKD = kd;
   }
@@ -534,8 +534,8 @@ window.qtDebugPanel = function () {
   }
   const list = window.__QT_HATALAR.length ? window.__QT_HATALAR.slice().reverse().map(h =>
     `<div style="border-bottom:1px solid #22304a;padding:.4rem 0;"><b style="color:#f87171">[${h.tip}]</b> ${h.msg.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}<br><span style="color:#64748b">${h.t} ${h.yer}</span></div>`
-  ).join('') : '<div style="color:#34d399">Sıfır hata kaydı 🎉</div>';
-  panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;"><b style="color:#93c5fd">🧪 Quantro Hata Kaydı</b><span><button id="qt-debug-temiz" style="background:#1e293b;border:1px solid #334155;color:#cbd5e1;border-radius:8px;padding:.2rem .6rem;cursor:pointer;font-size:10px;margin-right:.3rem;">Temizle</button><button id="qt-debug-kapat" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;">✕</button></span></div>${list}`;
+  ).join('') : '<div style="color:#34d399">Sıfır hata kaydı </div>';
+  panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;"><b style="color:#93c5fd"> Quantro Hata Kaydı</b><span><button id="qt-debug-temiz"style="background:#1e293b;border:1px solid #334155;color:#cbd5e1;border-radius:8px;padding:.2rem .6rem;cursor:pointer;font-size:10px;margin-right:.3rem;">Temizle</button><button id="qt-debug-kapat"style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;">✕</button></span></div>${list}`;
   document.getElementById('qt-debug-kapat').onclick = () => panel.remove();
   document.getElementById('qt-debug-temiz').onclick = () => { window.__QT_HATALAR = []; localStorage.removeItem('quantro-hatalar'); qtDebugPanel(); };
 };
@@ -556,7 +556,7 @@ function seviyeIlerleme(xp) { const s = seviyeHesapla(xp); const taban = 100 * (
 async function xpEkle(olay, puan) {
   try {
     const r = await supabase.rpc('xp_ekle', { p_olay: olay, p_xp: puan });
-    if (r.data === 'OK') { qtVizyonBildirim('+'+puan+' XP · ' + (window.QT_XP_ADI || olay)); return true; }
+    if (r.data === 'OK') { qtVizyonBildirim('+'+puan+'XP · ' + (window.QT_XP_ADI || olay)); return true; }
   } catch (e) {}
   return false;
 }
@@ -669,10 +669,10 @@ async function dmGelenKutusuYukle() {
     const s = (await supabase.auth.getSession()).data.session;
     if (!s) { kutucuk.innerHTML = '<div class="forum-bos">Mesajları görmek için giriş yapmalısın.</div>'; return; }
     const { data } = await supabase.from('dm_mesajlari').select('*').eq('alici_email', s.user.email).order('tarih', { ascending: false }).limit(50);
-    if (!data || !data.length) { kutucuk.innerHTML = '<div class="forum-bos">Gelen kutusu boş. Profillerden birine "Mesaj" gönderebilirsin.</div>'; return; }
+    if (!data || !data.length) { kutucuk.innerHTML = '<div class="forum-bos">Gelen kutusu boş. Profillerden birine "Mesaj"gönderebilirsin.</div>'; return; }
     kutucuk.innerHTML = data.map(m => `
       <div class="dm-mesaj ${m.okundu ? '' : 'yeni'}">
-        <div class="dm-mesaj-ust"><b>${m.okundu ? '👁️' : '🆕'} ${m.gonderen_id.slice(0, 8)}</b><span>${new Date(m.tarih).toLocaleString('tr-TR')}</span></div>
+        <div class="dm-mesaj-ust"><b>${m.okundu ? '' : '🆕'} ${m.gonderen_id.slice(0, 8)}</b><span>${new Date(m.tarih).toLocaleString('tr-TR')}</span></div>
         <div class="dm-mesaj-icerik">${m.icerik.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</div>
       </div>`).join('');
     const ids = data.filter(m => !m.okundu).map(m => m.id);
@@ -692,9 +692,9 @@ async function forumYukle(etiket = 'genel') {
     if (error) throw error;
     const konteyner = document.getElementById('forum-konu-listesi');
     if (!konteyner) return;
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz konu yok — ilk konuyu sen aç! 🚀</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz konu yok — ilk konuyu sen aç! </div>'; return; }
     konteyner.innerHTML = data.map(k => `
-      <div class="forum-konu" tabindex="0" role="button" onclick="forumDetayYukle(${Number(k.id)})" onkeydown="if(event.key==='Enter')forumDetayYukle(${Number(k.id)})">
+      <div class="forum-konu"tabindex="0"role="button"onclick="forumDetayYukle(${Number(k.id)})"onkeydown="if(event.key==='Enter')forumDetayYukle(${Number(k.id)})">
         <div class="forum-konu-etiket">${escapeHtml(FORUM_ETIKETLER[k.etiket] || k.etiket)}</div>
         <div class="forum-konu-baslik">${escapeHtml(k.baslik)}</div>
         <div class="forum-konu-meta">${Number(k.cevap_sayisi) || 0} cevap · ${new Date(k.tarih).toLocaleDateString('tr-TR')}</div>
@@ -735,7 +735,7 @@ window.forumDetayYukle = async function(konuId) {
     const list = document.getElementById('forum-konu-listesi');
     list.innerHTML = `
       <div class="forum-detay">
-        <button class="btn btn-ghost" onclick="forumGeriDon()">← Geri</button>
+        <button class="btn btn-ghost"onclick="forumGeriDon()">← Geri</button>
         <h3 class="forum-detay-baslik">${escapeHtml(konu.baslik)}</h3>
         <div class="forum-detay-icerik">${escapeHtml(konu.icerik || '').replace(/\n/g, '<br>')}</div>
         <div class="forum-cevaplar">${(cevaplar || []).map(c => `
@@ -745,8 +745,8 @@ window.forumDetayYukle = async function(konuId) {
           </div>`).join('') || '<div class="forum-bos">Henüz cevap yok.</div>'}
         </div>
         <div class="forum-cevap-form">
-          <input type="text" id="forum-cevap-icerik" placeholder="Cevabını yaz..." onkeydown="if(event.key==='Enter')forumCevapEkle(${konuId})">
-          <button class="btn btn-primary" onclick="forumCevapEkle(${konuId})">Gönder</button>
+          <input type="text"id="forum-cevap-icerik"placeholder="Cevabını yaz..."onkeydown="if(event.key==='Enter')forumCevapEkle(${konuId})">
+          <button class="btn btn-primary"onclick="forumCevapEkle(${konuId})">Gönder</button>
         </div>
       </div>`;
   } catch (e) { console.error(e.message); }
@@ -768,11 +768,11 @@ window.forumCevapEkle = async function(konuId) {
 
 // ---- PROJELER (post-event kuluçka) ----
 const PROJE_ASAMALARI = [
-  ['fikir', '💡 Fikir'],
-  ['spec', '📋 Spec / Tasarım'],
-  ['mvp', '🛠️ MVP'],
-  ['yayinda', '🚀 Yayında'],
-  ['yatirimci', '💎 Yatırımcı']
+  ['fikir', 'Fikir'],
+  ['spec', 'Spec / Tasarım'],
+  ['mvp', 'MVP'],
+  ['yayinda', 'Yayında'],
+  ['yatirimci', 'Yatırımcı']
 ];
 async function projeYukle() {
   try {
@@ -782,7 +782,7 @@ async function projeYukle() {
     if (error) throw error;
     const konteyner = document.getElementById('proje-listesi');
     if (!konteyner) return;
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz proje yok — yarışma sonrası projeni burada büyüt! 🚀</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz proje yok — yarışma sonrası projeni burada büyüt! </div>'; return; }
     konteyner.innerHTML = data.map(p => {
       const asamaIdx = Math.max(0, PROJE_ASAMALARI.findIndex(a => a[0] === p.asama));
       return `
@@ -794,8 +794,8 @@ async function projeYukle() {
         <div class="proje-asama-cubuk">${PROJE_ASAMALARI.map((a, i) => `<div class="pa-${i <= asamaIdx ? 'dolu' : 'bos'}"></div>`).join('')}</div>
         <p class="proje-aciklama">${escapeHtml(p.aciklama || '')}</p>
         <div class="proje-kart-alt">
-          <button class="btn btn-ghost" onclick="projeAsamaGuncelle(${p.id})">Aşama İlerlet</button>
-          <button class="btn btn-danger-ghost" onclick="projeSil(${p.id})">Sil</button>
+          <button class="btn btn-ghost"onclick="projeAsamaGuncelle(${p.id})">Aşama İlerlet</button>
+          <button class="btn btn-danger-ghost"onclick="projeSil(${p.id})">Sil</button>
         </div>
       </div>`;
     }).join('');
@@ -851,7 +851,7 @@ async function mentorYukle() {
     if (error) throw error;
     const konteyner = document.getElementById('mentor-listesi');
     if (!konteyner) return;
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz mentor yok — ilk mentor sen ol! 🎓</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz mentor yok — ilk mentor sen ol! </div>'; return; }
     konteyner.innerHTML = data.map(m => `
       <div class="mentor-kart">
         <div class="mentor-avatar">${escapeHtml((m.ad || '?').charAt(0))}</div>
@@ -861,7 +861,7 @@ async function mentorYukle() {
           <div class="mentor-alanlar">${(m.alanlar || '').split(',').filter(Boolean).map(a => `<span class="mentor-alan">${escapeHtml(a.trim())}</span>`).join('')}</div>
           <p class="mentor-tanitim">${escapeHtml(m.tanitim || '')}</p>
           <div class="mentor-kart-alt">
-            ${m.kullanici_id !== benId ? `<button class="btn btn-primary" data-mentor-id="${Number(m.id)}" data-mentor-ad="${escapeHtml(m.ad)}" onclick="mentorTalebiModal(Number(this.dataset.mentorId), this.dataset.mentorAd)">Mentorluk İste</button>` : '<span style="font-size:.78rem;color:var(--text-dim);">Bu senin mentor profilin</span>'}
+            ${m.kullanici_id !== benId ? `<button class="btn btn-primary"data-mentor-id="${Number(m.id)}"data-mentor-ad="${escapeHtml(m.ad)}"onclick="mentorTalebiModal(Number(this.dataset.mentorId), this.dataset.mentorAd)">Mentorluk İste</button>` : '<span style="font-size:.78rem;color:var(--text-dim);">Bu senin mentor profilin</span>'}
           </div>
         </div>
       </div>`).join('');
@@ -917,7 +917,7 @@ window.mentorTalepGonder = async function() {
 };
 
 // ---- YARISMA BASVURU TAKIP ----
-const BASVURU_DURUMLARI = { 'taslak': 'Taslak', 'basvuruldu': 'Başvuruldu', 'on-eleme': 'Ön Eleme', 'final': 'Final 🏆', 'elendi': 'Elendi' };
+const BASVURU_DURUMLARI = { 'taslak': 'Taslak', 'basvuruldu': 'Başvuruldu', 'on-eleme': 'Ön Eleme', 'final': 'Final ', 'elendi': 'Elendi' };
 async function basvuruYukle() {
   try {
     const s = (await supabase.auth.getSession()).data.session;
@@ -926,7 +926,7 @@ async function basvuruYukle() {
     if (error) throw error;
     const konteyner = document.getElementById('basvuru-listesi');
     if (!konteyner) return;
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz başvuru kaydı yok — yarışma kayıtlarını buradan takip et! 📋</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz başvuru kaydı yok — yarışma kayıtlarını buradan takip et! </div>'; return; }
     konteyner.innerHTML = data.map(b => `
       <div class="basvuru-kart">
         <div class="basvuru-kart-ust">
@@ -936,10 +936,10 @@ async function basvuruYukle() {
         <div class="basvuru-meta">${b.takim_ad ? 'Takım: ' + b.takim_ad + ' · ' : ''}${b.kategori || ''}${b.rapor_tarihi ? ' · Rapor: ' + b.rapor_tarihi : ''}</div>
         ${b.sonuc ? `<div class="basvuru-sonuc">Sonuç: ${b.sonuc}</div>` : ''}
         <div class="basvuru-kart-alt">
-          <select class="basvuru-durum-select" onchange="basvuruDurumGuncelle(${b.id}, this.value)">
+          <select class="basvuru-durum-select"onchange="basvuruDurumGuncelle(${b.id}, this.value)">
             ${Object.entries(BASVURU_DURUMLARI).map(([k, v]) => `<option value="${k}" ${k === b.durum ? 'selected' : ''}>${v}</option>`).join('')}
           </select>
-          <button class="btn btn-ghost" onclick="basvuruSil(${b.id})">Sil</button>
+          <button class="btn btn-ghost"onclick="basvuruSil(${b.id})">Sil</button>
         </div>
       </div>`).join('');
   } catch (e) { console.error(e.message); }
@@ -985,7 +985,7 @@ window.oyVer = async function(yarisma, proje) {
     if (!s) { showToast('Oy vermek için giriş yap!'); return; }
     const { error } = await supabase.from('halk_oylari').insert({ kullanici_id: s.user.id, yarisma_ad: yarisma, proje_ad: proje });
     if (error) { showToast('Daha önce oy verdin!'); return; }
-    showToast('Oy verildi! 🗳️');
+    showToast('Oy verildi! ');
     oylarYukle(yarisma);
   } catch (e) { showToast('Oy verilemedi!'); }
 };
@@ -997,7 +997,7 @@ async function oylarYukle(yarisma) {
     const konteyner = document.getElementById('oy-sonuclari');
     if (konteyner && Object.keys(sayaclar).length) {
       const sirali = Object.entries(sayaclar).sort((a, b) => b[1] - a[1]);
-      konteyner.innerHTML = '<h4>🗳️ Halkın Seçimi — Canlı Sonuçlar</h4>' + sirali.map(([p, n]) => `
+      konteyner.innerHTML = '<h4> Halkın Seçimi — Canlı Sonuçlar</h4>' + sirali.map(([p, n]) => `
         <div class="oy-satir"><span>${p}</span><div class="oy-bar"><div style="width:${Math.round(n / sirali[0][1] * 100)}%"></div></div><b>${n}</b></div>`).join('');
     }
   } catch (e) {}
@@ -1012,14 +1012,14 @@ async function sertifikaYukle() {
     if (error) throw error;
     const konteyner = document.getElementById('sertifika-listesi');
     if (!konteyner) return;
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz sertifika yok — derece aldığında otomatik oluşturulur! 🏅</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">Henüz sertifika yok — derece aldığında otomatik oluşturulur! </div>'; return; }
     konteyner.innerHTML = data.map(c => `
       <div class="sertifika-kart">
-        <div class="sertifika-ikon">🏅</div>
+        <div class="sertifika-ikon"></div>
         <div>
           <h4>${c.baslik}</h4>
           <div class="sertifika-meta">${c.derece} · ${new Date(c.tarih).toLocaleDateString('tr-TR')}</div>
-          <a class="sertifika-link" href="dogrula.html?token=${c.token}" target="_blank">Doğrula →</a>
+          <a class="sertifika-link"href="dogrula.html?token=${c.token}"target="_blank">Doğrula →</a>
         </div>
       </div>`).join('');
   } catch (e) { console.error(e.message); }
@@ -1037,7 +1037,7 @@ async function sertifikaDogrula(token) {
     const data = Array.isArray(rows) ? rows[0] : rows;
     if (!data) { alan.innerHTML = '<div class="sertifika-sonuc hatali">Sertifika bulunamadı. Doğrulama kodu geçersiz.</div>'; return; }
     alan.innerHTML = `
-      <div class="cert-frame sertifika-sonuc gecerli" id="printable-cert">
+      <div class="cert-frame sertifika-sonuc gecerli"id="printable-cert">
         <div class="cert-top-row">
           <span class="cert-brand">QUANTRO · RESMİ BAŞARI BELGESİ</span>
           <span class="cert-seal">DOĞRULANDI</span>
@@ -1050,7 +1050,7 @@ async function sertifikaDogrula(token) {
           <span>Doğrulama Kodu: ${escapeHtml(token)}</span>
         </div>
         <div class="cert-actions no-print">
-          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Belgeyi Yazdır / PDF Kaydet</button>
+          <button type="button"class="btn btn-primary btn-sm"onclick="window.print()">Belgeyi Yazdır / PDF Kaydet</button>
         </div>
       </div>`;
   } catch (e) {
@@ -1120,13 +1120,13 @@ async function liderlikYukle() {
     if (rozetBtn) { rozetBtn.classList.remove('btn-primary'); rozetBtn.classList.add('btn-ghost'); }
     const siralaBtn = document.querySelector('button[onclick*="liderlikYukle"]');
     if (siralaBtn) { siralaBtn.classList.add('btn-primary'); siralaBtn.classList.remove('btn-ghost'); }
-    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">XP henüz toplanmadı — aktivitelerden XP kazan ve zirveye çık! 🏆</div>'; return; }
+    if (!data.length) { konteyner.innerHTML = '<div class="forum-bos">XP henüz toplanmadı — aktivitelerden XP kazan ve zirveye çık! </div>'; return; }
     const s = (await supabase.auth.getSession()).data.session;
     const ben = s?.user?.id;
     konteyner.innerHTML = data.map((k, i) => `
       <div class="liderlik-satir ${k.kullanici_id === ben ? 'ben' : ''}">
         <div class="liderlik-sira">${i + 1}</div>
-        <div class="liderlik-kullanici">${i === 0 ? '👑 ' : ''}${k.kullanici_id === ben ? 'Sen' : '#' + k.kullanici_id.slice(0, 6)}</div>
+        <div class="liderlik-kullanici">${i === 0 ? ' ' : ''}${k.kullanici_id === ben ? 'Sen' : '#' + k.kullanici_id.slice(0, 6)}</div>
         <div class="liderlik-xp">${k.xp} XP · Seviye ${seviyeHesapla(k.xp)}</div>
       </div>`).join('');
   } catch (e) { console.error(e.message); }
@@ -1138,9 +1138,9 @@ async function rozetlerimGoster() {
     if (!konteyner) return;
     const rozetler = (await rozetlerim()).map(r => r.kod);
     const tanimlar = {
-      'profil-tam': '👤 Profilini Tamamla', 'ilk-kayit': '📝 İlk Yarışma Kaydı', 'ilk-ekip': '🤝 İlk Ekip',
-      'forumcu': '💬 Forum Yazarı', 'proje-sahibi': '🚀 Proje Sahibi', 'mentor': '🎓 Mentor',
-      'seri-7': '🔥 7 Gün Seri', 'degisken': '⚡ Aktif Üye'
+      'profil-tam': 'Profilini Tamamla', 'ilk-kayit': 'İlk Yarışma Kaydı', 'ilk-ekip': 'İlk Ekip',
+      'forumcu': 'Forum Yazarı', 'proje-sahibi': 'Proje Sahibi', 'mentor': 'Mentor',
+      'seri-7': '7 Gün Seri', 'degisken': 'Aktif Üye'
     };
     konteyner.innerHTML = Object.keys(tanimlar).map(k => `
       <div class="rozet-kart ${rozetler.includes(k) ? '' : 'kilitli'}">
@@ -1217,7 +1217,7 @@ window.takvimExportICS = function() {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
-    showToast('Takvim dışa aktarıldı (' + events.length + ' etkinlik)');
+    showToast('Takvim dışa aktarıldı (' + events.length + 'etkinlik)');
   } catch (e) { showToast('Dışa aktarılamadı!'); }
 };
 
@@ -1233,7 +1233,7 @@ async function initApp() {
   try { setupRealtime(); } catch (e) { console.warn('[setupRealtime]', e?.message || e); }
   try { if (typeof initPage === 'function') await initPage(); } catch (e) { console.warn('[initPage]', e?.message || e); }
   try { await initVizyon(); } catch (e) { console.warn('[initVizyon]', e?.message || e); }
-  console.log('✅ Quantro hazir!');
+  console.log('Quantro hazir!');
 }
 
 // === PART 2: UI Interactions, Modals, Filters & Animations ===
@@ -1362,7 +1362,7 @@ async function initApp() {
       if (emptyMsg) {
         if (matched.length === 0 && activeIlanFilters.size > 0) {
           emptyMsg.style.display = 'block';
-          emptyMsg.innerHTML = '<div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h4>Eşleşen ilan yok</h4><p>Seçili filtrelerle eşleşen ilan bulunamadı.</p><button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="resetIlanFilter()">Filtreleri Temizle</button>';
+          emptyMsg.innerHTML = '<div class="empty-icon"><svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="11"cy="11"r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h4>Eşleşen ilan yok</h4><p>Seçili filtrelerle eşleşen ilan bulunamadı.</p><button class="btn btn-primary btn-sm"style="margin-top:0.7rem;"onclick="resetIlanFilter()">Filtreleri Temizle</button>';
         } else if (matched.length > 0) {
           emptyMsg.style.display = 'none';
         }
@@ -1380,18 +1380,18 @@ async function initApp() {
         });
       });
 
-      // "Tüm İlanları Gör" butonunu güncelle
+      // "Tüm İlanları Gör"butonunu güncelle
       const showMoreBtn = document.getElementById('show-all-ilanlar-btn');
       if (showMoreBtn) {
         if (!showAllIlanlar && matched.length > ILAN_LIMIT) {
           showMoreBtn.style.display = 'inline-flex';
           showMoreBtn.innerHTML = `Tüm İlanları Gör (${matched.length})
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+            <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
         } else {
           showMoreBtn.style.display = matched.length > ILAN_LIMIT ? 'inline-flex' : 'none';
           if (matched.length > ILAN_LIMIT) {
             showMoreBtn.innerHTML = `Daha Az Göster
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 19-7-7 7-7"/></svg>`;
+              <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 19-7-7 7-7"/></svg>`;
           }
         }
       }
@@ -1416,7 +1416,7 @@ async function initApp() {
     async function deleteIlanCard(btn) {
       const card = btn.closest('.ilan-card');
       const baslik = card.dataset.baslik || card.querySelector('h4')?.textContent.trim() || 'bu ilan';
-      if (!confirm(`"${baslik}" ilanını silmek istediğine emin misin?`)) return;
+      if (!confirm(`"${baslik}"ilanını silmek istediğine emin misin?`)) return;
       const ok = await supabaseDeleteIlan(card.dataset.id);
       if (!ok) { showToast('İlan silinemedi!'); return; }
       card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
@@ -1435,7 +1435,7 @@ async function initApp() {
       const sehir     = card.dataset.sehir     || '';
       const kisi      = card.dataset.kisi      || '';
       const tip       = card.dataset.tip       || '';
-      const tipEmoji  = card.dataset.tipEmoji  || '📋';
+      const tipEmoji  = card.dataset.tipEmoji  || '';
       const etiketler = card.dataset.etiketler || '';
       const badge     = card.dataset.badge     || 'Yeni';
       const badgeClass= card.dataset.badgeClass|| 'badge-yeni';
@@ -1449,10 +1449,10 @@ async function initApp() {
         <div class="ilan-detail-modal">
           <div class="idm-header">
             <div>
-              <span class="ilan-badge ${badgeClass}" style="margin-bottom:0.8rem;display:inline-flex;">${escapeHtml(badge)}</span>
+              <span class="ilan-badge ${badgeClass}"style="margin-bottom:0.8rem;display:inline-flex;">${escapeHtml(badge)}</span>
               <div class="idm-title">${escapeHtml(baslik)}</div>
             </div>
-            <button class="idm-close-btn" onclick="closeIlanDetail()" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="idm-close-btn"onclick="closeIlanDetail()"aria-label="Kapat"><svg width="12"height="12"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"><line x1="18"y1="6"x2="6"y2="18"/><line x1="6"y1="6"x2="18"y2="18"/></svg></button>
           </div>
           <div class="idm-body">
             <div>
@@ -1463,15 +1463,15 @@ async function initApp() {
               <div class="idm-section-title">Detaylar</div>
               <div class="idm-info-grid">
                 <div class="idm-info-chip">
-                  <div class="chip-icon">📍</div>
+                  <div class="chip-icon"></div>
                   <div><div class="chip-label">Konum</div><div class="chip-val">${escapeHtml(sehir) || '—'}</div></div>
                 </div>
                 <div class="idm-info-chip">
                   <div class="chip-icon">${tipEmoji}</div>
                   <div><div class="chip-label">Tür</div><div class="chip-val">${escapeHtml(tip) || '—'}</div></div>
                 </div>
-                <div class="idm-info-chip" style="grid-column:1/-1;">
-                  <div class="chip-icon">👥</div>
+                <div class="idm-info-chip"style="grid-column:1/-1;">
+                  <div class="chip-icon"></div>
                   <div><div class="chip-label">Aranan Kişi</div><div class="chip-val">${escapeHtml(kisi) || '—'}</div></div>
                 </div>
               </div>
@@ -1481,11 +1481,11 @@ async function initApp() {
               <div class="idm-tags">${tagHTML}</div>
             </div>` : ''}
             ${isOwner
-              ? `<button class="idm-apply-btn" disabled>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+              ? `<button class="idm-apply-btn"disabled>
+                  <svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><circle cx="12"cy="8"r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
                   Kendi İlanın
                 </button>`
-              : `<button class="idm-apply-btn" id="idm-apply-btn" onclick="applyFromDetail(this.dataset.ilanAdi)" data-ilan-adi="${escapeHtml(baslik)}">
+              : `<button class="idm-apply-btn"id="idm-apply-btn"onclick="applyFromDetail(this.dataset.ilanAdi)"data-ilan-adi="${escapeHtml(baslik)}">
                   Başvur →
                 </button>`
             }
@@ -1516,7 +1516,7 @@ async function initApp() {
         gonderen_ad: session?.user?.user_metadata?.full_name || 'Kullanıcı',
         gonderen_email: session?.user?.email || '',
         konu: 'İlan Başvurusu',
-        mesaj: `"${ilanAdi}" ilanına başvuru yapıldı.`,
+        mesaj: `"${ilanAdi}"ilanına başvuru yapıldı.`,
         proje: ilanAdi
       });
       if (error) { console.error(error.message); showToast('Başvuru gönderilemedi!'); return; }
@@ -1528,7 +1528,7 @@ async function initApp() {
         btn.style.color = 'var(--success)';
         btn.style.boxShadow = 'none';
       }
-      showToast(`"${ilanAdi}" ilanına başvurunuz alındı!`);
+      showToast(`"${ilanAdi}"ilanına başvurunuz alındı!`);
     }
 
     /* ---- BAŞVUR HANDLER ---- */
@@ -1552,7 +1552,7 @@ async function initApp() {
         gonderen_ad: session.user.user_metadata?.full_name || 'Kullanıcı',
         gonderen_email: email,
         konu: 'İlan Başvurusu',
-        mesaj: `"${ilanAdi}" ilanına başvuru yapıldı.`,
+        mesaj: `"${ilanAdi}"ilanına başvuru yapıldı.`,
         proje: ilanAdi
       });
       if (error) { console.error(error.message); showToast('Başvuru gönderilemedi!'); return; }
@@ -1565,7 +1565,7 @@ async function initApp() {
       btn.style.background = 'rgba(16,185,129,0.2)';
       btn.style.color = '#10b981';
       btn.style.borderColor = 'rgba(16,185,129,0.3)';
-      showToast(`"${ilanAdi}" ilanına başvurunuz alındı!`);
+      showToast(`"${ilanAdi}"ilanına başvurunuz alındı!`);
     }
 
     /* ---- GMAIL CONTACT ---- */
@@ -1616,41 +1616,41 @@ async function initApp() {
     const EVENTS = {
       /* ===== OCAK ===== */
       '2026-1-1': [
-        { color:'#ef4444', title:'Yılbaşı 🎆', detail:'Resmi Tatil · Yeni yılın ilk günü · Tüm Türkiye\'de tatil' },
+        { color:'#ef4444', title:'Yılbaşı ', detail:'Resmi Tatil · Yeni yılın ilk günü · Tüm Türkiye\'de tatil' },
       ],
       '2026-1-20': [
-        { color:'#3b82f6', title:'Avrupa İnsan Hakları Mahkemesi Kuruldu 🏛️', detail:'20 Ocak 1959 — AİHM resmen faaliyete geçti · Avrupa\'da insan haklarının güvencesi' },
+        { color:'#3b82f6', title:'Avrupa İnsan Hakları Mahkemesi Kuruldu ', detail:'20 Ocak 1959 — AİHM resmen faaliyete geçti · Avrupa\'da insan haklarının güvencesi' },
       ],
 
       /* ===== ŞUBAT ===== */
       '2026-2-6': [
-        { color:'#3b82f6', title:'Kahramanmaraş Depremleri Yıl Dönümü 🕯️', detail:'6 Şubat 2023 — 7.7 ve 7.6 büyüklüğündeki depremler · 11 ilde büyük yıkım · 50.000+ hayat kaybı' },
+        { color:'#3b82f6', title:'Kahramanmaraş Depremleri Yıl Dönümü ', detail:'6 Şubat 2023 — 7.7 ve 7.6 büyüklüğündeki depremler · 11 ilde büyük yıkım · 50.000+ hayat kaybı' },
       ],
       '2026-2-14': [
-        { color:'#8b5cf6', title:'Sevgililer Günü 💙', detail:'14 Şubat — Dünya genelinde sevgi ve dostluk günü' },
+        { color:'#8b5cf6', title:'Sevgililer Günü ', detail:'14 Şubat — Dünya genelinde sevgi ve dostluk günü' },
       ],
 
       /* ===== MART ===== */
       '2026-3-8': [
-        { color:'#8b5cf6', title:'Dünya Kadınlar Günü 👩', detail:'8 Mart — BM tarafından 1975\'te kabul edildi · Kadın hakları ve eşitlik günü' },
+        { color:'#8b5cf6', title:'Dünya Kadınlar Günü ', detail:'8 Mart — BM tarafından 1975\'te kabul edildi · Kadın hakları ve eşitlik günü' },
       ],
       '2026-3-18': [
-        { color:'#ef4444', title:'Çanakkale Zaferi 🏆', detail:'18 Mart 1915 — Çanakkale Deniz Zaferi · Türk kuvvetleri İtilaf donanmasını geri çevirdi · "Çanakkale geçilmez!"' },
+        { color:'#ef4444', title:'Çanakkale Zaferi ', detail:'18 Mart 1915 — Çanakkale Deniz Zaferi · Türk kuvvetleri İtilaf donanmasını geri çevirdi · "Çanakkale geçilmez!"' },
       ],
       '2026-3-20': [
-        { color:'#10b981', title:'Ramazan Bayramı 1. Günü 🌙', detail:'Dini Tatil · Şeker Bayramı · Ramazan ayının sona ermesiyle kutlanan mübarek bayram' },
+        { color:'#10b981', title:'Ramazan Bayramı 1. Günü ', detail:'Dini Tatil · Şeker Bayramı · Ramazan ayının sona ermesiyle kutlanan mübarek bayram' },
       ],
       '2026-3-21': [
-        { color:'#10b981', title:'Ramazan Bayramı 2. Günü 🌙', detail:'Dini Tatil · Aile ziyaretleri, şeker ve çikolata ikramları · Bayramlaşma günü' },
-        { color:'#f59e0b', title:'Nevruz 🌸', detail:'21 Mart — Baharın gelişini kutlayan Orta Asya kökenli bayram · Birçok ülkede kutlanır' },
+        { color:'#10b981', title:'Ramazan Bayramı 2. Günü ', detail:'Dini Tatil · Aile ziyaretleri, şeker ve çikolata ikramları · Bayramlaşma günü' },
+        { color:'#f59e0b', title:'Nevruz ', detail:'21 Mart — Baharın gelişini kutlayan Orta Asya kökenli bayram · Birçok ülkede kutlanır' },
       ],
       '2026-3-22': [
-        { color:'#10b981', title:'Ramazan Bayramı 3. Günü 🌙', detail:'Dini Tatil · Şeker Bayramı\'nın son günü · Mezarlık ziyaretleri' },
+        { color:'#10b981', title:'Ramazan Bayramı 3. Günü ', detail:'Dini Tatil · Şeker Bayramı\'nın son günü · Mezarlık ziyaretleri' },
       ],
 
       /* ===== NİSAN ===== */
       '2026-4-23': [
-        { color:'#ef4444', title:'Ulusal Egemenlik ve Çocuk Bayramı 🎈', detail:'Resmi Tatil · 23 Nisan 1920 — TBMM kuruldu · Dünyanın çocuklara armağan edilen ilk ve tek bayramı' },
+        { color:'#ef4444', title:'Ulusal Egemenlik ve Çocuk Bayramı ', detail:'Resmi Tatil · 23 Nisan 1920 — TBMM kuruldu · Dünyanın çocuklara armağan edilen ilk ve tek bayramı' },
       ],
       '2026-4-24': [
         { color:'#3b82f6', title:'1915 Olayları Anma Günü', detail:'24 Nisan — Ermeni toplumunun 1915 olaylarını andığı gün · Tarihsel tartışmaların güncelliğini koruduğu önemli tarih' },
@@ -1658,34 +1658,34 @@ async function initApp() {
 
       /* ===== MAYIS ===== */
       '2026-5-1': [
-        { color:'#ef4444', title:'İşçi ve Emekçi Bayramı 🔨', detail:'Resmi Tatil · Emek ve Dayanışma Günü · 1886 Şikago işçi eylemlerinin anısına her yıl kutlanır' },
+        { color:'#ef4444', title:'İşçi ve Emekçi Bayramı ', detail:'Resmi Tatil · Emek ve Dayanışma Günü · 1886 Şikago işçi eylemlerinin anısına her yıl kutlanır' },
       ],
       '2026-5-19': [
-        { color:'#ef4444', title:'Gençlik ve Spor Bayramı 🏅', detail:'Resmi Tatil · 19 Mayıs 1919 — Atatürk Samsun\'a ayak bastı · Kurtuluş Savaşı\'nın sembolik başlangıcı' },
+        { color:'#ef4444', title:'Gençlik ve Spor Bayramı ', detail:'Resmi Tatil · 19 Mayıs 1919 — Atatürk Samsun\'a ayak bastı · Kurtuluş Savaşı\'nın sembolik başlangıcı' },
       ],
       '2026-5-25': [
-        { color:'#10b981', title:'Kurban Bayramı Arifesi 🐑', detail:'Dini Tatil (Yarım Gün) · Arife günü · Kurban hazırlıkları, dua ve ibadet' },
+        { color:'#10b981', title:'Kurban Bayramı Arifesi ', detail:'Dini Tatil (Yarım Gün) · Arife günü · Kurban hazırlıkları, dua ve ibadet' },
       ],
       '2026-5-26': [
-        { color:'#10b981', title:'Kurban Bayramı 1. Günü 🐑', detail:'Dini Tatil · Hz. İbrahim\'in Allah\'a olan bağlılığının anısı · Kurban kesilir, etler dağıtılır' },
+        { color:'#10b981', title:'Kurban Bayramı 1. Günü ', detail:'Dini Tatil · Hz. İbrahim\'in Allah\'a olan bağlılığının anısı · Kurban kesilir, etler dağıtılır' },
       ],
       '2026-5-27': [
-        { color:'#10b981', title:'Kurban Bayramı 2. Günü 🐑', detail:'Dini Tatil · 27 Mayıs 1960 — Türkiye\'nin ilk askeri darbesi de bu gün yaşandı' },
+        { color:'#10b981', title:'Kurban Bayramı 2. Günü ', detail:'Dini Tatil · 27 Mayıs 1960 — Türkiye\'nin ilk askeri darbesi de bu gün yaşandı' },
       ],
       '2026-5-28': [
-        { color:'#10b981', title:'Kurban Bayramı 3. Günü 🐑', detail:'Dini Tatil · Aile ziyaretleri ve bayramlaşma · Mezarlık ziyaretleri' },
+        { color:'#10b981', title:'Kurban Bayramı 3. Günü ', detail:'Dini Tatil · Aile ziyaretleri ve bayramlaşma · Mezarlık ziyaretleri' },
       ],
       '2026-5-29': [
-        { color:'#10b981', title:'Kurban Bayramı 4. Günü 🐑', detail:'Dini Tatil · Kurban Bayramı\'nın son günü' },
-        { color:'#3b82f6', title:'İstanbul\'un Fethi 🏰', detail:'29 Mayıs 1453 — Fatih Sultan Mehmet İstanbul\'u fethetti · Bizans İmparatorluğu sona erdi · Orta Çağ kapandı' },
+        { color:'#10b981', title:'Kurban Bayramı 4. Günü ', detail:'Dini Tatil · Kurban Bayramı\'nın son günü' },
+        { color:'#3b82f6', title:'İstanbul\'un Fethi ', detail:'29 Mayıs 1453 — Fatih Sultan Mehmet İstanbul\'u fethetti · Bizans İmparatorluğu sona erdi · Orta Çağ kapandı' },
       ],
 
       /* ===== HAZİRAN ===== */
       '2026-6-5': [
-        { color:'#f59e0b', title:'Dünya Çevre Günü 🌍', detail:'5 Haziran — BM tarafından 1972\'de ilan edildi · Doğa ve çevre koruma farkındalığı günü' },
+        { color:'#f59e0b', title:'Dünya Çevre Günü ', detail:'5 Haziran — BM tarafından 1972\'de ilan edildi · Doğa ve çevre koruma farkındalığı günü' },
       ],
       '2026-6-25': [
-        { color:'#3b82f6', title:'Kore Savaşı Başladı (1950) ⚔️', detail:'25 Haziran 1950 — Kore Savaşı başladı · Türk ordusu BM bünyesinde savaşa katıldı · Koreye "Kuzey Yıldızı" dediler' },
+        { color:'#3b82f6', title:'Kore Savaşı Başladı (1950) ', detail:'25 Haziran 1950 — Kore Savaşı başladı · Türk ordusu BM bünyesinde savaşa katıldı · Koreye "Kuzey Yıldızı"dediler' },
       ],
 
       /* ===== TEMMUZ ===== */
@@ -1693,23 +1693,23 @@ async function initApp() {
         { color:'#ef4444', title:'Demokrasi ve Millî Birlik Günü 🇹🇷', detail:'Resmi Tatil · 15 Temmuz 2016 — Darbe girişimi · Millet meydanlara inerek demokrasiye sahip çıktı' },
       ],
       '2026-7-20': [
-        { color:'#3b82f6', title:'Ay\'a İlk İnsan Ayak Bastı 🌕', detail:'20 Temmuz 1969 — Apollo 11 · Neil Armstrong "Bu benim için küçük bir adım, insanlık için büyük bir sıçrayış" dedi' },
+        { color:'#3b82f6', title:'Ay\'a İlk İnsan Ayak Bastı ', detail:'20 Temmuz 1969 — Apollo 11 · Neil Armstrong "Bu benim için küçük bir adım, insanlık için büyük bir sıçrayış"dedi' },
       ],
       '2026-7-24': [
-        { color:'#3b82f6', title:'Lozan Barış Antlaşması 🕊️', detail:'24 Temmuz 1923 — Türkiye Cumhuriyeti uluslararası arenada tanındı · Kapitülasyonlar sona erdi' },
+        { color:'#3b82f6', title:'Lozan Barış Antlaşması ', detail:'24 Temmuz 1923 — Türkiye Cumhuriyeti uluslararası arenada tanındı · Kapitülasyonlar sona erdi' },
       ],
 
       /* ===== AĞUSTOS ===== */
       '2026-8-26': [
-        { color:'#3b82f6', title:'Büyük Taarruz Başladı 🏆', detail:'26 Ağustos 1922 — Kurtuluş Savaşı\'nın son büyük hücumu · Türk ordusu Yunan cephesini yardı' },
+        { color:'#3b82f6', title:'Büyük Taarruz Başladı ', detail:'26 Ağustos 1922 — Kurtuluş Savaşı\'nın son büyük hücumu · Türk ordusu Yunan cephesini yardı' },
       ],
       '2026-8-30': [
-        { color:'#ef4444', title:'Zafer Bayramı 🏆', detail:'Resmi Tatil · 30 Ağustos 1922 — Büyük Taarruz zaferle sonuçlandı · Kurtuluş Savaşı\'nın dönüm noktası' },
+        { color:'#ef4444', title:'Zafer Bayramı ', detail:'Resmi Tatil · 30 Ağustos 1922 — Büyük Taarruz zaferle sonuçlandı · Kurtuluş Savaşı\'nın dönüm noktası' },
       ],
 
       /* ===== EYLÜL ===== */
       '2026-9-2': [
-        { color:'#3b82f6', title:'II. Dünya Savaşı Sona Erdi ✌️', detail:'2 Eylül 1945 — Japonya\'nın teslim belgesi imzalandı · 6 yıl süren savaş resmen bitti · 70 milyon+ hayat kaybı' },
+        { color:'#3b82f6', title:'II. Dünya Savaşı Sona Erdi ', detail:'2 Eylül 1945 — Japonya\'nın teslim belgesi imzalandı · 6 yıl süren savaş resmen bitti · 70 milyon+ hayat kaybı' },
       ],
       '2026-9-12': [
         { color:'#3b82f6', title:'1980 Askeri Darbesi Yıl Dönümü', detail:'12 Eylül 1980 — Türkiye\'nin en kapsamlı askeri darbesi · Anayasa askıya alındı · Siyasi partiler kapatıldı' },
@@ -1725,12 +1725,12 @@ async function initApp() {
 
       /* ===== KASIM ===== */
       '2026-11-10': [
-        { color:'#3b82f6', title:'Atatürk\'ü Anma 🎗️', detail:'10 Kasım 1938, saat 09:05 — Mustafa Kemal Atatürk hayatını kaybetti · Tüm Türkiye saygı duruşunda bulunur · Sirenlerin çaldığı an' },
+        { color:'#3b82f6', title:'Atatürk\'ü Anma ', detail:'10 Kasım 1938, saat 09:05 — Mustafa Kemal Atatürk hayatını kaybetti · Tüm Türkiye saygı duruşunda bulunur · Sirenlerin çaldığı an' },
       ],
 
       /* ===== ARALIK ===== */
       '2026-12-10': [
-        { color:'#8b5cf6', title:'Dünya İnsan Hakları Günü ⚖️', detail:'10 Aralık 1948 — BM İnsan Hakları Evrensel Beyannamesi ilan edildi · Her insanın temel haklarını güvence altına alır' },
+        { color:'#8b5cf6', title:'Dünya İnsan Hakları Günü ', detail:'10 Aralık 1948 — BM İnsan Hakları Evrensel Beyannamesi ilan edildi · Her insanın temel haklarını güvence altına alır' },
       ],
     };
 
@@ -1791,12 +1791,12 @@ let calMonth  = new Date().getMonth();
       const evs   = SRC[key];
 
       const dateStr = `${d} ${MONTHS_TR[m]} ${y}`;
-      let html = `<div class="cal-event-panel-date">📅 ${dateStr}</div>`;
+      let html = `<div class="cal-event-panel-date"> ${dateStr}</div>`;
 
       if (evs && evs.length > 0) {
         evs.forEach(ev => {
           html += `<div class="cal-event-item">
-            <div class="cal-event-dot" style="background:${ev.color};box-shadow:0 0 6px ${ev.color}88;"></div>
+            <div class="cal-event-dot"style="background:${ev.color};box-shadow:0 0 6px ${ev.color}88;"></div>
             <div><strong>${ev.title}</strong><span>${ev.detail}</span></div>
           </div>`;
         });
@@ -2043,7 +2043,7 @@ let calMonth  = new Date().getMonth();
       let offscreen = false;
       let loopActive = true;
       function kickLoop(){ if (!loopActive) { loopActive = true; requestAnimationFrame(loop); } }
-      if ('IntersectionObserver' in window) {
+      if ('IntersectionObserver'in window) {
         new IntersectionObserver(entries => {
           offscreen = !entries[0].isIntersecting;
           if (!offscreen) kickLoop();
@@ -2071,7 +2071,7 @@ let calMonth  = new Date().getMonth();
        CUSTOM CURSOR — 120fps optimized, RAF timestamp-driven
     ════════════════════════════════════════════════════════ */
     (function(){
-      if('ontouchstart' in window) return;
+      if('ontouchstart'in window) return;
       const dot  = document.getElementById('v-cursor');
       const ring = document.getElementById('v-cursor-ring');
       if (!dot || !ring) return;
@@ -2189,7 +2189,7 @@ let calMonth  = new Date().getMonth();
       const emptyEl = document.getElementById('profil-empty-msg');
       if (!cards.length) { if (emptyEl) emptyEl.style.display = 'none'; return; }
       if (visible === 0) {
-        emptyEl.innerHTML = '<p style="color:var(--text-dim);font-size:0.95rem;">🔍 Aramanızla eşleşen profil bulunamadı. <button class="btn btn-ghost btn-sm" onclick="resetProfilFilter()">Filtreleri Temizle</button></p>';
+        emptyEl.innerHTML = '<p style="color:var(--text-dim);font-size:0.95rem;"> Aramanızla eşleşen profil bulunamadı. <button class="btn btn-ghost btn-sm"onclick="resetProfilFilter()">Filtreleri Temizle</button></p>';
         emptyEl.style.display = 'block';
       } else {
         emptyEl.style.display = 'none';
@@ -2251,8 +2251,8 @@ let calMonth  = new Date().getMonth();
       const isHidden = input.type === 'password';
       input.type = isHidden ? 'text' : 'password';
       btn.innerHTML = isHidden
-        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
-        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`;
+        ? `<svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1"y1="1"x2="23"y2="23"/></svg>`
+        : `<svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12"cy="12"r="3"/></svg>`;
       btn.style.color = isHidden ? 'var(--primary)' : '';
     }
 
@@ -2321,7 +2321,7 @@ let calMonth  = new Date().getMonth();
       const initials = (ad[0] + soyad[0]).toUpperCase();
       const colors   = [
         'linear-gradient(135deg,#3b82f6,#06b6d4)',
-        'linear-gradient(135deg,#8b5cf6,#ec4899)',
+        'linear-gradient(135deg,#8b5cf6,#1d1d1f)',
         'linear-gradient(135deg,#10b981,#3b82f6)',
         'linear-gradient(135deg,#f59e0b,#ef4444)',
       ];
@@ -2332,8 +2332,8 @@ let calMonth  = new Date().getMonth();
 
       // Avatar HTML: fotoğraf varsa img, yoksa initials
       const avatarHTML = currentAvatarDataUrl
-        ? `<div class="profil-avatar" style="background:transparent;padding:0;overflow:hidden;"><img src="${currentAvatarDataUrl}" alt="${fullName}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"></div>`
-        : `<div class="profil-avatar" style="background:${color};">${initials}</div>`;
+        ? `<div class="profil-avatar"style="background:transparent;padding:0;overflow:hidden;"><img src="${currentAvatarDataUrl}"alt="${fullName}"style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"></div>`
+        : `<div class="profil-avatar"style="background:${color};">${initials}</div>`;
 
       const card = document.createElement('div');
       card.className = 'profil-card';
@@ -2360,20 +2360,20 @@ let calMonth  = new Date().getMonth();
         <div class="profil-bio">${bio}</div>
         <div class="profil-skills">${skillTags}</div>
         <div class="profil-meta">
-          <span>📍 ${sehirLabel}</span>
-          <span>⏰ ${saat}</span>
+          <span> ${sehirLabel}</span>
+          <span> ${saat}</span>
         </div>
         <div class="profil-actions">
-          <button class="btn btn-primary btn-sm" onclick="openProfilDetail(this.closest('.profil-card'))" title="Profil detaylarını gör" style="flex:1.4;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+          <button class="btn btn-primary btn-sm"onclick="openProfilDetail(this.closest('.profil-card'))"title="Profil detaylarını gör"style="flex:1.4;">
+            <svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><circle cx="12"cy="12"r="10"/><path d="M12 8v4m0 4h.01"/></svg>
             Profili Gör
           </button>
-          <button class="btn btn-secondary btn-sm" onclick="editProfilCard(this)" title="Profili düzenle">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <button class="btn btn-secondary btn-sm"onclick="editProfilCard(this)"title="Profili düzenle">
+            <svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             Düzenle
           </button>
-          <button class="btn btn-ghost btn-sm" onclick="deleteProfilCard(this)" style="color:#f87171;border-color:rgba(239,68,68,0.2);" title="Profili sil">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
+          <button class="btn btn-ghost btn-sm"onclick="deleteProfilCard(this)"style="color:#f87171;border-color:rgba(239,68,68,0.2);"title="Profili sil">
+            <svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
             Sil
           </button>
         </div>`;
@@ -2385,7 +2385,7 @@ let calMonth  = new Date().getMonth();
       if (currentAvatarDataUrl) {
         const navAvatar = document.getElementById('nav-user-avatar');
         if (navAvatar) {
-          navAvatar.innerHTML = `<img src="${currentAvatarDataUrl}" alt="${fullName}">`;
+          navAvatar.innerHTML = `<img src="${currentAvatarDataUrl}"alt="${fullName}">`;
           navAvatar.style.background = 'transparent';
           navAvatar.style.padding = '0';
           navAvatar.style.overflow = 'hidden';
@@ -2435,12 +2435,12 @@ let calMonth  = new Date().getMonth();
         const alanEl = document.getElementById('pf-alan');
         if (alanEl && card.dataset.alan) alanEl.value = card.dataset.alan;
         document.getElementById('pf-ariyorum').value = card.dataset.ariyorum || '';
-        // Eski kartı kaydet, kaydet butonunu "Güncelle" moduna al
+        // Eski kartı kaydet, kaydet butonunu "Güncelle"moduna al
         document.getElementById('profil-form-overlay').dataset.editCard = '';
         const submitBtn = document.querySelector('#profil-form-overlay .btn-primary');
         if (submitBtn) {
           submitBtn._oldCard = card;
-          submitBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v14a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Profili Güncelle`;
+          submitBtn.innerHTML = `<svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v14a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Profili Güncelle`;
           const originalHTML = submitBtn.innerHTML;
           submitBtn.onclick = async function() {
             const oldCard = this._oldCard;
@@ -2467,7 +2467,7 @@ let calMonth  = new Date().getMonth();
       const card = btn.closest('.profil-card');
       const nameEl = card.querySelector('.profil-info-name');
       const name = nameEl ? nameEl.textContent.trim() : 'bu profil';
-      if (!confirm(`"${name}" profilini silmek istediğine emin misin?`)) return;
+      if (!confirm(`"${name}"profilini silmek istediğine emin misin?`)) return;
       card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
       card.style.opacity = '0';
       card.style.transform = 'scale(0.95)';
@@ -2483,7 +2483,7 @@ let calMonth  = new Date().getMonth();
       const uni      = card.dataset.uni || card.querySelector('.profil-info-role')?.textContent.trim() || '';
       const bio      = card.querySelector('.profil-bio')?.textContent.trim() || '';
       const sehirRaw = card.querySelector('.profil-meta span:first-child')?.textContent.trim() || '';
-      const saat     = card.dataset.saat || card.querySelector('.profil-meta span:last-child')?.textContent.replace('⏰','').trim() || '';
+      const saat     = card.dataset.saat || card.querySelector('.profil-meta span:last-child')?.textContent.replace('','').trim() || '';
       const iletisim = card.dataset.iletisim || '';
       const avatarSrc= card.dataset.avatar || '';
       const color    = card.dataset.color || 'linear-gradient(135deg,#3b82f6,#06b6d4)';
@@ -2500,14 +2500,14 @@ let calMonth  = new Date().getMonth();
       const skillHTML = skills.map(s => `<span class="pdm-skill">${escapeHtml(s)}</span>`).join('');
 
       const avatarHTML = avatarSrc
-        ? `<div class="pdm-avatar"><img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(name)}"></div>`
-        : `<div class="pdm-avatar" style="background:${color};">${escapeHtml(initials)}</div>`;
+        ? `<div class="pdm-avatar"><img src="${escapeHtml(avatarSrc)}"alt="${escapeHtml(name)}"></div>`
+        : `<div class="pdm-avatar"style="background:${color};">${escapeHtml(initials)}</div>`;
 
       const overlay = document.getElementById('profil-detail-overlay');
       overlay.innerHTML = `
         <div class="profil-detail-modal">
           <div class="pdm-cover">
-            <button class="pdm-close-btn" onclick="closeProfilDetail()" aria-label="Kapat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="pdm-close-btn"onclick="closeProfilDetail()"aria-label="Kapat"><svg width="12"height="12"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"><line x1="18"y1="6"x2="6"y2="18"/><line x1="6"y1="6"x2="18"y2="18"/></svg></button>
             <div class="pdm-avatar-wrap">${avatarHTML}</div>
           </div>
           <div class="pdm-body">
@@ -2516,38 +2516,38 @@ let calMonth  = new Date().getMonth();
                 <div class="pdm-name">${escapeHtml(name)}</div>
                 <div class="pdm-uni">${escapeHtml(uni)}</div>
               </div>
-              <div class="pdm-available-badge" style="background:${durumRenk}22;color:${durumRenk};border:1px solid ${durumRenk}44">${durum}</div>
+              <div class="pdm-available-badge"style="background:${durumRenk}22;color:${durumRenk};border:1px solid ${durumRenk}44">${durum}</div>
             </div>
             <div class="pdm-bio">${escapeHtml(bio) || '<span style="color:var(--text-dim);font-style:italic;">Biyografi eklenmemiş.</span>'}</div>
-            ${ariyorum ? `<div class="profil-ariyor" style="margin-top:.7rem;">${escapeHtml(ariyorum)}</div>` : ''}
+            ${ariyorum ? `<div class="profil-ariyor"style="margin-top:.7rem;">${escapeHtml(ariyorum)}</div>` : ''}
             ${skills.length ? `
             <div class="pdm-section-title">Beceriler &amp; Uzmanlıklar</div>
             <div class="pdm-skills">${skillHTML}</div>` : ''}
             <div class="pdm-section-title">Detaylar</div>
             <div class="pdm-info-grid">
               <div class="pdm-info-chip">
-                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                <div><div class="chip-label">Şehir</div><div class="chip-val">${escapeHtml(sehirRaw.replace('📍','').trim()) || '—'}</div></div>
+                <div class="chip-icon"><svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12"cy="10"r="3"/></svg></div>
+                <div><div class="chip-label">Şehir</div><div class="chip-val">${escapeHtml(sehirRaw.replace('','').trim()) || '—'}</div></div>
               </div>
               <div class="pdm-info-chip">
-                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div class="chip-icon"><svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12"cy="12"r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                 <div><div class="chip-label">Haftalık Süre</div><div class="chip-val">${escapeHtml(saat) || '—'}</div></div>
               </div>
-              ${alanLabel ? `<div class="pdm-info-chip" style="grid-column:1/-1;">
-                <div class="chip-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+              ${alanLabel ? `<div class="pdm-info-chip"style="grid-column:1/-1;">
+                <div class="chip-icon"><svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12"cy="12"r="10"/><circle cx="12"cy="12"r="6"/><circle cx="12"cy="12"r="2"/></svg></div>
                 <div><div class="chip-label">Alan</div><div class="chip-val">${escapeHtml(alanLabel)}</div></div>
               </div>` : ''}
             </div>
-            ${card.dataset.id ? `<button class="idm-apply-btn" id="pdm-share-link" onclick="copyProfilShareLink(this.dataset.pid)" data-pid="${escapeHtml(card.dataset.id)}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            ${card.dataset.id ? `<button class="idm-apply-btn"id="pdm-share-link"onclick="copyProfilShareLink(this.dataset.pid)"data-pid="${escapeHtml(card.dataset.id)}">
+              <svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               Profil Linkini Kopyala
             </button>` : ''}
-            ${iletisim ? `<button class="idm-apply-btn" id="pdm-contact-copy" onclick="copyContactInfo(this.dataset.info)" data-info="${escapeHtml(iletisim)}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            ${iletisim ? `<button class="idm-apply-btn"id="pdm-contact-copy"onclick="copyContactInfo(this.dataset.info)"data-info="${escapeHtml(iletisim)}">
+              <svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><rect x="9"y="9"width="13"height="13"rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               İletişimi Kopyala
             </button>` : ''}
-            ${eposta ? `<button class="idm-apply-btn" style="background:var(--primary);color:#fff;border:none;" onclick="closeProfilDetail();openDmModal('${escapeHtml(eposta)}', '${escapeHtml(name)}')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            ${eposta ? `<button class="idm-apply-btn"style="background:var(--primary);color:#fff;border:none;"onclick="closeProfilDetail();openDmModal('${escapeHtml(eposta)}', '${escapeHtml(name)}')">
+              <svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               Mesaj Gönder
             </button>` : ''}
 
@@ -2567,7 +2567,7 @@ let calMonth  = new Date().getMonth();
       navigator.clipboard.writeText(info).then(() => {
         const btn = document.getElementById('pdm-contact-copy');
         if (btn) {
-          btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Kopyalandı!`;
+          btn.innerHTML = `<svg width="15"height="15"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Kopyalandı!`;
           btn.style.background = 'rgba(16,185,129,0.15)';
           btn.style.border = '1px solid rgba(16,185,129,0.35)';
           btn.style.color = 'var(--success)';
@@ -2730,7 +2730,7 @@ let calMonth  = new Date().getMonth();
       const tagHTML = etiketler.split(',').map(t => t.trim()).filter(Boolean)
         .map(t => `<span class="ilan-tag">${t}</span>`).join('');
 
-      const tipEmoji = { takim:'👥', mentor:'🎓', ortak:'🤝' }[ilanTip] || '📋';
+      const tipEmoji = { takim:'', mentor:'', ortak:'' }[ilanTip] || '';
       const tipLabel = { takim:'Takım Üyesi', mentor:'Mentör', ortak:'Proje Ortağı' }[ilanTip] || '';
 
       const card = document.createElement('div');
@@ -2756,16 +2756,16 @@ let calMonth  = new Date().getMonth();
         <p>${aciklama}</p>
         <div class="ilan-tags">${tagHTML}</div>
         <div class="ilan-meta">
-          <span>📍 ${sehirLabel}</span>
+          <span> ${sehirLabel}</span>
           <span>${tipEmoji} ${kisi}</span>
-          <span>🕐 Şimdi yayınlandı</span>
+          <span> Şimdi yayınlandı</span>
         </div>
-        <button class="btn btn-ghost btn-sm" disabled style="cursor:default;opacity:0.55;border-color:rgba(255,255,255,0.1);" onclick="event.stopPropagation()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        <button class="btn btn-ghost btn-sm"disabled style="cursor:default;opacity:0.55;border-color:rgba(255,255,255,0.1);"onclick="event.stopPropagation()">
+          <svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2.5"stroke-linecap="round"stroke-linejoin="round"><circle cx="12"cy="8"r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
           Kendi İlanın
         </button>
-        <button class="btn btn-ghost btn-sm" style="color:#f87171;border-color:rgba(239,68,68,0.2);margin-top:0.3rem;" onclick="event.stopPropagation();deleteIlanCard(this)" title="İlanı sil">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
+        <button class="btn btn-ghost btn-sm"style="color:#f87171;border-color:rgba(239,68,68,0.2);margin-top:0.3rem;"onclick="event.stopPropagation();deleteIlanCard(this)"title="İlanı sil">
+          <svg width="13"height="13"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 14.142A2 2 0 0 1 16.138 22H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
           Sil
         </button>
       `;
@@ -3134,7 +3134,7 @@ let calMonth  = new Date().getMonth();
             pill.className = 'match-pill';
             c.insertBefore(pill, c.firstChild);
           }
-          pill.className = 'match-pill' + (score >= 75 ? ' high' : '');
+          pill.className = 'match-pill' + (score >= 75 ? 'high' : '');
           pill.textContent = `%${score} Uyumlu`;
         } else if (pill) {
           pill.remove();
@@ -3331,18 +3331,18 @@ let calMonth  = new Date().getMonth();
           const unreadDms = Array.isArray(dms) ? dms.filter((m) => String(m.alici_email || '').toLowerCase() === s.user.email.toLowerCase()) : [];
           unreadCount = unreadDms.length;
           if (unreadCount > 0) {
-            itemsHtml += `<button type="button" class="notif-item" onclick="closeNotifDropdown();openDmModal('','')">
-              <span class="notif-tag" style="color:var(--bronze);">${unreadCount} Okunmamış Mesaj</span>
+            itemsHtml += `<button type="button"class="notif-item"onclick="closeNotifDropdown();openDmModal('','')">
+              <span class="notif-tag"style="color:var(--bronze);">${unreadCount} Okunmamış Mesaj</span>
               <span class="notif-text">Gelen kutunda yanıt bekleyen yeni mesajların var.</span>
             </button>`;
           }
         }
         itemsHtml += `
-          <a href="/yarismalar" class="notif-item" onclick="closeNotifDropdown()">
+          <a href="/yarismalar"class="notif-item"onclick="closeNotifDropdown()">
             <span class="notif-tag">Yarışma Takvimi</span>
             <span class="notif-text">Teknofest, TÜBİTAK 2209-A ve ICPC geri sayımları aktif.</span>
           </a>
-          <a href="/ilanlar" class="notif-item" onclick="closeNotifDropdown()">
+          <a href="/ilanlar"class="notif-item"onclick="closeNotifDropdown()">
             <span class="notif-tag">Akıllı Eşleştirme</span>
             <span class="notif-text">Becerilerine göre % uyumluluk skoruyla ilanları sırala.</span>
           </a>`;
@@ -3457,7 +3457,7 @@ if (document.readyState === 'loading') {
 }
 
 // Register Quantro PWA Service Worker (non-blocking)
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker'in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });

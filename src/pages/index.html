@@ -1,43 +1,96 @@
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ===== APPLE.COM EDGE-TO-EDGE INTERACTIVE SHOWCASE STACK ===== -->
+  <!-- ===== APPLE.COM EDGE-TO-EDGE SHOWCASE STACK ===== -->
   <div class="apple-stack">
 
-    <!-- HERO TILE 1: FULL-BLEED APPLE PARCHMENT (#F5F5F7) + SPRING-PHYSICS DOT FIELD -->
+    <!-- ICONIC APPLE ANNOUNCEMENT RIBBON -->
+    <div class="apple-ribbon">
+      2026 Teknofest, TÜBİTAK ve ACM-ICPC başvuru dönemi başladı.
+      <a href="/ilanlar">Açık takım ilanlarını incele ›</a>
+    </div>
+
+    <!-- HERO TILE 1: FULL-BLEED APPLE PARCHMENT (#F5F5F7) + FLOATING WORKSPACE FRAME -->
     <header class="apple-hero-tile" id="hero-apple">
       <canvas class="apple-interactive-canvas" data-theme="light" aria-hidden="true"></canvas>
       <div class="apple-tile-inner">
         <div class="apple-eyebrow">Türkiye Yarışma ve Mühendislik Ağı · 2026</div>
         <h1 class="apple-hero-title">Quantro ABS</h1>
         <p class="apple-hero-sub">Yarışma ekibini kur. Projeni birlikte büyüt.</p>
-        <p class="apple-hero-note">Teknofest, TÜBİTAK, ACM-ICPC ve CTF kulvarları için tek çalışma alanı.</p>
         <div class="apple-cta-row">
           <a href="/ilanlar" class="apple-pill-primary">Aktif İlanları Keşfet</a>
           <button type="button" class="apple-pill-outline" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
         </div>
+
+        <div class="apple-stage-frame" aria-label="Quantro çalışma alanı özeti">
+          <div class="asf-bar">
+            <span>Quantro Çalışma Alanı</span>
+            <span>2026 Sezonu · Aktif</span>
+          </div>
+          <div class="asf-grid">
+            <div class="asf-cell">
+              <span class="asf-k">01 · Eşleşme</span>
+              <span class="asf-v">Rol &amp; Yetenek Filtresi</span>
+              <span class="asf-sub">ROS2, STM32, PyTorch, C++ ve CAD rollerine göre doğru ekip.</span>
+            </div>
+            <div class="asf-cell">
+              <span class="asf-k">02 · Yönetim</span>
+              <span class="asf-v">Kanban &amp; ÖTR Takibi</span>
+              <span class="asf-sub">Davet linkiyle ekip kur, rapor ve sprint görevlerini bölüş.</span>
+            </div>
+            <div class="asf-cell">
+              <span class="asf-k">03 · Doğrulama</span>
+              <span class="asf-v">Mentorluk &amp; Sertifika</span>
+              <span class="asf-sub">Finalist mentor incelemesi ve doğrulanabilir mühendis profili.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- HERO TILE 2: FULL-BLEED OBSIDIAN BLACK (#000000) + LUMINOUS DOT FIELD -->
+    <!-- HERO TILE 2: FULL-BLEED OBSIDIAN BLACK (#000000) + DARK PRO SHOWCASE FRAME -->
     <section class="apple-hero-tile apple-dark" id="kulvarlar" aria-label="Teknofest ve TÜBİTAK">
       <canvas class="apple-interactive-canvas" data-theme="dark" aria-hidden="true"></canvas>
       <div class="apple-tile-inner">
-        <div class="apple-eyebrow">2026 Sezonu</div>
+        <div class="apple-eyebrow">Pro Mühendislik Kulvarları</div>
         <h2 class="apple-hero-title">Teknofest &amp; TÜBİTAK</h2>
         <p class="apple-hero-sub">Doğru mühendislik rolleri. Tek platformda.</p>
-        <p class="apple-hero-note">Gömülü sistemler, yapay zeka, aviyonik, CAD ve algoritma ekipleri seni bekliyor.</p>
         <div class="apple-cta-row">
           <a href="/yarismalar" class="apple-pill-primary">Yarışmaları İncele</a>
           <a href="/ilanlar" class="apple-pill-outline">İlanlara Göz At</a>
         </div>
+
+        <div class="apple-stage-frame" aria-label="Öne çıkan yarışma kulvarları">
+          <div class="asf-bar">
+            <span>Aktif Yarışma Kulvarları</span>
+            <span>14 Kategori</span>
+          </div>
+          <div class="asf-grid">
+            <div class="asf-cell">
+              <span class="asf-k">Havacılık &amp; Otonomi</span>
+              <span class="asf-v">Savaşan İHA &amp; Roket</span>
+              <span class="asf-sub">Aviyonik, PCB tasarımı, görüntü işleme ve uçuş kontrol.</span>
+            </div>
+            <div class="asf-cell">
+              <span class="asf-k">Akademik Araştırma</span>
+              <span class="asf-v">TÜBİTAK 2204 &amp; 2209</span>
+              <span class="asf-sub">Makine öğrenmesi, veri bilimi ve literatür destekli projeler.</span>
+            </div>
+            <div class="asf-cell">
+              <span class="asf-k">Yazılım &amp; Güvenlik</span>
+              <span class="asf-v">ACM-ICPC &amp; CTF</span>
+              <span class="asf-sub">Algoritma, tersine mühendislik ve saldırı-savunma ekipleri.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2×2 APPLE PROMO TILE GRID (12px WHITE GUTTERS + SPECULAR SHEEN) -->
+    <!-- 2×2 APPLE PROMO TILE GRID (12px WHITE GUTTERS + MONOCHROME SF-STYLE GLYPHS) -->
     <section class="apple-promo-grid" id="topluluk" aria-label="Platform modülleri">
       <!-- Tile 1: Light -->
       <div class="apple-promo-tile">
         <div class="apple-tile-inner">
+          <svg class="apple-tile-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <h2 class="apple-promo-title">Takım İlanları</h2>
           <p class="apple-promo-sub">Rolüne, şehrine ve yetenek setine göre açık ekipleri bul.</p>
           <div class="apple-cta-row">
@@ -50,6 +103,7 @@
       <!-- Tile 2: Dark -->
       <div class="apple-promo-tile apple-dark">
         <div class="apple-tile-inner">
+          <svg class="apple-tile-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
           <h2 class="apple-promo-title">Ekipler &amp; Kanban</h2>
           <p class="apple-promo-sub">ÖTR ve KTR teslimlerini tek görev panosunda yönet.</p>
           <div class="apple-cta-row">
@@ -62,6 +116,7 @@
       <!-- Tile 3: Dark -->
       <div class="apple-promo-tile apple-dark-alt">
         <div class="apple-tile-inner">
+          <svg class="apple-tile-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           <h2 class="apple-promo-title">Mentorluk Ağı</h2>
           <p class="apple-promo-sub">Önceki sezon finalistlerinden teknik tasarım incelemesi al.</p>
           <div class="apple-cta-row">
@@ -74,6 +129,7 @@
       <!-- Tile 4: Light -->
       <div class="apple-promo-tile">
         <div class="apple-tile-inner">
+          <svg class="apple-tile-glyph" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           <h2 class="apple-promo-title">Proje Kuluçkası</h2>
           <p class="apple-promo-sub">Yarışma sonrası projeni gerçek bir ürüne dönüştür.</p>
           <div class="apple-cta-row">
