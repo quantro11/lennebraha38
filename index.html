@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/css/quantro.min.css?v=f4dda609" as="style">
+  <link rel="preload" href="assets/css/quantro.min.css?v=00958e8d" as="style">
   <link rel="preload" href="assets/js/app.js?v=1905b8eb" as="script">
-  <link rel="stylesheet" href="assets/css/quantro.min.css?v=f4dda609">
+  <link rel="stylesheet" href="assets/css/quantro.min.css?v=00958e8d">
   <!-- Zero-Trust Same-Origin API Client -->
   <script src="assets/js/api-client.js?v=b9272aeb"></script>
 </head>
@@ -45,7 +45,7 @@
       <div class="auth-panel-left">
       <div class="auth-left-top">
         <div class="auth-left-logo">
-          <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
+          <img src="logo.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
         </div>
         <div class="auth-left-headline">
           Ekibini kur,<br><span class="hl-blue">birlikte üret.</span>
@@ -302,32 +302,16 @@
   <main id="main-content">
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ===== ELEVATED PRODUCT STAGE HERO (KINETIC ARCHITECTURAL LUXURY) ===== -->
-  <header class="hero hero-stage" id="hero-stage">
-    <div class="hero-dot-paper" aria-hidden="true"></div>
-    <svg class="hero-flow-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0B5345" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#0B5345" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="#9A6B2F" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="flowGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#9A6B2F" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#9A6B2F" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="#0B5345" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="flow-path-base" d="M-100 130 C 240 40, 520 260, 880 140 C 1060 80, 1200 120, 1320 90"/>
-      <path class="flow-path-base" d="M-100 280 C 260 190, 560 410, 910 270 C 1090 200, 1210 250, 1320 220"/>
-      <path class="flow-path-base" d="M-100 440 C 280 350, 580 540, 940 410 C 1100 350, 1220 390, 1320 360"/>
-      <path class="flow-path" d="M-100 130 C 240 40, 520 260, 880 140 C 1060 80, 1200 120, 1320 90" stroke="url(#flowGrad1)" stroke-width="1.6" style="--dur:15s;--delay:0s;"/>
-      <path class="flow-path" d="M-100 280 C 260 190, 560 410, 910 270 C 1090 200, 1210 250, 1320 220" stroke="url(#flowGrad2)" stroke-width="1.4" style="--dur:19s;--delay:-5s;"/>
-      <path class="flow-path" d="M-100 440 C 280 350, 580 540, 940 410 C 1100 350, 1220 390, 1320 360" stroke="url(#flowGrad1)" stroke-width="1.5" style="--dur:22s;--delay:-10s;"/>
-    </svg>
+  <!-- ===== APPLE × STRIPE PURE-WHITE LUMINOUS GLASS HERO ===== -->
+  <header class="hero hero-stripe" id="hero-stripe">
+    <div class="stripe-mesh" aria-hidden="true">
+      <div class="mesh-blob mesh-blob-1"></div>
+      <div class="mesh-blob mesh-blob-2"></div>
+      <div class="mesh-blob mesh-blob-3"></div>
+    </div>
 
     <div class="container">
-      <div class="stage-hero-grid">
+      <div class="stripe-hero-grid">
         <div>
           <div class="stage-kicker">Türkiye Yarışma ve Mühendislik Ağı · 2026</div>
           <h1 class="stage-title">
@@ -345,126 +329,109 @@
               Ücretsiz Hesap Oluştur
             </button>
           </div>
-          <div class="stage-trust-note">
-            <span>Teknofest 2026</span>
-            <span>TÜBİTAK 2204 &amp; 2209</span>
-            <span>ACM-ICPC</span>
-            <span>Attack &amp; Defense CTF</span>
-          </div>
         </div>
 
-        <!-- Elevated Bespoke Editorial Product Stage -->
-        <aside class="product-window" aria-label="Quantro çalışma alanı canlı önizlemesi">
-          <div class="pw-hero-media">
-            <img src="assets/img/hero-aerospace.jpg" alt="Quantro ABS karbon fiber İHA kanadı ve aviyonik uçuş kontrol modülü" loading="eager" decoding="async">
-            <span class="pw-media-badge">QUANTRO · 2026 AKTİF</span>
+        <!-- Interactive 3-Tab Frosted Glass Live Workspace Stage -->
+        <aside class="glass-stage" aria-label="Quantro canlı çalışma alanı simülatörü">
+          <div class="gs-tabs" role="tablist" aria-label="Canlı araç sekmeleri">
+            <button type="button" class="gs-tab active" role="tab" aria-selected="true" onclick="switchGlassTab(0, this)">Canlı Eşleşme</button>
+            <button type="button" class="gs-tab" role="tab" aria-selected="false" onclick="switchGlassTab(1, this)">Canlı Kanban</button>
+            <button type="button" class="gs-tab" role="tab" aria-selected="false" onclick="switchGlassTab(2, this)">Geri Sayım</button>
           </div>
-          <div class="pw-body">
-            <div class="pw-switcher" role="tablist" aria-label="Öne çıkan ekipler">
-              <button type="button" class="pw-sw-btn active" onclick="setStageTeam(0, true)">Teknofest İHA</button>
-              <button type="button" class="pw-sw-btn" onclick="setStageTeam(1, true)">TÜBİTAK 2209</button>
-              <button type="button" class="pw-sw-btn" onclick="setStageTeam(2, true)">ACM-ICPC</button>
-            </div>
 
-            <div class="pw-featured-team">
-              <div class="pw-team-top">
-                <span class="pw-team-tag" id="pw-tag">Teknofest · Savaşan İHA</span>
-                <span class="pw-team-badge" id="pw-badge">2 Pozisyon Açık</span>
+          <!-- Pane 0: Live Smart Skill Match Simulator -->
+          <div class="gs-pane active" id="gs-pane-0">
+            <div class="gs-card">
+              <div class="gs-match-header">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.69rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Yeteneklerini Seç</span>
+                <span class="gs-score-badge" id="gs-score">%94 Uyumlu</span>
               </div>
-              <div class="pw-team-title" id="pw-title">Otonom Kilitlenme &amp; Aviyonik Ekibi</div>
-              <div class="pw-team-sub" id="pw-sub">Sabit kanatlı İHA görüntü işleme ve telemetri modülü için ROS2, OpenCV ve STM32 deneyimi olan takım arkadaşları.</div>
-              <div class="pw-role-row" id="pw-roles">
-                <span class="pw-role-chip">ROS2</span>
-                <span class="pw-role-chip">YOLOv8</span>
-                <span class="pw-role-chip">STM32 / PCB</span>
-                <span class="pw-role-chip">Ankara</span>
+              <div class="gs-skill-picker" role="group" aria-label="Yetenek seçici">
+                <button type="button" class="gs-skill-btn active" onclick="toggleHeroSkill('ROS2', this)">ROS2</button>
+                <button type="button" class="gs-skill-btn active" onclick="toggleHeroSkill('STM32', this)">STM32</button>
+                <button type="button" class="gs-skill-btn" onclick="toggleHeroSkill('PyTorch', this)">PyTorch</button>
+                <button type="button" class="gs-skill-btn" onclick="toggleHeroSkill('C++', this)">C++</button>
+                <button type="button" class="gs-skill-btn" onclick="toggleHeroSkill('CTF', this)">CTF</button>
+                <button type="button" class="gs-skill-btn" onclick="toggleHeroSkill('CAD', this)">CAD</button>
               </div>
-              <div class="pw-progress-track"><div class="pw-progress-fill" id="pw-progress"></div></div>
+              <div style="font-size:0.98rem;font-weight:700;color:#1d1d1f;margin-bottom:0.25rem;" id="gs-team-title">Otonom Kilitlenme &amp; Aviyonik Ekibi</div>
+              <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.55;" id="gs-team-sub">Teknofest Savaşan İHA · Sabit kanatlı görüntü işleme ve telemetri modülü için 2 pozisyon açık.</div>
+              <div class="gs-meter-bar"><div class="gs-meter-fill" id="gs-meter" style="width:94%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--text-muted);">
+                <span>Eşleşme Skoru</span>
+                <a href="/ilanlar" style="color:var(--signal);font-weight:700;text-decoration:none;">İlanlara Geç →</a>
+              </div>
             </div>
+          </div>
 
-            <div class="pw-mini-grid">
-              <a href="/gorevler" class="pw-stat-tile">
-                <span class="pw-stat-k">Görev Panosu</span>
-                <span class="pw-stat-v">Kanban Sprint →</span>
-              </a>
-              <a href="/mentorlar" class="pw-stat-tile">
-                <span class="pw-stat-k">Teknik İnceleme</span>
-                <span class="pw-stat-v">Mentorluk Ağı →</span>
-              </a>
+          <!-- Pane 1: Live Interactive Hero Kanban -->
+          <div class="gs-pane" id="gs-pane-1">
+            <div class="gs-card">
+              <div class="gs-match-header">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.69rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Sprint Görevleri · Tıkla &amp; İlerlet</span>
+                <span class="gs-score-badge" id="gs-kanban-pct">33% Bitti</span>
+              </div>
+              <div id="gs-kanban-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
             </div>
+          </div>
+
+          <!-- Pane 2: Live Ticking Competition Countdowns -->
+          <div class="gs-pane" id="gs-pane-2">
+            <div class="gs-card">
+              <div class="gs-match-header" style="margin-bottom:0.35rem;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.69rem;font-weight:700;color:var(--signal);text-transform:uppercase;letter-spacing:0.06em;">TEKNOFEST 2026 ÖTR TESLİM</span>
+                <button type="button" class="gs-skill-btn" onclick="heroDownloadIcs('teknofest')">.ICS Ekle</button>
+              </div>
+              <div class="gs-live-clock" id="gs-cd-tek">--g --s --d --sn</div>
+              <div style="height:1px;background:var(--border);margin:0.8rem 0;"></div>
+              <div class="gs-match-header" style="margin-bottom:0.35rem;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.69rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;">TÜBİTAK 2209-A BAŞVURU</span>
+                <button type="button" class="gs-skill-btn" onclick="heroDownloadIcs('tubitak')">.ICS Ekle</button>
+              </div>
+              <div class="gs-live-clock" id="gs-cd-tub">--g --s --d --sn</div>
+            </div>
+          </div>
+
+          <div class="gs-foot-links">
+            <a href="/gorevler" class="gs-foot-btn">
+              <span>Kanban Panosu</span>
+              <span>→</span>
+            </a>
+            <a href="/mentorlar" class="gs-foot-btn">
+              <span>Mentorluk Ağı</span>
+              <span>→</span>
+            </a>
           </div>
         </aside>
       </div>
     </div>
   </header>
 
-  <!-- ===== DUAL-DIRECTION LIGHT EDITORIAL KINETIC RIBBON ===== -->
-  <div class="kinetic-band" aria-label="Aktif yarışma kulvarları ve mühendislik rolleri">
-    <div class="kinetic-stack">
-      <div class="kinetic-track">
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Teknofest İHA</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>TÜBİTAK 2209-A</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>ACM-ICPC Algoritma</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Attack &amp; Defense CTF</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Model Roket</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Otonom Araç &amp; YZ</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Gömülü Sistemler</a>
-        <a href="/yarismalar" class="k-pill"><span class="k-dot"></span>Elektrikli Araç</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Teknofest İHA</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>TÜBİTAK 2209-A</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>ACM-ICPC Algoritma</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Attack &amp; Defense CTF</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Model Roket</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Otonom Araç &amp; YZ</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Gömülü Sistemler</a>
-        <a href="/yarismalar" class="k-pill" aria-hidden="true"><span class="k-dot"></span>Elektrikli Araç</a>
-      </div>
-      <div class="kinetic-track-rev">
-        <a href="/profiller" class="k-pill k-pill-mono">Python · PyTorch</a>
-        <a href="/profiller" class="k-pill k-pill-mono">ROS2 · Otonomi</a>
-        <a href="/profiller" class="k-pill k-pill-mono">STM32 · KiCad PCB</a>
-        <a href="/profiller" class="k-pill k-pill-mono">Full-Stack TypeScript</a>
-        <a href="/profiller" class="k-pill k-pill-mono">CAD · Aviyonik</a>
-        <a href="/profiller" class="k-pill k-pill-mono">Reverse Engineering</a>
-        <a href="/profiller" class="k-pill k-pill-mono">C++ · Graf Teorisi</a>
-        <a href="/profiller" class="k-pill k-pill-mono">Ürün Tasarımı</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Python · PyTorch</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">ROS2 · Otonomi</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">STM32 · KiCad PCB</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Full-Stack TypeScript</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">CAD · Aviyonik</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Reverse Engineering</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">C++ · Graf Teorisi</a>
-        <a href="/profiller" class="k-pill k-pill-mono" aria-hidden="true">Ürün Tasarımı</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== ARCHITECTURAL NUMBER TICKER STRIP ===== -->
-  <section class="ticker-strip-wrap" aria-label="Canlı platform verileri">
+  <!-- ===== FLOATING APPLE METRICS PILL BAR ===== -->
+  <section class="apple-metrics-band" aria-label="Canlı platform verileri">
     <div class="container">
-      <div class="ticker-grid">
-        <a href="/yarismalar" class="ticker-cell">
-          <span class="ticker-num" id="m-kategoriler">14</span>
-          <span class="ticker-lbl">Yarışma Kategorisi</span>
+      <div class="apple-metrics-bar">
+        <a href="/yarismalar" class="apple-metric-cell">
+          <span class="apple-metric-val" id="m-kategoriler">14</span>
+          <span class="apple-metric-lbl">Yarışma Kategorisi</span>
         </a>
-        <a href="/ilanlar" class="ticker-cell">
-          <span class="ticker-num" id="m-ilanlar">0</span>
-          <span class="ticker-lbl">Aktif Takım İlanı</span>
+        <a href="/ilanlar" class="apple-metric-cell">
+          <span class="apple-metric-val" id="m-ilanlar">0</span>
+          <span class="apple-metric-lbl">Aktif Takım İlanı</span>
         </a>
-        <a href="/profiller" class="ticker-cell">
-          <span class="ticker-num" id="m-profiller">0</span>
-          <span class="ticker-lbl">Yarışmacı Profili</span>
+        <a href="/profiller" class="apple-metric-cell">
+          <span class="apple-metric-val" id="m-profiller">0</span>
+          <span class="apple-metric-lbl">Yarışmacı Profili</span>
         </a>
-        <a href="/forum" class="ticker-cell">
-          <span class="ticker-num" id="m-forum">0</span>
-          <span class="ticker-lbl">Teknik Forum Tartışması</span>
+        <a href="/forum" class="apple-metric-cell">
+          <span class="apple-metric-val" id="m-forum">0</span>
+          <span class="apple-metric-lbl">Teknik Forum Tartışması</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== BAND 1: SLIDING SEGMENTED CONTROL TRACK WORKBENCH ===== -->
+  <!-- ===== BAND 1: INTERACTIVE TRACK WORKBENCH ===== -->
   <section class="ed-band" id="kulvarlar">
     <div class="container">
       <div class="ed-section-head">
@@ -516,7 +483,7 @@
     </div>
   </section>
 
-  <!-- ===== BAND 2: TACTILE LAYERED BENTO SHOWCASE (REAL MINI-UI ARTIFACTS) ===== -->
+  <!-- ===== BAND 2: MINIMAL GLASS BENTO SHOWCASE (LIVE INTERACTIVE MODULES) ===== -->
   <section class="ed-band ed-band-white" id="topluluk">
     <div class="container">
       <div class="ed-section-head">
@@ -524,7 +491,7 @@
           <div class="stage-kicker" style="margin-bottom:0.45rem;">02 · Çalışma Alanı</div>
           <h2>Yarışma sürecinin her adımı <em>tek platformda</em></h2>
         </div>
-        <p>Kuru ikon kutuları yerine gerçek canlı modüller — ekibini, görevlerini ve mentorluk sürecini tek çalışma alanında yönet.</p>
+        <p>Doğrudan etkileşimli modüller — görev panosunu dene, aşamaları keşfet, liderlik ve mentorluk ağına geç.</p>
       </div>
 
       <div class="tactile-bento">
@@ -532,7 +499,7 @@
         <div class="tactile-card tb-span-7">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.45rem;">
-              <span class="tc-kicker" style="margin:0;">CANLI ÖNİZLEME · GÖREV TIKLA &amp; İLERLET</span>
+              <span class="tc-kicker" style="margin:0;">CANLI PANOSU · GÖREV TIKLA &amp; İLERLET</span>
               <a href="/gorevler" class="ed-inline-link">Panoyu Aç →</a>
             </div>
             <h3>Ekipler &amp; Kanban Görev Panosu</h3>
@@ -587,23 +554,24 @@
           <span class="ed-inline-link">Foruma Git →</span>
         </div>
 
-        <!-- Card 4: Project Incubator with Milestone Pipeline (Span 4) -->
-        <div class="tactile-card tb-span-4" role="button" tabindex="0" onclick="location.href='/projeler'" onkeydown="if(event.key==='Enter')location.href='/projeler'">
+        <!-- Card 4: Interactive 5-Stage Project Incubator (Span 4) -->
+        <div class="tactile-card tb-span-4">
           <div>
-            <span class="tc-kicker">ÜRÜNLEŞME AŞAMALARI</span>
+            <span class="tc-kicker">İNTERAKTİF AŞAMALAR · TIKLA</span>
             <h3>Proje Kuluçkası</h3>
             <p style="margin-bottom:1rem;">Yarışma sonrası projeni gerçek bir ürüne dönüştür, aşamalarını şeffaf takip et.</p>
             <div class="tc-well">
-              <div class="stage-pills">
-                <span class="stage-pill active">Fikir</span>
-                <span class="stage-pill active">Spec</span>
-                <span class="stage-pill active">MVP</span>
-                <span class="stage-pill">Yayında</span>
-                <span class="stage-pill">Yatırımcı</span>
+              <div class="stage-pills" role="tablist" aria-label="Proje aşamaları">
+                <button type="button" class="stage-pill active" onclick="selectProjectStage(0, this)">Fikir</button>
+                <button type="button" class="stage-pill" onclick="selectProjectStage(1, this)">Spec</button>
+                <button type="button" class="stage-pill" onclick="selectProjectStage(2, this)">MVP</button>
+                <button type="button" class="stage-pill" onclick="selectProjectStage(3, this)">Yayında</button>
+                <button type="button" class="stage-pill" onclick="selectProjectStage(4, this)">Yatırımcı</button>
               </div>
+              <div class="stage-desc-note" id="stage-desc-note">Problem tanımı, hedef kitle ve yarışma şartnamesine uygun ilk teknik kapsam oluşturulur.</div>
             </div>
           </div>
-          <span class="ed-inline-link">Projeleri İncele →</span>
+          <a href="/projeler" class="ed-inline-link">Projeleri İncele →</a>
         </div>
 
         <!-- Card 5: Mentorship with Real Mentor Micro-Card (Span 4) -->
@@ -616,8 +584,8 @@
               <div class="tc-mentor-mini">
                 <div class="tc-mentor-av">HÖ</div>
                 <div>
-                  <div style="font-size:0.82rem;font-weight:600;color:#141413;">Dr. Hakan Özdemir</div>
-                  <div style="font-family:IBM Plex Mono,monospace;font-size:0.68rem;color:var(--signal);">Aviyonik · PCB · Müsait</div>
+                  <div style="font-size:0.82rem;font-weight:600;color:#1d1d1f;">Dr. Hakan Özdemir</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--signal);">Aviyonik · PCB · Müsait</div>
                 </div>
               </div>
             </div>
@@ -628,59 +596,23 @@
     </div>
   </section>
 
-  <!-- ===== BAND 3: BESPOKE 2-COLUMN EDITORIAL PROCESS SHOWCASE ===== -->
-  <section class="ed-band ed-band-linen" aria-label="Nasıl çalışır">
+  <!-- ===== LUMINOUS STRIPE CLOSING CTA ===== -->
+  <section class="stripe-cta-wrap" aria-label="Hemen başla">
     <div class="container">
-      <div class="ed-section-head">
+      <div class="stripe-cta-card">
         <div>
-          <div class="stage-kicker" style="margin-bottom:0.45rem;">03 · Süreç</div>
-          <h2>Üç adımda <em>yarışma ekibini kur</em></h2>
-        </div>
-        <p>Dağınık sohbet grupları olmadan, doğrulanabilir mühendislik profilleriyle doğrudan eşleş.</p>
-      </div>
-
-      <div class="editorial-showcase-grid">
-        <figure class="editorial-photo-frame">
-          <img src="assets/img/engineering-workbench.jpg" alt="Quantro ABS mühendislik çalışma masası: roket kanatçığı, özel yeşil PCB, kumpas ve pergel" loading="lazy" decoding="async">
-          <figcaption class="editorial-photo-cap">
-            <span>MÜHENDİSLİK PROTOTİPLEME · ÖTR &amp; KTR</span>
-            <span>QUANTRO ABS 2026</span>
-          </figcaption>
-        </figure>
-
-        <div class="editorial-steps-list">
-          <div class="editorial-step-item">
-            <span class="ed-process-num">01 · PROFİL &amp; YETKİNLİK</span>
-            <h3>Rolünü ve teknik yetkinliklerini tanımla</h3>
-            <p>Yazılım, gömülü sistem, CAD, aviyonik veya tasarım becerilerini profiline ekle; ilgili kulvardaki takımlar seni uyumluluk skoruyla anında bulsun.</p>
-          </div>
-          <div class="editorial-step-item">
-            <span class="ed-process-num">02 · DİSİPLİNLERARASI EŞLEŞME</span>
-            <h3>İlana başvur veya takımını aç</h3>
-            <p>Teknofest, TÜBİTAK, ICPC ve CTF ilanlarını yetenek eşleştiriciyle filtrele ya da kendi davet linkinle dakikalar içinde disiplinlerarası ekibini kur.</p>
-          </div>
-          <div class="editorial-step-item">
-            <span class="ed-process-num">03 · SPRINT &amp; TESLİMAT</span>
-            <h3>Kanban şablonları ve mentorlukla finale çık</h3>
-            <p>Hazır Teknofest ÖTR / TÜBİTAK 2209-A görev şablonlarını tek tıkla panona yükle, deneyimli mentorlardan inceleme al ve doğrulanabilir sertifikanı kazan.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== BAND 4: GROUNDED CHARCOAL CLOSING BAND ===== -->
-  <section class="ed-closing-band">
-    <div class="container">
-      <div class="ed-closing-inner">
-        <div>
-          <div class="stage-kicker" style="color:#7fd4b8;">2026 Sezonuna Hazır Mısın?</div>
-          <h2>Ekibini bugün kur, <em>projeni şansa bırakma.</em></h2>
-          <p>Ücretsiz hesabını saniyeler içinde oluştur; profilini yayınla, aktif ilanlara başvur veya kendi yarışma ekibini yönetmeye başla.</p>
+          <div class="stage-kicker" style="margin-bottom:0.45rem;">Quantro ABS · 2026 Sezonu</div>
+          <h2>Doğru ekiple finale hazırlanmaya başla.</h2>
+          <p>Ücretsiz hesabını saniyeler içinde aç, yetenek profilini tamamla ve aktif yarışma ilanlarına hemen başvur.</p>
         </div>
         <div class="ed-closing-actions">
-          <button type="button" class="corp-cta-primary" onclick="openAuthModal('register')">Ücretsiz Hesap Oluştur</button>
-          <a href="/yarismalar" class="corp-cta-secondary">Yarışmaları İncele</a>
+          <button type="button" class="corp-cta-primary" onclick="openAuthModal('register')">
+            <span>Hemen Kayıt Ol</span>
+            <span>→</span>
+          </button>
+          <a href="/yarismalar" class="corp-cta-secondary">
+            Yarışmaları İncele
+          </a>
         </div>
       </div>
     </div>
@@ -692,7 +624,7 @@
       <div class="footer-grid-3">
         <div class="footer-brand">
           <a href="/" class="logo" style="display:flex;align-items:center;margin-bottom:0.85rem;">
-            <img src="logo-beyaz.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
+            <img src="logo.png" class="theme-logo" alt="Quantro" style="height:34px;width:auto;">
           </a>
           <p style="font-size:0.86rem;line-height:1.6;max-width:300px;color:var(--text-dim);">Türkiye'nin yarışma odaklı mühendislik ve takım ağı. Rolünü bul, ekibini kur, projeni büyüt.</p>
         </div>
@@ -1064,210 +996,262 @@
 </body>
 </html>
 <script>
-const _esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    /* ===== 1. HERO 3-TAB GLASS STAGE ===== */
+    function switchGlassTab(idx, btn) {
+      document.querySelectorAll('.gs-tab').forEach((b, i) => {
+        const active = i === idx;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      [0, 1, 2].forEach((i) => {
+        const p = document.getElementById('gs-pane-' + i);
+        if (p) p.classList.toggle('active', i === idx);
+      });
+    }
 
-(function initScrollProgress() {
-  const bar = document.getElementById('scroll-progress');
-  if (bar) {
-    window.addEventListener('scroll', () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
-    }, { passive: true });
-  }
-  document.querySelectorAll('.tactile-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
-    });
-  });
-})();
+    const HERO_MATCH_TEAMS = [
+      { skills: ['ROS2', 'STM32', 'CAD'], title: 'Otonom Kilitlenme & Aviyonik Ekibi', sub: 'Teknofest Savaşan İHA · Sabit kanatlı görüntü işleme ve telemetri modülü için 2 pozisyon açık.' },
+      { skills: ['PyTorch', 'C++', 'ROS2'], title: 'Tıbbi Görüntüleme & Gömülü YZ Ekibi', sub: 'TÜBİTAK 2209-A · Edge cihazda gerçek zamanlı anomali tespiti için 1 araştırmacı aranıyor.' },
+      { skills: ['C++', 'CTF'], title: 'Attack & Defense + ICPC Algoritma Ekibi', sub: 'Ulusal CTF & ICPC · Binary exploitation, ağ güvenliği ve hızlı C++ graf çözümleri.' }
+    ];
+    const selectedHeroSkills = new Set(['ROS2', 'STM32']);
 
-const STAGE_TEAMS = [
-  {
-    tag: 'Teknofest · Savaşan İHA',
-    badge: '2 Pozisyon Açık',
-    title: 'Otonom Kilitlenme & Aviyonik Ekibi',
-    sub: 'Sabit kanatlı İHA görüntü işleme ve telemetri modülü için ROS2, OpenCV ve STM32 deneyimi olan takım arkadaşları.',
-    roles: ['ROS2', 'YOLOv8', 'STM32 / PCB', 'Ankara']
-  },
-  {
-    tag: 'TÜBİTAK 2209-A · Medikal YZ',
-    badge: '1 Pozisyon Açık',
-    title: 'MR Kesitlerinde Erken Anomali Tespiti',
-    sub: 'Akademik danışman onaylı derin öğrenme araştırma projemiz için PyTorch ve medikal görüntüleme deneyimli lisans öğrencisi.',
-    roles: ['PyTorch', 'Python', 'DICOM', 'İstanbul']
-  },
-  {
-    tag: 'ACM-ICPC · Bölgesel 2026',
-    badge: '3. Üye Aranıyor',
-    title: 'C++ Algoritma & Dinamik Programlama',
-    sub: 'Haftada 2 kez Codeforces Div.1/Div.2 sanal yarışma çözen takımımıza graf teorisi ve ileri veri yapıları güçlü üye.',
-    roles: ['C++ / STL', 'Codeforces', 'Graf Teorisi', 'Online']
-  }
-];
-let _stageIdx = 0;
-let _stageTimer = null;
-
-function setStageTeam(idx, manual) {
-  _stageIdx = idx % STAGE_TEAMS.length;
-  const t = STAGE_TEAMS[_stageIdx];
-  const tagEl = document.getElementById('pw-tag');
-  if (!tagEl) return;
-  tagEl.textContent = t.tag;
-  document.getElementById('pw-badge').textContent = t.badge;
-  document.getElementById('pw-title').textContent = t.title;
-  document.getElementById('pw-sub').textContent = t.sub;
-  document.getElementById('pw-roles').innerHTML = t.roles.map((r) => '<span class="pw-role-chip">' + _esc(r) + '</span>').join('');
-  document.querySelectorAll('.pw-sw-btn').forEach((b, i) => b.classList.toggle('active', i === _stageIdx));
-  const fill = document.getElementById('pw-progress');
-  if (fill) { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; }
-  if (manual && _stageTimer) {
-    clearInterval(_stageTimer);
-    _stageTimer = setInterval(() => setStageTeam((_stageIdx + 1) % STAGE_TEAMS.length, false), 4800);
-  }
-}
-window.setStageTeam = setStageTeam;
-_stageTimer = setInterval(() => setStageTeam((_stageIdx + 1) % STAGE_TEAMS.length, false), 4800);
-
-const HERO_TRACKS = {
-  teknofest: {
-    title: 'Teknofest 2026',
-    tag: 'BAŞVURULAR AÇIK',
-    pct: 82,
-    desc: 'İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.',
-    chips: ['Gömülü Sistemler', 'Python / YZ', 'CAD & Mekanik', 'Aviyonik'],
-    cta: 'Teknofest ilanlarını ve ekipleri gör',
-    href: '/ilanlar'
-  },
-  tubitak: {
-    title: 'TÜBİTAK 2204-A & 2209-A',
-    tag: 'ARAŞTIRMA DESTEĞİ',
-    pct: 68,
-    desc: 'Lise ve üniversite araştırma projeleri için akademik danışmanlık, deney tasarımı ve ekip arkadaşı eşleşmesi.',
-    chips: ['Veri Analizi', 'Literatür', 'Biyoteknoloji', 'Fizik / Mat'],
-    cta: 'TÜBİTAK projelerini ve mentorları gör',
-    href: '/mentorlar'
-  },
-  icpc: {
-    title: 'ACM-ICPC & Algoritma',
-    tag: 'HAFTALIK HAZIRLIK',
-    pct: 74,
-    desc: 'Üç kişilik algoritma takımları kur, problem setlerini birlikte çöz ve Codeforces / ICPC çalışma ritmi yakala.',
-    chips: ['C++ / STL', 'Graf Teorisi', 'Dinamik Prog.', 'Sayılar Teorisi'],
-    cta: 'Algoritma profillerini incele',
-    href: '/profiller'
-  },
-  ctf: {
-    title: 'Siber Güvenlik & CTF',
-    tag: 'TAKIM ARANIYOR',
-    pct: 79,
-    desc: 'Web güvenliği, tersine mühendislik, kriptografi ve adli bilişim rolleri için aktif CTF ekibine katıl.',
-    chips: ['Web Exploit', 'Reverse Eng.', 'Kriptografi', 'Linux / Pwn'],
-    cta: 'Siber güvenlik tartışmalarına katıl',
-    href: '/forum'
-  }
-};
-
-function selectHeroTrack(key, btn) {
-  const t = HERO_TRACKS[key];
-  if (!t) return;
-  document.querySelectorAll('.track-tab').forEach((b) => {
-    b.classList.toggle('active', b === btn);
-    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-  });
-  document.getElementById('ht-title').textContent = t.title;
-  document.getElementById('ht-tag').textContent = t.tag;
-  document.getElementById('ht-desc').textContent = t.desc;
-  document.getElementById('ht-pct').textContent = t.pct + '%';
-  document.getElementById('ht-bar').style.width = t.pct + '%';
-  document.getElementById('ht-chips').innerHTML = t.chips.map((c) => '<span class="track-chip">' + _esc(c) + '</span>').join('');
-  document.getElementById('ht-cta-label').textContent = t.cta;
-  document.getElementById('ht-cta').setAttribute('href', t.href);
-}
-window.selectHeroTrack = selectHeroTrack;
-
-const MINI_TASKS = [
-  { id: 1, title: 'KTR Rapor Taslağı', col: 0 },
-  { id: 2, title: 'Telemetri Arayüzü', col: 1 },
-  { id: 3, title: 'Ekip Kurulumu', col: 2 }
-];
-
-function renderMiniKanban() {
-  for (let c = 0; c < 3; c++) {
-    const list = MINI_TASKS.filter((t) => t.col === c);
-    const box = document.getElementById('mk-col-' + c);
-    const cnt = document.getElementById('mk-c' + c);
-    if (cnt) cnt.textContent = String(list.length);
-    if (!box) continue;
-    box.innerHTML = list.map((t) =>
-      '<button type="button" class="mk-task ' + (c === 2 ? 'mk-task-done' : '') + '" onclick="advanceMiniTask(' + t.id + ')">' + _esc(t.title) + '</button>'
-    ).join('');
-  }
-}
-
-function advanceMiniTask(id) {
-  const t = MINI_TASKS.find((x) => x.id === id);
-  if (!t) return;
-  t.col = (t.col + 1) % 3;
-  renderMiniKanban();
-}
-window.advanceMiniTask = advanceMiniTask;
-renderMiniKanban();
-
-async function liveMetricsYukle() {
-  const animateNum = (id, target) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const end = Number(target) || 0;
-    const start = performance.now();
-    const dur = 500;
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(end * eased));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  try {
-    const res = await fetch('/api/metrics', { credentials: 'same-origin' });
-    if (!res.ok) throw new Error('metrics');
-    const m = await res.json();
-    animateNum('m-kategoriler', m.kategoriler || 14);
-    animateNum('m-ilanlar', m.ilanlar || 0);
-    animateNum('m-profiller', m.profiller || 0);
-    animateNum('m-forum', m.forum || 0);
-
-    const el = document.getElementById('liderlik-onizleme');
-    if (el) {
-      const top = Array.isArray(m.top_xp) ? m.top_xp : [];
-      if (!top.length) {
-        el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
+    function toggleHeroSkill(skill, btn) {
+      if (selectedHeroSkills.has(skill)) {
+        if (selectedHeroSkills.size > 1) {
+          selectedHeroSkills.delete(skill);
+          btn.classList.remove('active');
+        }
       } else {
-        el.innerHTML = top.map((k, i) =>
-          '<div class="tc-thread-row"><span><b style="font-family:IBM Plex Mono,monospace;margin-right:0.4rem;color:' +
-          (i === 0 ? 'var(--bronze)' : 'var(--text-muted)') + ';">#' + (i + 1) + '</b>' +
-          (k.kullanici_id === window._qtUserId ? 'Sen' : _esc(k.isim || String(k.kullanici_id).slice(0, 6))) +
-          '</span><span class="tc-thread-meta">' + Number(k.xp) + ' XP</span></div>'
-        ).join('');
+        selectedHeroSkills.add(skill);
+        btn.classList.add('active');
+      }
+      let best = HERO_MATCH_TEAMS[0];
+      let bestScore = 64;
+      HERO_MATCH_TEAMS.forEach((t) => {
+        const overlap = t.skills.filter((s) => selectedHeroSkills.has(s)).length;
+        const pct = Math.min(98, 68 + overlap * 13);
+        if (pct > bestScore) { bestScore = pct; best = t; }
+      });
+      const scoreEl = document.getElementById('gs-score');
+      const meterEl = document.getElementById('gs-meter');
+      const titleEl = document.getElementById('gs-team-title');
+      const subEl = document.getElementById('gs-team-sub');
+      if (scoreEl) scoreEl.textContent = '%' + bestScore + ' Uyumlu';
+      if (meterEl) meterEl.style.width = bestScore + '%';
+      if (titleEl) titleEl.textContent = best.title;
+      if (subEl) subEl.textContent = best.sub;
+    }
+
+    /* Hero Pane 1: Interactive Hero Kanban */
+    const heroTasks = [
+      { id: 1, title: 'ÖTR Raporu Mimari Şema', status: 2 },
+      { id: 2, title: 'STM32H7 Telemetri Testi', status: 1 },
+      { id: 3, title: 'YOLOv8 Uçuş Modeli Eğitimi', status: 0 }
+    ];
+    const HERO_STATUS_LABELS = ['Yapılacak', 'Devam Eden', 'Tamamlandı'];
+
+    function renderHeroKanban() {
+      const wrap = document.getElementById('gs-kanban-list');
+      if (!wrap) return;
+      const doneCount = heroTasks.filter((t) => t.status === 2).length;
+      const pctEl = document.getElementById('gs-kanban-pct');
+      if (pctEl) pctEl.textContent = Math.round((doneCount / heroTasks.length) * 100) + '% Bitti';
+      wrap.innerHTML = heroTasks.map((t) => `
+        <button type="button" class="mk-task ${t.status === 2 ? 'mk-task-done' : ''}" style="display:flex;justify-content:space-between;align-items:center;width:100%;" onclick="advanceHeroTask(${t.id})">
+          <span>${t.title}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.66rem;opacity:0.85;">${HERO_STATUS_LABELS[t.status]} →</span>
+        </button>
+      `).join('');
+    }
+    function advanceHeroTask(id) {
+      const t = heroTasks.find((x) => x.id === id);
+      if (!t) return;
+      t.status = (t.status + 1) % 3;
+      renderHeroKanban();
+    }
+
+    /* Hero Pane 2: Live Ticking Competition Countdowns + .ics */
+    function formatCountdown(targetIso) {
+      const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      return `${d}g ${h}s ${m}d ${s}sn`;
+    }
+    function tickHeroCountdowns() {
+      const tek = document.getElementById('gs-cd-tek');
+      const tub = document.getElementById('gs-cd-tub');
+      if (tek) tek.textContent = formatCountdown('2026-05-15T20:59:59Z');
+      if (tub) tub.textContent = formatCountdown('2026-10-15T14:30:00Z');
+    }
+    function heroDownloadIcs(key) {
+      const isTek = key === 'teknofest';
+      const title = isTek ? 'Teknofest 2026 OTR Teslim' : 'TUBITAK 2209-A Basvuru';
+      const dt = isTek ? '20260515T180000Z' : '20261015T143000Z';
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Quantro ABS//TR','BEGIN:VEVENT','DTSTART:' + dt,'DTEND:' + dt,'SUMMARY:' + title,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = key + '-2026.ics'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ===== 2. TRACK WORKBENCH ===== */
+    const HERO_TRACKS = {
+      teknofest: {
+        title: 'Teknofest 2026', tag: 'BAŞVURULAR AÇIK', pct: 82,
+        desc: 'İHA, yapay zeka, model roket, elektrikli araç ve siber güvenlik kategorilerinde çok disiplinli takım arkadaşları bul.',
+        chips: ['Gömülü Sistemler', 'Python / YZ', 'CAD & Mekanik', 'Aviyonik'],
+        cta: 'Teknofest ilanlarını ve ekipleri gör'
+      },
+      tubitak: {
+        title: 'TÜBİTAK 2204 & 2209', tag: 'ARAŞTIRMA DÖNEMİ', pct: 68,
+        desc: 'Lise ve üniversite araştırma projeleri için akademik danışmanlık, veri analizi ve yazılım geliştirme partnerleri bul.',
+        chips: ['Makine Öğrenmesi', 'Biyoteknoloji', 'Veri Analizi', 'Literatür & Rapor'],
+        cta: 'TÜBİTAK proje ekiplerini incele'
+      },
+      icpc: {
+        title: 'Yazılım & ACM-ICPC', tag: '3 KİŞİLİK TAKIMLAR', pct: 74,
+        desc: 'Algoritma, veri yapıları ve uluslararası hackathonlar için hızlı problem çözen ekip arkadaşlarıyla eşleş.',
+        chips: ['C++ / Rust', 'Dinamik Programlama', 'Graf Teorisi', 'Full-Stack MVP'],
+        cta: 'Yazılım & ICPC ilanlarını aç'
+      },
+      ctf: {
+        title: 'Siber Güvenlik & CTF', tag: 'ATTACK & DEFENSE', pct: 91,
+        desc: 'Web güvenliği, tersine mühendislik, kriptografi ve ağ analizi uzmanlıklarını tek takımda birleştir.',
+        chips: ['Web Exploitation', 'Reverse Engineering', 'Kriptografi', 'Pwn / Forensics'],
+        cta: 'Siber güvenlik takımlarına göz at'
+      }
+    };
+
+    function selectHeroTrack(key, btn) {
+      const t = HERO_TRACKS[key];
+      if (!t) return;
+      document.querySelectorAll('.track-tab').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+      const panel = document.getElementById('hero-track-panel');
+      if (panel) {
+        panel.style.opacity = '0.35';
+        panel.style.transform = 'translateY(4px)';
+        setTimeout(() => {
+          const title = document.getElementById('ht-title');
+          const tag = document.getElementById('ht-tag');
+          const desc = document.getElementById('ht-desc');
+          const chips = document.getElementById('ht-chips');
+          const pct = document.getElementById('ht-pct');
+          const bar = document.getElementById('ht-bar');
+          const ctaLbl = document.getElementById('ht-cta-label');
+          if (title) title.textContent = t.title;
+          if (tag) tag.textContent = t.tag;
+          if (desc) desc.textContent = t.desc;
+          if (chips) chips.innerHTML = t.chips.map((c) => `<span class="track-chip">${c}</span>`).join('');
+          if (pct) pct.textContent = t.pct + '%';
+          if (bar) bar.style.width = t.pct + '%';
+          if (ctaLbl) ctaLbl.textContent = t.cta;
+          panel.style.opacity = '1';
+          panel.style.transform = 'translateY(0)';
+        }, 110);
       }
     }
-  } catch (e) {
-    const el = document.getElementById('liderlik-onizleme');
-    if (el) el.textContent = 'Henüz XP kaydı yok — ilk katkıyı sen yap.';
-  }
-}
 
-async function onizlemeKullaniciId() {
-  try { const s = (await supabase.auth.getSession()).data.session; window._qtUserId = s?.user?.id; } catch (e) {}
-}
-initPage = async function() {
-  await onizlemeKullaniciId();
-  liveMetricsYukle();
-};
-</script>
+    /* ===== 3. INTERACTIVE MINI-KANBAN ===== */
+    const mkState = [
+      { id: 1, title: 'ÖTR Rapor Taslağı', col: 0 },
+      { id: 2, title: 'STM32 Telemetri Kartı', col: 1 },
+      { id: 3, title: 'Uçuş Simülasyonu v1', col: 2 }
+    ];
+    function renderMiniKanban() {
+      [0, 1, 2].forEach((c) => {
+        const list = mkState.filter((t) => t.col === c);
+        const colEl = document.getElementById('mk-col-' + c);
+        const cntEl = document.getElementById('mk-c' + c);
+        if (cntEl) cntEl.textContent = String(list.length);
+        if (colEl) {
+          colEl.innerHTML = list.length
+            ? list.map((t) => `<button type="button" class="mk-task ${c === 2 ? 'mk-task-done' : ''}" onclick="mkAdvance(${t.id})">${t.title}</button>`).join('')
+            : '<div style="font-size:0.72rem;color:var(--text-muted);padding:0.3rem;">Boş</div>';
+        }
+      });
+    }
+    function mkAdvance(id) {
+      const item = mkState.find((t) => t.id === id);
+      if (!item) return;
+      item.col = (item.col + 1) % 3;
+      renderMiniKanban();
+    }
+
+    /* ===== 4. INTERACTIVE PROJECT INCUBATOR STAGES ===== */
+    const STAGE_NOTES = [
+      'Problem tanımı, hedef kitle ve yarışma şartnamesine uygun ilk teknik kapsam oluşturulur.',
+      'Sistem mimarisi, donanım/yazılım bileşen listesi ve ÖTR/KTR teslim takvimi netleştirilir.',
+      'Çalışan ilk prototip saha testlerinden geçirilir ve mentor incelemesine sunulur.',
+      'Proje açık kaynak veya canlı ürün olarak yayınlanır, ekip profilinde doğrulanır.',
+      'Teknokent, kuluçka merkezi ve tohum yatırımcı sunum paketi hazırlanır.'
+    ];
+    function selectProjectStage(idx, btn) {
+      document.querySelectorAll('.stage-pill').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const note = document.getElementById('stage-desc-note');
+      if (note && STAGE_NOTES[idx]) note.textContent = STAGE_NOTES[idx];
+    }
+
+    /* ===== 5. LIVE METRICS & LEADERBOARD ===== */
+    async function liveMetricsYukle() {
+      try {
+        const res = await fetch('/api/metrics');
+        if (!res.ok) return;
+        const m = await res.json();
+        const setNum = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && typeof val === 'number') el.textContent = String(val);
+        };
+        setNum('m-ilanlar', m.ilanlar);
+        setNum('m-profiller', m.profiller);
+        setNum('m-forum', m.forum);
+        const lb = document.getElementById('liderlik-onizleme');
+        if (lb && Array.isArray(m.topProfiller) && m.topProfiller.length) {
+          lb.innerHTML = m.topProfiller.slice(0, 3).map((p, i) => `
+            <div class="tc-thread-row">
+              <span>${i + 1}. ${typeof escapeHtml === 'function' ? escapeHtml(p.ad_soyad || p.ad || 'Yarışmacı') : (p.ad_soyad || p.ad || 'Yarışmacı')}</span>
+              <span class="tc-thread-meta">${Number(p.xp || 0)} XP</span>
+            </div>
+          `).join('');
+        } else if (lb) {
+          lb.innerHTML = '<div class="tc-thread-row"><span>1. İlk yarışmacı profili</span><span class="tc-thread-meta">Sen ol →</span></div>';
+        }
+      } catch (_) {}
+    }
+
+    function initScrollProgress() {
+      const bar = document.getElementById('scroll-progress');
+      if (!bar) return;
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeroKanban();
+      renderMiniKanban();
+      tickHeroCountdowns();
+      setInterval(tickHeroCountdowns, 1000);
+      liveMetricsYukle();
+      initScrollProgress();
+      document.querySelectorAll('.tactile-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    });
+  </script>
   <script src="assets/js/config.js?v=1eeb93e0"></script>
   <script src="assets/js/app.js?v=1905b8eb"></script>
 </body></html>
