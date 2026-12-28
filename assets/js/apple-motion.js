@@ -98,8 +98,8 @@
     btns.forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
         btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       }, { passive: true });
       btn.addEventListener('mouseleave', () => {
@@ -112,7 +112,7 @@
   function initTileAndCardPhysics() {
     if (!hasFinePointer) return;
 
-    // Specular spotlight + micro-parallax on full-bleed Apple tiles
+    // Specular spotlight on full-bleed Apple tiles (text stays completely stationary)
     document.querySelectorAll('.apple-hero-tile, .apple-promo-tile').forEach((tile) => {
       tile.addEventListener('mousemove', (e) => {
         const r = tile.getBoundingClientRect();
@@ -120,19 +120,7 @@
         const y = e.clientY - r.top;
         tile.style.setProperty('--mx', x + 'px');
         tile.style.setProperty('--my', y + 'px');
-
-        const nx = (x / r.width - 0.5) * 2;
-        const ny = (y / r.height - 0.5) * 2;
-        const inner = tile.querySelector('.apple-tile-inner');
-        if (inner) {
-          inner.style.transform = `translate3d(${(nx * 6).toFixed(1)}px, ${(ny * 5).toFixed(1)}px, 0)`;
-        }
       }, { passive: true });
-
-      tile.addEventListener('mouseleave', () => {
-        const inner = tile.querySelector('.apple-tile-inner');
-        if (inner) inner.style.transform = '';
-      });
     });
 
     // Smooth Apple Card 3D tilt + glare on utility cards
