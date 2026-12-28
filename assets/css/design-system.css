@@ -618,8 +618,8 @@ header.hero.hero-stage > .container {
   align-items: center;
   gap: 0.65rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--signal);
@@ -628,8 +628,8 @@ header.hero.hero-stage > .container {
 
 .stage-kicker::before {
   content: '';
-  width: 22px;
-  height: 1.5px;
+  width: 24px;
+  height: 2px;
   background: var(--signal);
 }
 

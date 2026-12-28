@@ -199,7 +199,7 @@ function renderHead(meta, hashes, opts = {}) {
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/css/quantro.min.css?v=${hashes.bundleCss}" as="style">
   <link rel="preload" href="assets/js/app.js?v=${hashes.appJs}" as="script">
   <link rel="stylesheet" href="assets/css/quantro.min.css?v=${hashes.bundleCss}">
